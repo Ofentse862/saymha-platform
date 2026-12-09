@@ -59,7 +59,8 @@ class Paystack
                 }
                 DB::table('audit_logs')->insert(['actor_id' => null, 'action' => 'payment.paid', 'subject_type' => 'payment', 'subject_id' => $p->id, 'ip' => null, 'created_at' => now()]);
             });
-        } elseif (($d['status'] ?? null) === 'failed' || ($d['status'] ?? null) === 'abandoned') {
+        } elseif (($d['status'] ?? null) === 'failed') {
+            // 'abandoned' is what Paystack reports before the customer has paid, so it stays pending and can be retried.
             $p->update(['status' => 'failed']);
         }
 

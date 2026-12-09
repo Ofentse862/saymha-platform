@@ -30,6 +30,12 @@ Last updated: 9 December 2026
 4. Moodle bridge design document; monitoring and outcome reports beyond the overview counts; Opportunities Hub; chapter establishment application; photographs; accessibility audit; mobile pass on the Blade views; load and security testing; deployment to staging (needs host access).
 5. Host verification (PHP 8.3 and extensions, cron, SSH, process limits).
 
+## Paystack test-mode run (9 Dec 2026)
+- Against the live Paystack test API: initialise (R450, ZAR, cents) returned a checkout URL; verify of an unpaid transaction returned abandoned; a test-card charge succeeded; the app settled a payment from pending to paid and activated the enrolment; a recorded amount that differed from Paystack's left the payment pending; settling twice was idempotent; webhook signature check accepted the correct HMAC and rejected a wrong one (unit and live-key HMAC).
+- Bug found and fixed: Paystack reports abandoned for any transaction not yet paid, and the app marked such payments failed, which blocked a retry. Abandoned now stays pending.
+- Not tested: the hosted checkout page (checkout.paystack.com is not reachable from the build environment), a real webhook delivery from Paystack to a public URL, and live (non-test) keys.
+- Public course fees now read from the database (Course::feeLabel and related helpers); photographs and credits are in public/photos (CREDITS.md). Fourteen photo slots remain without a file.
+
 ## Decisions settled by the founder (9 Dec 2026)
 - The master brief is superseded by the earlier discussion where they differ.
 - Header: the four dropdown groups plus Membership, Get help, Log in and Sign up, as approved in the boards.

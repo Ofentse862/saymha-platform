@@ -82,6 +82,19 @@ class PaystackTest extends TestCase
         $this->assertSame(1, Payment::where('status', 'paid')->count());
     }
 
+    public function test_abandoned_status_from_paystack_keeps_the_payment_pending_so_it_can_be_retried(): void
+    {
+        config(['services.paystack.secret' => 'sk_test_x']);
+        [, $p] = $this->reserve();
+        $p->update(['provider_reference' => 'REF3']);
+        Http::fake(['api.paystack.co/transaction/verify/*' => Http::sequence()
+            ->push(['status' => true, 'data' => ['status' => 'abandoned', 'amount' => 45000, 'currency' => 'ZAR']])
+            ->push(['status' => true, 'data' => ['status' => 'failed', 'amount' => 45000, 'currency' => 'ZAR']])]);
+        $ps = app(\App\Services\Paystack::class);
+        $this->assertSame('pending', $ps->settle('REF3')->status);
+        $this->assertSame('failed', $ps->settle('REF3')->status);
+    }
+
     public function test_sponsor_form_uses_configured_amounts_and_never_marks_paid(): void
     {
         config(['services.paystack.secret' => 'sk_test_x']);
