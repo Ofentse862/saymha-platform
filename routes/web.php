@@ -1,0 +1,125 @@
+<?php
+
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ApplicationReviewController;
+use App\Http\Controllers\Admin\RecordController;
+use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Admin\EnrolmentAdminController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LearningController;
+use App\Http\Controllers\DonationController;
+use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PortalController;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TwoFactorController;
+use App\Support\SafeRedirect;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', fn () => view('pages.home'))->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
+    Route::get('/auth/google/confirm', [GoogleController::class, 'confirmForm'])->name('google.confirm');
+    Route::post('/auth/google/confirm', [GoogleController::class, 'confirm']);
+    Route::get('/forgot-password', fn () => view('auth.forgot'))->name('password.request');
+    Route::post('/forgot-password', [PasswordController::class, 'request'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordController::class, 'form'])->name('password.reset');
+    Route::post('/reset-password', [PasswordController::class, 'update'])->name('password.update');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', fn () => view('auth.verify'))->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+        $request->fulfill();
+
+        return redirect(SafeRedirect::path($request->session()->pull('intent')));
+    })->middleware('signed')->name('verification.verify');
+    Route::post('/email/verification-notification', function (Request $request) {
+        $request->user()->sendEmailVerificationNotification();
+
+        return back()->with('status', 'A new verification link has been sent.');
+    })->middleware('throttle:3,1')->name('verification.send');
+});
+
+
+// My SAYMHA (Level 2: signed in with a verified email).
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/my-saymha', fn () => view('portal.dashboard'))->name('portal');
+    Route::get('/membership/apply', fn () => redirect('/apply/membership'));
+    Route::get('/research/submit', fn () => redirect('/apply/research'));
+    Route::get('/volunteer/apply', fn () => redirect('/apply/volunteer'));
+    Route::get('/enrol-{n}', [LearningController::class, 'enrolForm'])->whereNumber('n');
+    Route::post('/enrol-{n}', [LearningController::class, 'enrol'])->whereNumber('n');
+    Route::get('/my-saymha/profile', [PortalController::class, 'profile']);
+    Route::post('/my-saymha/profile', [PortalController::class, 'saveProfile']);
+    Route::get('/my-saymha/notifications', [PortalController::class, 'notifications']);
+    Route::get('/my-saymha/settings', [PortalController::class, 'settings']);
+    Route::post('/my-saymha/settings/password', [PortalController::class, 'changePassword']);
+    Route::post('/my-saymha/settings/sign-out-others', [PortalController::class, 'signOutOthers']);
+    Route::get('/my-saymha/membership', [PortalController::class, 'relationship'])->defaults('kind', 'membership');
+    Route::get('/my-saymha/volunteering', [PortalController::class, 'relationship'])->defaults('kind', 'volunteer');
+    Route::get('/my-saymha/research', [PortalController::class, 'research']);
+    Route::post('/pay/{payment}', [PaymentController::class, 'pay']);
+    Route::get('/payments/callback', [PaymentController::class, 'callback']);
+    Route::get('/my-saymha/learning', [LearningController::class, 'myLearning']);
+    Route::get('/my-saymha/certificates', [LearningController::class, 'myCertificates']);
+    Route::get('/apply/{kind}', [ApplicationController::class, 'start'])->where('kind', 'membership|volunteer|research');
+    Route::get('/my-saymha/applications', [ApplicationController::class, 'index']);
+    Route::get('/my-saymha/applications/{application}', [ApplicationController::class, 'show']);
+    Route::get('/my-saymha/applications/{application}/edit/{step}', [ApplicationController::class, 'edit'])->whereNumber('step');
+    Route::post('/my-saymha/applications/{application}/edit/{step}', [ApplicationController::class, 'save'])->whereNumber('step');
+    Route::post('/my-saymha/applications/{application}/submit', [ApplicationController::class, 'submit']);
+    Route::post('/my-saymha/applications/{application}/withdraw', [ApplicationController::class, 'withdraw']);
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/two-factor', [TwoFactorController::class, 'show']);
+    Route::post('/two-factor', [TwoFactorController::class, 'verify'])->middleware('throttle:10,5');
+});
+
+// Administration (staff only; per-kind permission checked again in the controller).
+Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(function () {
+    Route::get('/', [AdminController::class, 'overview']);
+    Route::get('/users', [AdminController::class, 'users']);
+    Route::post('/users/{user}/role', [AdminController::class, 'setRole']);
+    Route::post('/users/{user}/status', [AdminController::class, 'setStatus']);
+    Route::get('/records/{type}', [RecordController::class, 'index']);
+    Route::get('/records/{type}/new', [RecordController::class, 'form']);
+    Route::post('/records/{type}', [RecordController::class, 'save']);
+    Route::get('/records/{type}/{record}', [RecordController::class, 'form'])->whereNumber('record');
+    Route::post('/records/{type}/{record}', [RecordController::class, 'save'])->whereNumber('record');
+    Route::get('/enquiries', [AdminController::class, 'enquiries']);
+    Route::post('/enquiries/{enquiry}', [AdminController::class, 'enquiryStatus']);
+    Route::get('/finance', [AdminController::class, 'finance']);
+    Route::get('/settings', [AdminController::class, 'settings']);
+    Route::post('/settings', [AdminController::class, 'saveSettings']);
+    Route::get('/audit', [AdminController::class, 'audit_log']);
+    Route::get('/learning', [EnrolmentAdminController::class, 'index']);
+    Route::post('/enrolments/{enrolment}/result', [EnrolmentAdminController::class, 'result']);
+    Route::post('/courses/{course}/fee', [EnrolmentAdminController::class, 'fee']);
+    Route::get('/applications', [ApplicationReviewController::class, 'index']);
+    Route::get('/applications/{application}', [ApplicationReviewController::class, 'show']);
+    Route::get('/applications/{application}/document/{field}', [ApplicationReviewController::class, 'document']);
+    Route::post('/applications/{application}/{action}', [ApplicationReviewController::class, 'act']);
+});
+
+// Public informational pages (Level 1: no account needed).
+Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
+Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
+Route::get('/research-library', [PublicController::class, 'library']);
+Route::post('/sponsor-a-child', [DonationController::class, 'start']);
+Route::get('/thank-you', [DonationController::class, 'thanks']);
+Route::post('/webhooks/paystack', [PaymentController::class, 'webhook']);
+Route::get('/verify/{reference}', [LearningController::class, 'verify']);
+Route::get('/{page}', fn (string $page) => view('pages.'.$page))
+    ->where('page', 'about|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|get-help|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|volunteering');

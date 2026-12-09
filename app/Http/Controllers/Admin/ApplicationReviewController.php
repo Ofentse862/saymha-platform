@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Application;
+use App\Models\Course;
+use App\Models\Enrolment;
+use App\Models\Relationship;
+use App\Notifications\ApplicationUpdate;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class ApplicationReviewController extends Controller
+{
+    private function authorise(Request $r, Application $a): void
+    {
+        abort_unless($r->user()->canReview($a->kind), 404);
+    }
+
+    public function index(Request $r)
+    {
+        $q = Application::with('user')->where('status', '!=', 'draft')->latest('submitted_at');
+        foreach (['membership', 'volunteer', 'research'] as $k) {
+        }
+        $kinds = array_values(array_filter(['membership', 'volunteer', 'research'], fn ($k) => $r->user()->canReview($k)));
+        $q->whereIn('kind', $kinds);
+        if ($r->filled('kind')) {
+            $q->where('kind', $r->query('kind'));
+        }
+        if ($r->filled('status')) {
+            $q->where('status', $r->query('status'));
+        }
+
+        return view('admin.applications', ['apps' => $q->get()]);
+    }
+
+    public function show(Request $r, Application $application)
+    {
+        $this->authorise($r, $application);
+
+        return view('admin.application-show', ['a' => $application->load('user'), 'cfg' => config('applications.'.$application->kind), 'events' => $application->events()->with('actor')->orderBy('id')->get()]);
+    }
+
+    public function act(Request $r, Application $application, string $action)
+    {
+        $this->authorise($r, $application);
+        $a = $application;
+        $me = $r->user();
+        abort_if(in_array($a->status, ['draft', 'withdrawn', 'declined', 'approved'], true) && $action !== 'note', 403);
+        $note = trim((string) $r->input('note'));
+
+        DB::transaction(function () use ($a, $me, $action, $note, $r) {
+            switch ($action) {
+                case 'review':
+                    $a->update(['status' => 'under_review', 'reviewer_id' => $me->id]);
+                    $a->log('under_review', $me->id);
+                    break;
+                case 'request_info':
+                    $r->validate(['note' => 'required|string|max:2000']);
+                    $a->update(['status' => 'info_required', 'decision_note' => $note]);
+                    $a->log('info_requested', $me->id, $note);
+                    $a->user->notify(new ApplicationUpdate($a, 'Further information is needed for your application', $note));
+                    break;
+                case 'approve':
+                    $rel = $a->kind === 'volunteer' ? 'volunteer' : 'membership';
+                    if ($a->kind === 'research') {
+                        // Acceptance of a submission is not a membership or any other relationship.
+                        $a->update(['status' => 'approved', 'decided_by' => $me->id, 'decided_at' => now(), 'decision_note' => $note ?: null]);
+                        $a->log('approved', $me->id, $note ?: null);
+                        $a->user->notify(new ApplicationUpdate($a, 'Your submission has been accepted', $note ?: null));
+                        break;
+                    }
+                    $a->update(['status' => 'approved', 'decided_by' => $me->id, 'decided_at' => now(), 'decision_note' => $note ?: null]);
+                    // Approval never bypasses the compulsory induction: volunteers start as 'onboarding'.
+                    Relationship::updateOrCreate(['user_id' => $a->user_id, 'kind' => $rel], ['category' => $a->category, 'status' => $rel === 'volunteer' ? 'onboarding' : 'active', 'approved_at' => now(), 'approved_by' => $me->id]);
+                    if ($rel === 'volunteer' && ($induction = Course::where('slug', 'course-1')->first())) {
+                        Enrolment::firstOrCreate(['user_id' => $a->user_id, 'course_id' => $induction->id], ['status' => 'active']);
+                    }
+                    $a->log('approved', $me->id, $note ?: null);
+                    $a->user->notify(new ApplicationUpdate($a, 'Your application has been approved', $note ?: null));
+                    break;
+                case 'decline':
+                    $r->validate(['note' => 'required|string|max:2000']);
+                    $a->update(['status' => 'declined', 'decided_by' => $me->id, 'decided_at' => now(), 'decision_note' => $note]);
+                    $a->log('declined', $me->id, $note);
+                    $a->user->notify(new ApplicationUpdate($a, 'A decision has been made on your application', $note));
+                    break;
+                case 'note':
+                    $r->validate(['note' => 'required|string|max:2000']);
+                    $a->log('internal_note', $me->id, $note, true);
+                    break;
+                default:
+                    abort(404);
+            }
+            DB::table('audit_logs')->insert(['actor_id' => $me->id, 'action' => 'application.'.$action, 'subject_type' => 'application', 'subject_id' => $a->id, 'ip' => $r->ip(), 'created_at' => now()]);
+        });
+
+        return back()->with('status', 'Done.');
+    }
+
+    public function document(Request $r, Application $application, string $field)
+    {
+        $this->authorise($r, $application);
+        $path = ($application->data ?? [])[$field] ?? null;
+        abort_unless($path && str_starts_with($path, 'applications/'.$application->id.'/'), 404);
+
+        return response()->download(storage_path('app/private/'.$path));
+    }
+}

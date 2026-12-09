@@ -1,0 +1,5 @@
+@extends('auth.shell')@section('title','Second step')
+@section('left')<h2>Staff sign-in protection.</h2><p>Administration needs a second step so that a stolen password is not enough.</p>@endsection
+@section('card')<h1>{{ $setup ? 'Set up your second step' : 'Enter your code' }}</h1>
+@if($setup)<p class="lead">Add this key to an authenticator app on your phone, then enter the six-digit code it shows.</p><p><b style="letter-spacing:.08em;word-break:break-all">{{ $secret }}</b></p><p class="small muted">Or open this link on the phone with the app installed: <a href="{{ $uri }}">{{ $uri }}</a></p>@else<p class="lead">Enter the six-digit code from your authenticator app.</p>@endif
+<form method="post" action="/two-factor">@csrf<div class="field"><label for="code">Code</label><input class="inp" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required>@error('code')<p class="errmsg" role="alert">{{ $message }}</p>@enderror</div><button class="btn primary" style="width:100%;justify-content:center">Continue</button></form>@endsection

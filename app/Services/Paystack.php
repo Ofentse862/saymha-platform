@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Enrolment;
+use App\Models\Payment;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
+
+/**
+ * Paystack integration. Card details never reach SAYMHA: the person pays on Paystack's page.
+ * A payment is marked paid only after the amount and currency are confirmed with Paystack.
+ */
+class Paystack
+{
+    public static function enabled(): bool
+    {
+        return filled(config('services.paystack.secret'));
+    }
+
+    private function http()
+    {
+        return Http::withToken(config('services.paystack.secret'))->baseUrl(config('services.paystack.base'))->acceptJson()->timeout(20);
+    }
+
+    /** Returns the hosted payment page URL. */
+    public function initialize(Payment $p, string $email, string $callback): string
+    {
+        $p->provider_reference ??= 'SAY-'.strtoupper(Str::random(14));
+        $p->save();
+        $res = $this->http()->post('/transaction/initialize', [
+            'email' => $email, 'amount' => $p->amount_cents, 'currency' => $p->currency,
+            'reference' => $p->provider_reference, 'callback_url' => $callback,
+            'metadata' => ['payment_id' => $p->id, 'purpose' => $p->purpose],
+        ]);
+        abort_unless($res->ok() && ($res->json('status') === true), 502, 'Payment could not be started.');
+
+        return $res->json('data.authorization_url');
+    }
+
+    /** Confirm with Paystack and settle the payment. Safe to call repeatedly. */
+    public function settle(string $reference): ?Payment
+    {
+        $p = Payment::where('provider_reference', $reference)->first();
+        if (! $p) {
+            return null;
+        }
+        if ($p->status === 'paid') {
+            return $p;
+        }
+        $res = $this->http()->get('/transaction/verify/'.urlencode($reference));
+        $d = $res->json('data') ?? [];
+        if ($res->ok() && ($d['status'] ?? null) === 'success' && (int) ($d['amount'] ?? -1) === $p->amount_cents && strtoupper($d['currency'] ?? '') === $p->currency) {
+            DB::transaction(function () use ($p) {
+                $p->update(['status' => 'paid', 'paid_at' => now()]);
+                if ($p->purpose === 'course') {
+                    Enrolment::where('user_id', $p->user_id)->where('course_id', $p->purpose_id)->where('status', 'pending_payment')->update(['status' => 'active']);
+                }
+                DB::table('audit_logs')->insert(['actor_id' => null, 'action' => 'payment.paid', 'subject_type' => 'payment', 'subject_id' => $p->id, 'ip' => null, 'created_at' => now()]);
+            });
+        } elseif (($d['status'] ?? null) === 'failed' || ($d['status'] ?? null) === 'abandoned') {
+            $p->update(['status' => 'failed']);
+        }
+
+        return $p->fresh();
+    }
+
+    public static function validSignature(string $body, ?string $signature): bool
+    {
+        $secret = (string) config('services.paystack.secret');
+
+        return $secret !== '' && $signature && hash_equals(hash_hmac('sha512', $body, $secret), $signature);
+    }
+}

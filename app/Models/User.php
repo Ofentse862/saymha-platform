@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Notifications\Notifiable;
+
+#[Fillable(['name', 'first_name', 'surname', 'email', 'mobile', 'password', 'terms_accepted_at'])]
+#[Hidden(['password', 'remember_token', 'totp_secret'])]
+class User extends Authenticatable implements MustVerifyEmail
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'totp_secret' => 'encrypted',
+            'totp_confirmed_at' => 'datetime',
+        ];
+    }
+
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class);
+    }
+
+    public function relationships(): HasMany
+    {
+        return $this->hasMany(Relationship::class);
+    }
+
+    public function hasRole(string $key): bool
+    {
+        return $this->roles()->where('key', $key)->exists();
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->roles()->where('is_staff', true)->exists();
+    }
+
+    /** Active relationship of a kind: membership, volunteer or researcher. */
+    public function holds(string $kind): bool
+    {
+        return $this->relationships()->where('kind', $kind)->where('status', 'active')->exists();
+    }
+
+    /** Active or still onboarding (approved but not yet cleared to start). */
+    public function involved(string $kind): bool
+    {
+        return $this->relationships()->where('kind', $kind)->whereIn('status', ['active', 'onboarding'])->exists();
+    }
+
+    public function isLearningAdmin(): bool
+    {
+        return $this->hasRole('super_admin') || $this->hasRole('learning_admin');
+    }
+
+    /** May this person review applications of the given kind? */
+    public function canReview(string $kind): bool
+    {
+        $map = ['membership' => 'membership_reviewer', 'volunteer' => 'volunteer_coordinator', 'research' => 'research_editor'];
+
+        return $this->hasRole('super_admin') || ($map[$kind] ?? null) && $this->hasRole($map[$kind]);
+    }
+}

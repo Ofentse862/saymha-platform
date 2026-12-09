@@ -1,0 +1,66 @@
+[
+ {
+  "slug": "course-1",
+  "title": "SAYMHA Volunteer Induction and Organisational Practice",
+  "hours": 6,
+  "fee_cents": 0,
+  "summary": "The foundation for every SAYMHA volunteer, introducing the organisation, its mandate and the standards of conduct expected of all who work in its name.",
+  "audience": "New SAYMHA volunteers"
+ },
+ {
+  "slug": "course-2",
+  "title": "Youth Mental Health Literacy and Community Practice",
+  "hours": 12,
+  "fee_cents": 45000,
+  "summary": "A grounding in how young people experience mental health, and in how adults and peers can respond with understanding and skill.",
+  "audience": "Community members, youth workers, volunteers and educators"
+ },
+ {
+  "slug": "course-3",
+  "title": "Neurodiversity, Autism and ADHD in Educational and Community Settings",
+  "hours": 15,
+  "fee_cents": 55000,
+  "summary": "An introduction to neurodiversity, autism and ADHD, with practical approaches for classrooms, homes and community programmes.",
+  "audience": "Educators, school staff, parents, caregivers and youth workers"
+ },
+ {
+  "slug": "course-4",
+  "title": "Safeguarding and Child Protection in Youth-Serving Organisations",
+  "hours": 10,
+  "fee_cents": 0,
+  "summary": "Essential knowledge for every adult working with young people: safeguarding responsibilities, and the correct response when a concern arises.",
+  "audience": "Volunteers, staff, facilitators and partner organisations"
+ },
+ {
+  "slug": "course-5",
+  "title": "Ethical Engagement and Trauma-Informed Youth Practice",
+  "hours": 12,
+  "fee_cents": 45000,
+  "summary": "Principles for engaging young people ethically and with an awareness of trauma, whether facilitating a session, leading a project or collecting research data.",
+  "audience": "Facilitators, volunteers, researchers and youth workers"
+ },
+ {
+  "slug": "course-6",
+  "title": "Community Development, Youth Participation and Programme Facilitation",
+  "hours": 15,
+  "fee_cents": 55000,
+  "summary": "Practical competencies for community work, and for designing and facilitating programmes in which young people participate meaningfully.",
+  "audience": "Chapter leaders, youth leaders, community organisers and facilitators"
+ },
+ {
+  "slug": "course-7",
+  "title": "Project Management and Programme Administration",
+  "hours": 15,
+  "fee_cents": 55000,
+  "summary": "The fundamentals of planning, delivering and reporting on a project, developed for practitioners building programmes in schools, communities and non-profit organisations.",
+  "audience": "Programme coordinators, volunteers, chapter officers and early-career professionals"
+ },
+ {
+  "slug": "course-8",
+  "title": "Research Methods, Academic Writing and Evidence-Based Practice",
+  "hours": 20,
+  "fee_cents": 65000,
+  "summary": "A practical introduction to research design, ethics and academic writing, for those who wish to contribute evidence or apply it with rigour.",
+  "audience": "Undergraduate and postgraduate students, emerging researchers and practitioners"
+ }
+]
