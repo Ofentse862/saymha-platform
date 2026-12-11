@@ -54,7 +54,7 @@ Route::middleware('auth')->group(function () {
 
 // My SAYMHA (Level 2: signed in with a verified email).
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/my-saymha', fn () => view('portal.dashboard'))->name('portal');
+    Route::get('/my-saymha', [PortalController::class, 'dashboard'])->name('portal');
     Route::get('/membership/apply', fn () => redirect('/apply/membership'));
     Route::get('/research/submit', fn () => redirect('/apply/research'));
     Route::get('/volunteer/apply', fn () => redirect('/apply/volunteer'));
@@ -68,8 +68,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/my-saymha/settings/sign-out-others', [PortalController::class, 'signOutOthers']);
     Route::get('/my-saymha/settings/export', [PortalController::class, 'export'])->middleware('throttle:5,10');
     Route::post('/my-saymha/settings/delete', [PortalController::class, 'deleteAccount'])->middleware('throttle:5,10');
-    Route::get('/my-saymha/membership', [PortalController::class, 'relationship'])->defaults('kind', 'membership');
-    Route::get('/my-saymha/volunteering', [PortalController::class, 'relationship'])->defaults('kind', 'volunteer');
+    Route::get('/my-saymha/membership', [PortalController::class, 'membership']);
+    Route::get('/my-saymha/volunteering', [PortalController::class, 'volunteering']);
     Route::get('/my-saymha/research', [PortalController::class, 'research']);
     Route::post('/my-saymha/membership/renew', [PortalController::class, 'renew'])->middleware('throttle:10,10');
     Route::get('/my-saymha/membership/card', [PortalController::class, 'card']);
@@ -130,5 +130,9 @@ Route::get('/thank-you', [DonationController::class, 'thanks']);
 Route::post('/webhooks/paystack', [PaymentController::class, 'webhook'])->middleware('throttle:120,1');
 Route::get('/verify-member/{number}', [LearningController::class, 'verifyMember'])->middleware('throttle:30,1');
 Route::get('/verify/{reference}', [LearningController::class, 'verify'])->middleware('throttle:30,1');
+Route::redirect('/volunteering', '/volunteer', 301);
+Route::get('/volunteer', fn () => view('pages.volunteer'));
+Route::get('/volunteer/opportunities', fn () => view('pages.volunteer-opportunities'));
+Route::get('/volunteer/training', fn () => view('pages.volunteer-training'));
 Route::get('/{page}', fn (string $page) => view('pages.'.$page))
-    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|get-help|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|volunteering');
+    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|get-help|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|youth-participation|opportunities');

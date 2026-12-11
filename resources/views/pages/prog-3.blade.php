@@ -10,7 +10,7 @@
   <h2 style="margin-top:44px">What it aims to do</h2><ul class="ticks"><li>Improve understanding of neurodivergence in school communities</li><li>Support teachers with practical, classroom-ready strategies</li><li>Involve parents and caregivers</li><li>Reach under-resourced schools with accessible materials</li></ul>
   <h2 style="margin-top:44px">Who it is for</h2><p>Educators, school management, learners, parents and caregivers.</p>
  </div>
- <aside class="panelbox"><h3>Related pillar</h3><p class="small"><a href="/pillar-4">Neurodivergence and Inclusive Educational Development</a></p><hr><h3>Get involved</h3><p class="small">Schools, universities and organisations can start a partnership enquiry, and individuals can volunteer or join as members.</p><a class="btn primary" href="/partnerships" style="width:100%;justify-content:center">Start an enquiry</a><p style="margin-top:12px"><a class="btn line" href="/my-saymha" style="width:100%;justify-content:center">Volunteer</a></p></aside>
+ <aside class="panelbox"><h3>Related pillar</h3><p class="small"><a href="/pillar-4">Neurodivergence and Inclusive Educational Development</a></p><hr><h3>Take part</h3><p class="small">Schools, universities and organisations can start a partnership enquiry, and individuals can volunteer or join as members.</p><a class="btn primary" href="/partnerships" style="width:100%;justify-content:center">Start an enquiry</a><p style="margin-top:12px"><a class="btn line" href="/my-saymha" style="width:100%;justify-content:center">Volunteer</a></p></aside>
 </div></div></section></main>
 
 @endsection

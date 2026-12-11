@@ -14,7 +14,7 @@ class PublicPagesTest extends TestCase
         $pages = array_map(fn ($f) => basename($f, '.blade.php'), array_merge(glob(resource_path('views/pages/*.blade.php')), [resource_path('views/pages/research-library.blade.php')]));
         $this->assertNotEmpty($pages);
         foreach ($pages as $p) {
-            $url = $p === 'home' ? '/' : '/'.$p;
+            $url = $p === 'home' ? '/' : '/'.str_replace('volunteer-', 'volunteer/', $p);
             $this->get($url)->assertOk()->assertSee('SAYMHA');
         }
     }

@@ -10,7 +10,7 @@
   <h2 style="margin-top:44px">What it aims to do</h2><ul class="ticks"><li>Build mental health literacy among learners</li><li>Equip teachers and school management to recognise difficulty and refer well</li><li>Establish provincial coordination for schools that join</li><li>Document practice so that it can inform research and policy</li></ul>
   <h2 style="margin-top:44px">Who it is for</h2><p>High schools, school management teams, teachers, learners, parents and caregivers.</p>
  </div>
- <aside class="panelbox"><h3>Related pillar</h3><p class="small"><a href="/pillar-2">National Youth Mental Health Education and Advocacy</a></p><hr><h3>Get involved</h3><p class="small">Schools, universities and organisations can start a partnership enquiry, and individuals can volunteer or join as members.</p><a class="btn primary" href="/partnerships" style="width:100%;justify-content:center">Start an enquiry</a><p style="margin-top:12px"><a class="btn line" href="/my-saymha" style="width:100%;justify-content:center">Volunteer</a></p></aside>
+ <aside class="panelbox"><h3>Related pillar</h3><p class="small"><a href="/pillar-2">National Youth Mental Health Education and Advocacy</a></p><hr><h3>Take part</h3><p class="small">Schools, universities and organisations can start a partnership enquiry, and individuals can volunteer or join as members.</p><a class="btn primary" href="/partnerships" style="width:100%;justify-content:center">Start an enquiry</a><p style="margin-top:12px"><a class="btn line" href="/my-saymha" style="width:100%;justify-content:center">Volunteer</a></p></aside>
 </div></div></section></main>
 
 @endsection

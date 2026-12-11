@@ -37,7 +37,9 @@ class EnrolmentAdminController extends Controller
                     'reference' => 'SAYMHA-C'.$course->id.'-'.strtoupper(Str::random(8)), 'issued_at' => now(),
                 ]);
                 if ($course->slug === 'course-1') {
-                    Relationship::where('user_id', $enrolment->user_id)->where('kind', 'volunteer')->where('status', 'onboarding')->update(['status' => 'active']);
+                    if ($rel = Relationship::with('user')->where('user_id', $enrolment->user_id)->where('kind', 'volunteer')->where('status', 'onboarding')->first()) {
+                        \App\Support\Volunteering::tryActivate($rel);
+                    }
                 }
             } else {
                 $enrolment->save();

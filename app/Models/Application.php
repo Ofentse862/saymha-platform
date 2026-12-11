@@ -37,6 +37,21 @@ class Application extends Model
         $this->events()->create(['event' => $event, 'actor_id' => $actorId, 'note' => $note, 'internal' => $internal]);
     }
 
+    /** Plain-language status. An approved volunteer application is a conditional acceptance. */
+    public function statusLabel(): string
+    {
+        if ($this->kind === 'volunteer' && $this->status === 'approved') {
+            return 'Conditionally accepted';
+        }
+
+        return ucwords(str_replace('_', ' ', $this->status));
+    }
+
+    public function kindLabel(): string
+    {
+        return ['membership' => 'Membership', 'volunteer' => 'Volunteering', 'research' => 'Research'][$this->kind] ?? ucfirst($this->kind);
+    }
+
     public function isEditableByApplicant(): bool
     {
         return in_array($this->status, ['draft', 'info_required'], true);

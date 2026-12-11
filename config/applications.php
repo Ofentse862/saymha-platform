@@ -6,6 +6,8 @@
  */
 $provinces = ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape'];
 
+$vol = require __DIR__.'/volunteering.php';
+
 return [
     'membership' => [
         'title' => 'Membership Application',
@@ -55,10 +57,11 @@ return [
                 'province' => ['label' => 'Province', 'type' => 'select', 'options' => $provinces, 'required' => true],
                 'city' => ['label' => 'Town or city', 'type' => 'text', 'required' => true],
             ]],
-            'availability' => ['title' => 'Availability and interests', 'fields' => [
-                'availability' => ['label' => 'Availability', 'type' => 'select', 'options' => ['Weekdays', 'Weekends', 'Evenings', 'Flexible'], 'required' => true],
-                'interests' => ['label' => 'Where would you like to contribute?', 'type' => 'checkboxes', 'required' => true, 'options' => [
-                    'Schools and campuses', 'Community engagement', 'Research support', 'Events', 'Communications', 'Administration']],
+            'availability' => ['title' => 'Areas, availability and mode', 'fields' => [
+                'interests' => ['label' => 'Which areas would you like to contribute to?', 'type' => 'checkboxes', 'required' => true, 'options' => array_column($vol['departments'], 'name')],
+                'mode' => ['label' => 'Remote or in person', 'type' => 'select', 'options' => $vol['modes'], 'required' => true],
+                'availability' => ['label' => 'When are you available?', 'type' => 'select', 'options' => ['Weekdays', 'Weekends', 'Evenings', 'Flexible'], 'required' => true],
+                'commitment' => ['label' => 'Time you can commit', 'type' => 'select', 'options' => $vol['commitments'], 'required' => true],
             ]],
             'motivation' => ['title' => 'Motivation and experience', 'fields' => [
                 'motivation' => ['label' => 'Why would you like to volunteer with SAYMHA?', 'type' => 'textarea', 'required' => true],

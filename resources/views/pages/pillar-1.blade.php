@@ -14,6 +14,6 @@
 <h2 style="margin:64px 0 24px">Related programmes</h2>
 <div class="cards3"><a class="card" href="/prog-6"><figure class="ph " style="aspect-ratio:3/2"><img src="/photos/prog-research.jpg" alt="Collaborative research projects" loading="lazy" onerror="this.remove()"></figure><div class="cb"><span class="tag">Researchers</span><h3>Collaborative research projects</h3><p>Research projects developed with universities, researchers and young people on youth mental health, neurodivergence and educational environments.</p><span class="more">Read more</span></div></a></div>
 </div></section>
-<section class="s tint"><div class="wrap"><div class="cta"><div><h2>Take part in this work</h2><p>Become a member, volunteer or partner, or explore the learning and research that supports this pillar.</p></div><div class="acts"><a class="btn primary" href="/participation">Get involved</a><a class="btn line" href="/research">Research and Scholarship</a></div></div></div></section></main>
+<section class="s tint"><div class="wrap"><div class="cta"><div><h2>Take part in this work</h2><p>Volunteer, become a member or partner, or explore the learning and research that supports this pillar.</p></div><div class="acts"><a class="btn primary" href="/participation">Get involved</a><a class="btn line" href="/research">Research and Scholarship</a></div></div></div></section></main>
 
 @endsection
