@@ -20,7 +20,7 @@ class MembershipReminder extends Notification
         return (new MailMessage)->subject($this->headline)
             ->greeting('Dear '.($notifiable->first_name ?: 'member').',')
             ->line($this->headline.'.')
-            ->line('Membership runs for one year. Renewal before the end date keeps voting rights and member provisions in effect.')
+            ->line('Membership runs for one year. Renewal before the end date keeps member provisions in effect.')
             ->action('Renew my membership', url('/my-saymha/membership'));
     }
 

@@ -19,7 +19,7 @@
   <h2 id="approach" style="margin-top:56px">Our approach</h2>
   <div class="steps4"><div class="step"><span class="n">1</span><h3>Start with institutions</h3><p>Young people develop within schools, families and communities. SAYMHA engages these institutions in order to strengthen the environments in which young people learn and grow.</p></div><div class="step"><span class="n">2</span><h3>Build the evidence</h3><p>Research and documented practice inform every programme and every position that SAYMHA adopts.</p></div><div class="step"><span class="n">3</span><h3>Teach what is learned</h3><p>Findings are returned to educators, learners and communities through courses, open learning and workshops.</p></div><div class="step"><span class="n">4</span><h3>Develop young leaders</h3><p>Young people participate at every level, as learners, researchers, advocates and leaders.</p></div></div>
   <h2 id="membership" style="margin-top:56px">Membership</h2>
-  <p>SAYMHA is a membership association. Members support its objects, take part in its programmes and learning, and vote at general meetings. Membership is annual, the fee is R{{ \App\Support\Membership::feeRands() }} for every category, and it is renewed by payment.</p>
+  <p>SAYMHA is a membership association. Members support its objects, take part in its programmes and learning, and receive its member provisions. Membership is annual, the fee is R{{ \App\Support\Membership::feeRands() }} for every category, and it is renewed by payment.</p>
   <p><a class="btn line" href="/membership">About membership</a></p>
   <h2 id="documents" style="margin-top:56px">Policies and institutional documents</h2>
   <p>SAYMHA is governed by published policies on safeguarding, privacy, ethics and conduct.</p>
