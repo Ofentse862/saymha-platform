@@ -5,5 +5,5 @@
   <div><p class="fh">Take part</p><ul><li><a href="/volunteer">Volunteer</a></li><li><a href="/membership">Membership</a></li><li><a href="/participation">Participation</a></li><li><a href="/chapters">Chapters</a></li><li><a href="/partnerships">Partner with SAYMHA</a></li></ul></div>
   <div><p class="fh">Help</p><ul><li><a href="/contact">Contact</a></li><li><a href="/sponsor">Sponsor a Child</a></li><li><a href="/learning">Learning and Research</a></li></ul></div>
  </div>
- <div class="fine"><span><a href="/privacy">Privacy Notice</a> · <a href="/terms">Terms of Use</a> · <a href="/accessibility">Accessibility Statement</a> · <a href="/safeguarding">Safeguarding</a> · <a href="/complaints">Complaints Procedure</a></span></div>
+ <div class="fine"><p class="legal" style="margin:0"><a href="/privacy">Privacy Notice</a><a href="/terms">Terms of Use</a><a href="/accessibility">Accessibility Statement</a></p><p class="legal" style="margin:0"><a href="/safeguarding">Safeguarding</a><a href="/complaints">Complaints Procedure</a><a href="/policies">Policies and documents</a></p><p class="copy" style="margin:0">© {{ date('Y') }} South African Youth Mental Health Association</p></div>
 </div></footer>

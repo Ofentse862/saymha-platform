@@ -40,7 +40,7 @@ class PortalController extends Controller
 
     public function changePassword(Request $r)
     {
-        $d = $r->validate(['current_password' => 'required|current_password', 'password' => ['required', 'confirmed', Password::min(10)]]);
+        $d = $r->validate(['current_password' => 'required|current_password', 'password' => ['required', 'confirmed', new \App\Rules\StrongPassword([$r->user()?->email, $r->user()?->first_name, $r->user()?->surname])]]);
         $r->user()->forceFill(['password' => Hash::make($d['password'])])->save();
         Auth::logoutOtherDevices($d['password']);
 

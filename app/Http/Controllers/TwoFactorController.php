@@ -40,6 +40,7 @@ class TwoFactorController extends Controller
         }
         $r->session()->regenerate();
         $r->session()->put('2fa_ok', true);
+        \App\Http\Middleware\AdminAccess::issue($r);
 
         return redirect(SafeRedirect::path($r->session()->pull('url.intended'), '/admin'));
     }

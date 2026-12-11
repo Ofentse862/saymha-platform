@@ -35,9 +35,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [PasswordController::class, 'form'])->name('password.reset');
     Route::post('/reset-password', [PasswordController::class, 'update'])->name('password.update');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:30,1');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:60,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:8,10');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:30,60');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
@@ -107,7 +107,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 // Administration (staff only; per-kind permission checked again in the controller).
-Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'overview']);
     Route::get('/search', [AdminController::class, 'search'])->middleware('throttle:60,1');
     Route::get('/users', [AdminController::class, 'users']);
@@ -148,6 +148,7 @@ Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(functio
     Route::get('/finance.csv', [AdminController::class, 'financeCsv'])->middleware('throttle:10,1');
     Route::get('/settings', [AdminController::class, 'settings']);
     Route::post('/settings', [AdminController::class, 'saveSettings']);
+    Route::post('/settings/quote', [AdminController::class, 'saveQuote']);
     Route::post('/settings/membership-fee', [AdminController::class, 'saveMembershipFee']);
     Route::get('/audit', [AdminController::class, 'audit_log']);
     Route::get('/learning', [EnrolmentAdminController::class, 'index']);
@@ -165,9 +166,9 @@ Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers
 Route::get('/sitemap.xml', function () {
     $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search'])->reject(fn ($p) => $p === '/search')
         ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering'], true))->map(fn ($n) => '/'.$n))->unique()->values();
-    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(url($p)).'</loc></url>')->implode('').'</urlset>';
+    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(rtrim((string) config('app.url'), '/').($p === '/' ? '/' : $p)).'</loc></url>')->implode('').'</urlset>';
 
-    return response($xml, 200, ['Content-Type' => 'application/xml']);
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
 });
 Route::get('/search', [PublicController::class, 'search'])->middleware('throttle:60,1');
 Route::get('/research-library', [PublicController::class, 'library']);

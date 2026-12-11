@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
+use App\Rules\StrongPassword;
+use App\Services\Captcha;
 
 class AuthController extends Controller
 {
@@ -30,15 +31,26 @@ class AuthController extends Controller
 
     public function register(Request $r)
     {
+        // At most three accounts per address per hour. Only completed registrations count against the limit.
+        $regKey = 'register|'.$r->ip();
+        if (RateLimiter::tooManyAttempts($regKey, 3)) {
+            return back()->withErrors(['email' => 'Too many accounts have been created from this connection. Please try again in an hour.'])->withInput($r->except('password', 'password_confirmation'));
+        }
         $data = $r->validate([
             'first_name' => ['required', 'string', 'max:100'],
             'surname' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email:rfc', 'max:190', 'unique:users,email'],
             'mobile' => ['nullable', 'string', 'max:30'],
-            'password' => ['required', 'confirmed', Password::min(10)],
+            'password' => ['required', 'confirmed', new StrongPassword([$r->input('first_name'), $r->input('surname'), $r->input('email'), strstr((string) $r->input('email'), '@', true) ?: null])],
             'terms' => ['accepted'],
             'privacy' => ['accepted'],
+        ], [
+            'terms.accepted' => 'You must accept the Terms of Use to create an account.',
+            'privacy.accepted' => 'You must acknowledge the Privacy Notice to create an account.',
         ]);
+        if (! Captcha::passes($r)) {
+            return back()->withErrors(['captcha' => 'Please complete the verification challenge and try again.'])->withInput($r->except('password', 'password_confirmation'));
+        }
 
         $user = User::create([
             'name' => trim($data['first_name'].' '.$data['surname']),
@@ -49,6 +61,7 @@ class AuthController extends Controller
             'password' => $data['password'],
             'terms_accepted_at' => now(),
         ]);
+        RateLimiter::hit($regKey, 3600);
         // Deliberately no role and no relationship: an account is not a membership.
         $this->audit($user, 'account.registered', $r);
         event(new Registered($user));
@@ -70,7 +83,7 @@ class AuthController extends Controller
         }
 
         if (! Auth::attempt(['email' => strtolower($cred['email']), 'password' => $cred['password'], 'status' => 'active'], $r->boolean('remember'))) {
-            RateLimiter::hit($key, 300);
+            RateLimiter::hit($key, 60);
             RateLimiter::hit($acct, 3600);
 
             return back()->withErrors(['email' => 'The email address or password is incorrect.'])->onlyInput('email');

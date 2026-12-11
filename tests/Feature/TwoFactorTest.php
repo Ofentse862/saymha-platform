@@ -16,7 +16,7 @@ class TwoFactorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['saymha.require_staff_2fa' => true]);
+        config(['saymha.require_staff_2fa' => true, 'session.secure' => false]);
         $this->seed(RoleSeeder::class);
     }
 
@@ -51,8 +51,11 @@ class TwoFactorTest extends TestCase
         $secret = $u->fresh()->totp_secret;
         $this->actingAs($u)->post('/two-factor', ['code' => '000000'])->assertSessionHasErrors('code');
         $this->actingAs($u)->get('/admin')->assertRedirect('/two-factor');
-        $this->actingAs($u)->post('/two-factor', ['code' => Totp::code($secret)])->assertRedirect('/admin');
-        $this->actingAs($u)->get('/admin')->assertOk();
+        $ok = $this->actingAs($u)->post('/two-factor', ['code' => Totp::code($secret)])->assertRedirect('/admin');
+        $gate = $ok->getCookie(\App\Http\Middleware\AdminAccess::cookieName());
+        $this->assertNotNull($gate);
+        $this->assertSame('strict', strtolower($ok->getCookie(\App\Http\Middleware\AdminAccess::cookieName(), false, false)->getSameSite()));
+        $this->actingAs($u)->withCookie(\App\Http\Middleware\AdminAccess::cookieName(), $gate->getValue())->get('/admin')->assertOk();
         $this->assertNotNull($u->fresh()->totp_confirmed_at);
     }
 

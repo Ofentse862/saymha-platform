@@ -17,6 +17,6 @@
 <details><summary>What happens if my membership lapses?</summary><p>Member provisions are suspended and the member may not vote until the fee is paid. The member’s records and certificates are retained.</p></details>
 <details><summary>Will my details appear in a member directory?</summary><p>Only if you choose to be listed. Directory participation is optional and based on your consent, which you can withdraw at any time.</p></details>
 <details><summary>Can I be a member and a volunteer?</summary><p>Yes. Membership and volunteering are separate relationships with separate applications, and neither confers the other.</p></details>
-</div></div><aside class="panelbox"><h3>Apply</h3><a class="btn primary" href="/login?next=/membership/apply" style="width:100%;justify-content:center">Apply for membership</a><hr><p class="small">For volunteering, see <a href="/volunteer">Volunteering</a>.</p></aside></div></div></section></main>
+</div></div><aside class="panelbox"><h3>Apply</h3><p class="small muted" style="margin:0">Applications are made from your account, once it has been created and verified.</p><hr><p class="small">For volunteering, see <a href="/volunteer">Volunteering</a>.</p></aside></div></div></section></main>
 
 @endsection
