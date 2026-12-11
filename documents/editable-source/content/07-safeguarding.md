@@ -91,8 +91,6 @@ Because SAYMHA's personnel include teachers, psychology graduates and other prof
 | National Directors and programme leads | Complete a safeguarding risk assessment before any activity involving children and confirm that its controls are in place. |
 | All SAYMHA personnel | Follow this policy and the Code of Ethics and Conduct, complete training before working with children, and report every concern without delay. |
 
-The Safeguarding Lead receives every safeguarding concern. Until the Board appoints a Safeguarding Lead, that duty is held by the Executive Director, Ofentse Percy Mohloke. The holder of the office is named in the organisation details page of this document.
-
 ## Safer recruitment and screening
 
 No person may work with children in SAYMHA's name until the following steps are complete for their role:

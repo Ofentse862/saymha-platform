@@ -147,19 +147,6 @@ The Board keeps a register of the organisation's principal risks and reviews it 
 - growth of chapters or programmes faster than quality can be maintained;
 - loss of independence through the terms of funding or partnership.
 
-## Office-bearers and delegated authority
-
-The Executive Director, Ofentse Percy Mohloke, holds the executive authority of the organisation and is the first signatory of its policies. Until the Board has elected a Chairperson, a Secretary and a Treasurer, the Executive Director convenes the founding meeting, keeps the interim record of decisions and reports every decision taken under delegated authority to the Board at its first meeting.
-
-| Office | Holder | Appointed by |
-|---|---|---|
-| Executive Director and Founder | Ofentse Percy Mohloke | Founding resolution |
-| Chairperson of the Board | [NAME TO BE CONFIRMED] | The Board |
-| Secretary of the Board | [NAME TO BE CONFIRMED] | The Board |
-| Treasurer | [NAME TO BE CONFIRMED] | The Board |
-
-The register of directors, with the date on which each director was appointed, is kept by the Secretary and is available for inspection by members.
-
 ## Review
 
 The Board reviews this charter every year, and after any significant governance failure. Changes that alter the Founding Constitution are made only in the way that document provides.

@@ -16,8 +16,7 @@ status: This text is the founding governing framework in the form SAYMHA propose
 1. The organisation is called the South African Youth Mental Health Association, abbreviated SAYMHA, and is referred to in this document as "the Association".
 2. The Association is a youth-led, non-profit, non-partisan and non-sectarian body. It is independent of every political party, government, university, funder and partner with which it works.
 3. The Association exists for the public benefit. It does not distribute any income or property to its members, directors or office-bearers, except as reasonable remuneration for services actually rendered.
-4. The Association was founded by Ofentse Percy Mohloke, who is its first Executive Director. The registered name, form and registration particulars of the Association, and its registered office, are stated in the organisation details page of this document and in its register of directors.
-5. Headings in this document are for convenience. Where a term is defined in the Glossary at the end of this document, it carries that meaning.
+4. Headings in this document are for convenience. Where a term is defined in the Glossary at the end of this document, it carries that meaning.
 
 ## Vision, mission and values
 

@@ -125,7 +125,7 @@ The SAYMHA name, logo and identity are used according to the brand guidelines. C
 
 ## Contact details
 
-The official channels of the organisation are its website, www.saymha.org.za, and the postal, physical and email addresses shown in the organisation details page of each document in this suite ([OFFICIAL EMAIL ADDRESS AND SOCIAL MEDIA ACCOUNTS TO BE CONFIRMED]). The Executive Director, Ofentse Percy Mohloke, is the organisation's spokesperson unless the Board designates another person in writing. Anyone who finds an unofficial channel using the organisation's name should report it to the communications lead.
+SAYMHA publishes its official channels through its own communications, and keeps them current. Anyone who finds an unofficial channel using the organisation's name should report it to the communications lead.
 
 ## Breach and review
 

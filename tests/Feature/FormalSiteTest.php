@@ -9,21 +9,13 @@ class FormalSiteTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_identity_and_legal_pages_render_and_name_the_executive_director(): void
+    public function test_legal_pages_render_without_names_numbers_or_placeholders(): void
     {
-        config(['organisation.show_placeholders' => true]);
-        foreach (['about', 'leadership', 'documents', 'privacy', 'terms', 'accessibility', 'safeguarding', 'complaints', 'contact'] as $page) {
-            $this->get('/'.$page)->assertOk();
+        foreach (['about', 'documents', 'privacy', 'terms', 'accessibility', 'safeguarding', 'complaints', 'contact'] as $page) {
+            $r = $this->get('/'.$page)->assertOk();
+            $r->assertDontSee('TO BE CONFIRMED', false)->assertDontSee('Mohloke', false);
         }
-        $this->get('/leadership')->assertSee('Ofentse Percy Mohloke')->assertSee('REGISTRATION NUMBER TO BE CONFIRMED', false);
-    }
-
-    public function test_unconfirmed_facts_are_hidden_in_production_and_never_invented(): void
-    {
-        config(['organisation.show_placeholders' => false, 'organisation.registration_number' => null]);
-        $this->get('/about')->assertOk()->assertDontSee('TO BE CONFIRMED', false)->assertDontSee('Registration number');
-        config(['organisation.registration_number' => 'ABC-123']);
-        $this->get('/about')->assertSee('ABC-123');
+        $this->get('/leadership')->assertNotFound();
     }
 
     public function test_every_published_document_exists_on_disk(): void

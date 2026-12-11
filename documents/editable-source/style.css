@@ -133,18 +133,3 @@ section.back { page: back; position: relative; height: 297mm; width: 210mm; over
 
 li.chk { list-style: none; margin-left: -5mm; padding-left: 7mm; position: relative; }
 li.chk::before { content: ''; position: absolute; left: 0; top: 1.2mm; width: 3.2mm; height: 3.2mm; border: .9pt solid var(--green); border-radius: .6mm; }
-
-/* ------------------------------------------------------------ document control page */
-section.control { break-after: page; font-size: 8.6pt; }
-section.control h1 { margin-bottom: 4mm; }
-section.control h3 { font: 700 8pt Montserrat, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--green); margin: 5mm 0 1.6mm; }
-table.ctl { width: 100%; border-collapse: collapse; margin: 0; }
-table.ctl th, table.ctl td { border: .5pt solid var(--rule); padding: 1.3mm 2.2mm; text-align: left; vertical-align: top; line-height: 1.35; }
-table.ctl.kv th { width: 36%; background: var(--gtint); color: var(--forest); font-weight: 600; }
-table.ctl tr:first-child th { background: var(--gtint); }
-.ph { background: var(--otint); color: #6a3d00; padding: 0 1mm; border-radius: .6mm; }
-.sign { display: flex; gap: 14mm; margin-top: 9mm; font-size: 8.4pt; }
-.sign > div { width: 60mm; }
-.sign span { display: block; border-bottom: .7pt solid var(--ink); height: 12mm; margin-bottom: 1.4mm; }
-.b-id { font: 600 9pt Montserrat, sans-serif; color: var(--orange); font-style: normal; }
-section.control h3.pb { break-before: page; margin-top: 0; }

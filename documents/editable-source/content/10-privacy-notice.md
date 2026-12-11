@@ -19,15 +19,7 @@ SAYMHA works with children, and with information about mental health and neurodi
 
 ## Who is responsible
 
-The Association is the responsible party. It has an Information Officer, appointed by the Board, who is responsible for ensuring that it complies with the Act, for dealing with requests, and for working with the Information Regulator. Questions about this notice, or a request to exercise a right described below, are directed to the Information Officer.
-
-| Detail | Entry |
-|---|---|
-| Responsible party | South African Youth Mental Health Association |
-| Information Officer | Ofentse Percy Mohloke, Executive Director |
-| Registration with the Information Regulator | [INFORMATION REGULATOR REGISTRATION TO BE CONFIRMED] |
-| Address for requests | [PHYSICAL ADDRESS TO BE CONFIRMED] |
-| Email address for requests | [INFORMATION OFFICER EMAIL ADDRESS TO BE CONFIRMED] |
+The Association is the responsible party. It has an Information Officer, appointed by the Board, who is responsible for ensuring that it complies with the Act, for dealing with requests, and for working with the Information Regulator. Questions about this notice, or a request to exercise a right described below, are directed to the Information Officer through the means SAYMHA provides on its public channels.
 
 ## The information we may collect
 
@@ -122,7 +114,7 @@ You have the right to:
 
 Where you are the parent or guardian of a child, you may exercise these rights on the child's behalf, and the child's own views are taken into account.
 
-To make a request, write to the Information Officer at the address or email address shown in the table in the section on who is responsible. We may need to confirm your identity first, and in the case of a child's information, your relationship to the child. We respond within a reasonable time, and where the law sets a time, within that time. The Promotion of Access to Information Act 2 of 2000 also gives a right of access to records held by private bodies in certain circumstances.
+To make a request, use the means that SAYMHA provides through its public channels for requests to the Information Officer. We may need to confirm your identity first, and in the case of a child's information, your relationship to the child. We respond within a reasonable time, and where the law sets a time, within that time. The Promotion of Access to Information Act 2 of 2000 also gives a right of access to records held by private bodies in certain circumstances.
 
 ## A note for young people
 

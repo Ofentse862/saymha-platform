@@ -61,9 +61,6 @@
 
 
 
-<section class="s tint"><div class="wrap"><div class="sechead"><h2>An accountable organisation</h2><p>{{ config('organisation.legal_name') }} is led by its founder and Executive Director, Ofentse Percy Mohloke, and is governed under a published constitution, board charter and safeguarding policy.</p></div>
- <div class="cards3"><a class="card" href="/leadership"><div class="cb"><span class="tag">Leadership</span><h3>Who leads SAYMHA</h3><p>The Executive Director and the office-bearers of the organisation.</p><span class="more">Meet the leadership</span></div></a><a class="card" href="/documents"><div class="cb"><span class="tag">Governance</span><h3>22 published policies</h3><p>Constitution, safeguarding, privacy, ethics and finance, each with an owner and a review date.</p><span class="more">Read the documents</span></div></a><a class="card" href="/about#legal"><div class="cb"><span class="tag">Legal status</span><h3>Registration and contact details</h3><p>The registered details and addresses of the organisation.</p><span class="more">View legal details</span></div></a></div></div></section>
-
 <section class="s sponsorband"><div class="wrap"><div class="ed2">
  <div><span class="label">Sponsor a Child</span><h2>Every child deserves access to opportunities that support their learning and wellbeing.</h2><p>Your contribution enables SAYMHA to extend mental health education, learning opportunities and youth development to a greater number of learners.</p><p style="margin-top:22px"><a class="btn primary" href="/sponsor">Sponsor a child today</a></p></div>
  <figure class="ph " style="aspect-ratio:4/3"><img src="/photos/sponsor.jpg" alt="Smiling learners in school uniform" loading="lazy" onerror="this.remove()"></figure>

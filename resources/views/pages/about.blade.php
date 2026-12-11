@@ -4,7 +4,7 @@
 <main id="main">
 <div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / About SAYMHA</div><h1>About SAYMHA</h1><p class="lead">A youth-focused organisation working across mental health education, research, advocacy, institutional engagement and youth development.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/about.jpg" alt="Young people and an educator in conversation" loading="lazy" onerror="this.remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout">
- <nav aria-label="About pages" class="subnav"><ul><li><a href="#who">Who we are</a></li><li><a href="#vision">Vision and mission</a></li><li><a href="#mandate">Organisational mandate</a></li><li><a href="#values">Principles and values</a></li><li><a href="#approach">Our approach</a></li><li><a href="#documents">Policies and documents</a></li><li><a href="#legal">Legal status</a></li></ul></nav>
+ <nav aria-label="About pages" class="subnav"><ul><li><a href="#who">Who we are</a></li><li><a href="#vision">Vision and mission</a></li><li><a href="#mandate">Organisational mandate</a></li><li><a href="#values">Principles and values</a></li><li><a href="#approach">Our approach</a></li><li><a href="#documents">Policies and documents</a></li></ul></nav>
  <div class="prose">
   <h2 id="who">Who we are</h2>
   <p>The South African Youth Mental Health Association, known as SAYMHA, is a youth-led organisation. It exists to advance youth mental health, and the recognition of neurodivergent learners, through education, research, institutional engagement, policy advocacy and youth development.</p>
@@ -19,12 +19,9 @@
   <h2 id="approach" style="margin-top:56px">Our approach</h2>
   <div class="steps4"><div class="step"><span class="n">1</span><h3>Start with institutions</h3><p>Young people develop within schools, families and communities. SAYMHA engages these institutions in order to strengthen the environments in which young people learn and grow.</p></div><div class="step"><span class="n">2</span><h3>Build the evidence</h3><p>Research and documented practice inform every programme and every position that SAYMHA adopts.</p></div><div class="step"><span class="n">3</span><h3>Teach what is learned</h3><p>Findings are returned to educators, learners and communities through courses, open learning and workshops.</p></div><div class="step"><span class="n">4</span><h3>Develop young leaders</h3><p>Young people participate at every level, as learners, researchers, advocates and leaders.</p></div></div>
   <h2 id="documents" style="margin-top:56px">Policies and institutional documents</h2>
-  <p>SAYMHA publishes the policies and institutional documents that govern its work. Each is a PDF with a document control page that records its owner, approver, version and review date.</p>
+  <p>SAYMHA publishes the policies and institutional documents that govern its work. Each is available as a PDF.</p>
   <p><a class="btn line" href="/documents">See all 22 documents</a></p>
-  <h2 id="legal" style="margin-top:56px">Legal status and leadership</h2>
-  <p>SAYMHA was founded by Ofentse Percy Mohloke, its Executive Director. The organisation's legal details are set out below, and its office-bearers are listed on the <a href="/leadership">Leadership and governance</a> page.</p>
-  @include('partials.identity')
- </div>
+   </div>
 </div></div></section></main>
 
 @endsection

@@ -16,12 +16,6 @@ The South African Youth Mental Health Association, known as SAYMHA, is a youth-l
 
 SAYMHA begins from a plain observation. The mental health and development of a young person cannot be separated from the home, the school, the community and the institutions in which that person grows up. A learner who is struggling is rarely struggling in isolation, and a workshop that leaves the surrounding conditions untouched leaves the learner where they were.
 
-## Legal identity and leadership
-
-The legal name of the organisation is the South African Youth Mental Health Association. Its registration particulars, its registered and physical addresses and its official channels are set out in the organisation details page of this document.
-
-SAYMHA was founded by Ofentse Percy Mohloke, who serves as its Executive Director. The Executive Director leads the organisation, is accountable to the Board once it is constituted, and signs each document in this suite as its approving officer. Further office-bearers are named in the same details page as they are appointed.
-
 ## Why the organisation exists
 
 South Africa is unequal in who gets named, assessed and supported. A learner at a well-resourced school may have access to assessment, specialist teachers and additional learning support. A learner at an under-resourced rural or township school may live with the same difficulties and have none of the language, resources or institutional mechanisms needed to understand them.
@@ -124,4 +118,4 @@ Because SAYMHA intends to work with minors and to address sensitive matters, cer
 
 ## Reading this suite
 
-The documents in this suite are written for the public. They state what SAYMHA commits to and how it intends to act, and they are updated as the organisation grows. Each document carries, after its purpose page, the organisation's legal details, its named office-bearers, and a document control record that shows the owner, the approver, the version and the date of the next review. Where a detail has not yet been confirmed, it is shown as a marked placeholder and is not guessed.
+The documents in this suite are written for the public. They state what SAYMHA commits to and how it intends to act, and they are updated as the organisation grows. Each document is reviewed at least once a year, and is updated as the organisation grows.

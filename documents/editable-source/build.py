@@ -13,8 +13,7 @@ from weasyprint import HTML
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, '..', 'out')
-import organisation as O
-PREPARED_BY = O.FOUNDER + ', ' + O.FOUNDER_TITLE
+PREPARED_BY = 'South African Youth Mental Health Association'
 ORG = 'South African Youth Mental Health Association'
 SUITE_TOTAL = 22
 
@@ -83,7 +82,6 @@ def all_docs():
 def render_body(d):
     body = markdown.markdown(d['body'], extensions=['tables', 'attr_list', 'md_in_html', 'sane_lists'])
     body = re.sub(r'<li>\[ \] ', '<li class="chk">', body)
-    body = re.sub(r'\[([A-Z][A-Z0-9 ,"\'()/.\-]{6,})\]', r'<span class="ph">[\1]</span>', body)
     toc, n2, n3 = [], 0, 0
 
     def heads(m):
@@ -227,42 +225,10 @@ def purpose_html(d, docs, toc):
 </section>'''
 
 
-def ph(v):
-    v = html.escape(v)
-    return re.sub(r'(\[[^\]]+\])', r'<span class="ph">\1</span>', v)
-
-
-def control_html(d, total):
-    ref = f"SAYMHA/DOC/{d['num']:02d}"
-    ident = ''.join(f'<tr><th>{html.escape(k)}</th><td>{ph(v)}</td></tr>' for k, v in O.IDENTITY)
-    people = ''.join(f'<tr><th>{html.escape(a)}</th><td><b>{ph(b)}</b></td><td>{ph(c)}</td></tr>' for a, b, c in O.PEOPLE)
-    hist = ''.join(f'<tr><td>{v}</td><td>{dt}</td><td>{html.escape(ch)}</td><td>{html.escape(by)}</td></tr>' for v, dt, ch, by in O.HISTORY)
-    return f"""<section class="control">
-  <h1>Organisation details and document control</h1>
-  <h3>The organisation</h3>
-  <table class="ctl kv">{ident}</table>
-  <h3>Office-bearers</h3>
-  <table class="ctl">{people}</table>
-  <h3 class="pb">This document</h3>
-  <table class="ctl kv">
-    <tr><th>Document reference</th><td>{ref}</td></tr>
-    <tr><th>Title</th><td>{html.escape(d['title'])}</td></tr>
-    <tr><th>Current version</th><td>{O.VERSION}, issued {O.ISSUE_DATE}</td></tr>
-    <tr><th>Document owner</th><td>{O.FOUNDER}, {O.FOUNDER_TITLE}</td></tr>
-    <tr><th>Approved by</th><td>{O.FOUNDER}, {O.FOUNDER_TITLE}</td></tr>
-    <tr><th>Board adoption</th><td>{ph(O.BOARD_ADOPTION)}</td></tr>
-    <tr><th>Next review</th><td>{O.NEXT_REVIEW}, or earlier if the law or the organisation changes</td></tr>
-  </table>
-  <h3>Version history</h3>
-  <table class="ctl"><tr><th>Version</th><th>Date</th><th>Change</th><th>Approved by</th></tr>{hist}</table>
-  <div class="sign"><div><span></span>Signature<br><b>{O.FOUNDER}</b><br>{O.FOUNDER_TITLE}</div><div><span></span>Date</div></div>
-</section>"""
-
-
 def back_html(total):
     return f'''<section class="back">
   <div class="b-logo"><img src="assets/primary_reversed.svg" alt="SAYMHA logo"></div>
-  <div class="b-line">One of {total} documents in the public document suite of the<br>{ORG}.<br><span class="b-id">{O.WEBSITE}</span></div>
+  <div class="b-line">One of {total} documents in the public document suite of the<br>{ORG}.</div>
   <div class="b-sun"></div>
 </section>'''
 
@@ -276,7 +242,6 @@ def page(d, docs):
 <link rel="stylesheet" href="style.css"></head><body>
 {cover_html(d, total)}
 {purpose_html(d, docs, toc)}
-{control_html(d, total)}
 <main class="body">{body}</main>
 {back_html(total)}
 </body></html>'''

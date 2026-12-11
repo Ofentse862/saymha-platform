@@ -118,7 +118,3 @@ A person is free to take a concern outside the organisation at any time. Dependi
 ## Review
 
 The Board reviews this procedure every year, together with the register of complaints, to see whether it is accessible, whether complaints are resolved in good time and whether young people know how to use it.
-
-## Where to send a complaint or report
-
-A complaint or report may be sent in writing to the Executive Director, Ofentse Percy Mohloke, at the email address or postal address shown in the organisation details page of this document ([COMPLAINTS EMAIL ADDRESS TO BE CONFIRMED]). Where the complaint concerns the Executive Director, it is sent to the Chairperson of the Board ([NAME TO BE CONFIRMED]). A person who prefers to report outside the organisation may approach the regulator or authority named in the table of this procedure.
