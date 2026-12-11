@@ -124,4 +124,12 @@ class PermissionsAndAdminConsoleTest extends TestCase
         $this->actingAs($sa)->get('/admin/audit?action=finance')->assertOk()->assertSee('finance.export');
         $this->actingAs($sa)->get('/admin/audit?export=csv')->assertOk();
     }
+
+    public function test_sitemap_canonical_and_security_headers(): void
+    {
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/about', false)->assertDontSee('/admin');
+        $this->get('/about')->assertSee('rel="canonical"', false)->assertSee('application/ld+json', false)->assertHeader('X-Frame-Options', 'DENY');
+        $this->get('/search?q=ab')->assertSee('noindex', false);
+        $this->assertStringContainsString("form-action 'self'", $this->get('/')->headers->get('Content-Security-Policy'));
+    }
 }

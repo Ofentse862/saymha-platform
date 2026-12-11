@@ -26,10 +26,11 @@ class PortalController extends Controller
 
     public function notifications(Request $r)
     {
-        $n = $r->user()->notifications()->latest()->limit(50)->get();
-        $r->user()->unreadNotifications->markAsRead();
+        $n = $r->user()->notifications()->latest()->paginate(30);
+        $unread = $r->user()->unreadNotifications()->pluck('id')->all();
+        $r->user()->unreadNotifications()->update(['read_at' => now()]);
 
-        return view('portal.notifications', ['items' => $n]);
+        return view('portal.notifications', ['items' => $n, 'unread' => $unread]);
     }
 
     public function settings()

@@ -6,3 +6,5 @@ Disallow: /payments/
 Disallow: /auth/
 Disallow: /login
 Disallow: /register
+
+Sitemap: https://www.saymha.org.za/sitemap.xml
