@@ -10,7 +10,7 @@ class SafeRedirect
 {
     /** First path segments that a ?next= value or stored intent may point to. */
     public const ALLOWED_SEGMENTS = [
-        'my-saymha', 'apply', 'membership', 'volunteer', 'volunteering', 'courses', 'course', 'learning', 'research',
+        'my-saymha', 'apply', 'enrol', 'membership', 'volunteer', 'volunteering', 'courses', 'course', 'learning', 'research',
         'research-library', 'sponsor', 'events', 'programmes', 'chapters', 'contact', 'partnerships', 'opportunities',
         'participation', 'about', 'oli', 'two-factor', 'admin', 'thank-you',
     ];

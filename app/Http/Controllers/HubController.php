@@ -74,4 +74,15 @@ class HubController extends Controller
 
         return view('hub.programme', ['p' => $p, 'related' => $related]);
     }
+
+    /** Catalogue page for a course that has no hand-built page: description, objectives, modules and lesson summaries. */
+    public function course(string $slug)
+    {
+        $c = Course::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        if (str_starts_with($c->slug, 'course-')) {
+            return redirect('/'.$c->slug, 301);
+        }
+
+        return view('hub.course', ['c' => $c]);
+    }
 }

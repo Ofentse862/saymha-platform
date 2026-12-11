@@ -33,7 +33,7 @@ class LearningTest extends TestCase
 
     public function test_catalogue_matches_the_approved_fees_and_hours(): void
     {
-        $this->assertSame(8, Course::count());
+        $this->assertSame(8, Course::where('slug', 'like', 'course-%')->count());   // the original eight; catalogue outlines are tested separately
         $this->assertSame(0, Course::where('slug', 'course-1')->value('fee_cents'));
         $this->assertSame(45000, Course::where('slug', 'course-2')->value('fee_cents'));
         $this->assertSame(65000, Course::where('slug', 'course-8')->value('fee_cents'));

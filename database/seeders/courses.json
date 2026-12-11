@@ -7,7 +7,8 @@
         "summary": "The foundation for every SAYMHA volunteer, introducing the organisation, its mandate and the standards of conduct expected of all who work in its name.",
         "audience": "New SAYMHA volunteers",
         "collection": null,
-        "level": "Foundation"
+        "level": "Foundation",
+        "code": null
     },
     {
         "slug": "course-2",
@@ -16,18 +17,20 @@
         "fee_cents": 45000,
         "summary": "A grounding in how young people experience mental health, and in how adults and peers can respond with understanding and skill.",
         "audience": "Community members, youth workers, volunteers and educators",
-        "collection": "Mind and Wellbeing",
-        "level": "Foundation"
+        "collection": null,
+        "level": "Foundation",
+        "code": "CLR-YML"
     },
     {
         "slug": "course-3",
-        "title": "Neurodiversity, Autism and ADHD in Educational and Community Settings",
+        "title": "Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion",
         "hours": 15,
         "fee_cents": 55000,
         "summary": "An introduction to neurodiversity, autism and ADHD, with practical approaches for classrooms, homes and community programmes.",
         "audience": "Educators, school staff, parents, caregivers and youth workers",
-        "collection": "Neurodiversity and Inclusion",
-        "level": "Foundation"
+        "collection": null,
+        "level": "Foundation",
+        "code": "CLR-NDI"
     },
     {
         "slug": "course-4",
@@ -37,7 +40,8 @@
         "summary": "Essential knowledge for every adult working with young people: safeguarding responsibilities, and the correct response when a concern arises.",
         "audience": "Volunteers, staff, facilitators and partner organisations",
         "collection": null,
-        "level": "Foundation"
+        "level": "Foundation",
+        "code": null
     },
     {
         "slug": "course-5",
@@ -46,8 +50,9 @@
         "fee_cents": 45000,
         "summary": "Principles for engaging young people ethically and with an awareness of trauma, whether facilitating a session, leading a project or collecting research data.",
         "audience": "Facilitators, volunteers, researchers and youth workers",
-        "collection": "Mind and Wellbeing",
-        "level": "Intermediate"
+        "collection": null,
+        "level": "Intermediate",
+        "code": "CLR-ETP"
     },
     {
         "slug": "course-6",
@@ -56,8 +61,9 @@
         "fee_cents": 55000,
         "summary": "Practical competencies for community work, and for designing and facilitating programmes in which young people participate meaningfully.",
         "audience": "Chapter leaders, youth leaders, community organisers and facilitators",
-        "collection": "Neurodiversity and Inclusion",
-        "level": "Intermediate"
+        "collection": null,
+        "level": "Intermediate",
+        "code": "CLR-CYP"
     },
     {
         "slug": "course-7",
@@ -67,7 +73,8 @@
         "summary": "The fundamentals of planning, delivering and reporting on a project, developed for practitioners building programmes in schools, communities and non-profit organisations.",
         "audience": "Programme coordinators, volunteers, chapter officers and early-career professionals",
         "collection": null,
-        "level": "Intermediate"
+        "level": "Intermediate",
+        "code": "CLR-PMA"
     },
     {
         "slug": "course-8",
@@ -77,6 +84,7 @@
         "summary": "A practical introduction to research design, ethics and academic writing, for those who wish to contribute evidence or apply it with rigour.",
         "audience": "Undergraduate and postgraduate students, emerging researchers and practitioners",
         "collection": null,
-        "level": "Advanced"
+        "level": "Advanced",
+        "code": "CLR-RMA"
     }
 ]

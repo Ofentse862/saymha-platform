@@ -15,15 +15,43 @@ class LearningController extends Controller
 {
     public function enrolForm(Request $r, int $n)
     {
-        $course = Course::where('slug', 'course-'.$n)->where('is_active', true)->firstOrFail();
+        return $this->enrolFormFor($r, Course::where('slug', 'course-'.$n)->where('is_active', true)->firstOrFail());
+    }
+
+    public function enrol(Request $r, int $n)
+    {
+        return $this->enrolFor($r, Course::where('slug', 'course-'.$n)->where('is_active', true)->firstOrFail());
+    }
+
+    public function enrolFormBySlug(Request $r, Course $course)
+    {
+        abort_unless($course->is_active, 404);
+
+        return $this->enrolFormFor($r, $course);
+    }
+
+    public function enrolBySlug(Request $r, Course $course)
+    {
+        abort_unless($course->is_active, 404);
+
+        return $this->enrolFor($r, $course);
+    }
+
+    private function enrolFormFor(Request $r, Course $course)
+    {
+        if (! $course->enrolmentOpen()) {
+            return redirect($course->url())->with('status', 'The lessons for this course are still being prepared. Enrolment opens when the first lesson is published.');
+        }
         $existing = Enrolment::where('user_id', $r->user()->id)->where('course_id', $course->id)->first();
 
         return view('portal.enrol', ['course' => $course, 'enrolment' => $existing]);
     }
 
-    public function enrol(Request $r, int $n)
+    private function enrolFor(Request $r, Course $course)
     {
-        $course = Course::where('slug', 'course-'.$n)->where('is_active', true)->firstOrFail();
+        if (! $course->enrolmentOpen()) {
+            return redirect($course->url())->with('status', 'The lessons for this course are still being prepared. Enrolment opens when the first lesson is published.');
+        }
         $u = $r->user();
         $e = Enrolment::firstOrNew(['user_id' => $u->id, 'course_id' => $course->id]);
         if (! $e->exists) {

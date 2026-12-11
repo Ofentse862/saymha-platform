@@ -63,6 +63,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/membership/apply', fn () => redirect('/apply/membership'));
     Route::get('/research/submit', fn () => redirect('/apply/research'));
     Route::get('/volunteer/apply', fn () => redirect('/apply/volunteer'));
+    Route::get('/enrol/{course:slug}', [LearningController::class, 'enrolFormBySlug']);
+    Route::post('/enrol/{course:slug}', [LearningController::class, 'enrolBySlug']);
     Route::get('/enrol-{n}', [LearningController::class, 'enrolForm'])->whereNumber('n');
     Route::post('/enrol-{n}', [LearningController::class, 'enrol'])->whereNumber('n');
     Route::get('/my-saymha/profile', [PortalController::class, 'profile']);
@@ -186,6 +188,7 @@ Route::get('/volunteer/training', fn () => view('pages.volunteer-training'));
 Route::get('/opportunities', [HubController::class, 'opportunities']);
 Route::get('/opportunities/{key}', [HubController::class, 'opportunity']);
 Route::get('/programmes/{key}', [HubController::class, 'programme']);
+Route::get('/courses/{slug}', [HubController::class, 'course']);
 Route::get('/editorial', [HubController::class, 'editorial']);
 Route::get('/editorial/{key}', [HubController::class, 'publication']);
 Route::get('/fellowships', [HubController::class, 'fellowships']);

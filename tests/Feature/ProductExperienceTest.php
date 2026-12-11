@@ -154,8 +154,9 @@ class ProductExperienceTest extends TestCase
     public function test_collections_group_courses_and_unknown_collection_is_404(): void
     {
         $this->seed(CourseSeeder::class);
-        $this->get('/oli/mind-and-wellbeing')->assertOk()->assertSee('Youth Mental Health Literacy')->assertDontSee('Neurodiversity, Autism and ADHD');
-        $this->get('/oli/neurodiversity-and-inclusion')->assertOk()->assertSee('Neurodiversity, Autism and ADHD');
+        $this->seed(\Database\Seeders\CatalogueSeeder::class);
+        $this->get('/oli/mind-and-wellbeing')->assertOk()->assertSee('Understanding Youth Mental Health')->assertDontSee('Introduction to Neurodiversity');
+        $this->get('/oli/neurodiversity-and-inclusion')->assertOk()->assertSee('Introduction to Neurodiversity');
         $this->get('/oli/nothing')->assertNotFound();
     }
 
@@ -216,5 +217,51 @@ class ProductExperienceTest extends TestCase
         $this->actingAs($u)->get('/my-saymha')->assertSee('Nothing is waiting on you');
         Application::create(['user_id' => $u->id, 'kind' => 'fellowship', 'status' => 'info_required', 'reference' => 'SAY-F-9', 'data' => []]);
         $this->actingAs($u)->get('/my-saymha')->assertSee('Fellowship and cohort')->assertSee('needs more from you');
+    }
+
+    public function test_catalogue_has_the_sixteen_founder_courses_with_exact_codes_and_prices(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $this->seed(\Database\Seeders\CatalogueSeeder::class);
+        $expected = ['CLR-YML' => 45000, 'CLR-NDI' => 55000, 'CLR-ETP' => 45000, 'CLR-CYP' => 55000, 'CLR-PMA' => 55000, 'CLR-RMA' => 65000, 'CLR-GWR' => 45000, 'CLR-SPR' => 50000,
+            'CLR-MDA' => 45000, 'CLR-GBL' => 45000, 'CLR-YDP' => 50000, 'CLR-PFR' => 50000, 'CLR-EDR' => 45000, 'CLR-YLG' => 50000, 'CLR-SDM' => 50000, 'CLR-YMP' => 50000];
+        foreach ($expected as $code => $cents) {
+            $c = \App\Models\Course::where('code', $code)->first();
+            $this->assertNotNull($c, $code);
+            $this->assertSame($cents, $c->fee_cents, $code);
+            if ($c->availability === 'outline') {
+                $this->assertNotEmpty($c->objectives);
+                $this->assertNotEmpty($c->syllabus);
+            }
+        }
+        $this->assertSame('Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion', \App\Models\Course::where('code', 'CLR-NDI')->value('title'));
+        $this->get('/courses')->assertOk()->assertSee('CLR-GWR')->assertSee('R650');
+        $this->get('/courses?level=Advanced')->assertSee('CLR-YMP')->assertDontSee('CLR-GWR');
+    }
+
+    public function test_outline_courses_show_their_syllabus_and_cannot_be_enrolled_or_paid_for(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $this->seed(\Database\Seeders\CatalogueSeeder::class);
+        $this->get('/courses/clr-gwr')->assertOk()->assertSee('Module 1')->assertSee('still being written');
+        $u = User::factory()->create();
+        $this->actingAs($u)->post('/enrol/clr-gwr')->assertRedirect('/courses/clr-gwr');
+        $this->assertSame(0, \App\Models\Enrolment::count());
+        $this->assertSame(0, \App\Models\Payment::count());
+        // The first published lesson opens enrolment.
+        $c = \App\Models\Course::where('code', 'CLR-GWR')->first();
+        \App\Models\Lesson::create(['course_id' => $c->id, 'position' => 1, 'title' => 'L', 'body' => 'Body', 'is_published' => true]);
+        $this->actingAs($u)->post('/enrol/clr-gwr')->assertRedirect('/my-saymha/learning');
+        $this->assertSame('pending_payment', \App\Models\Enrolment::first()->status);
+        $this->assertSame(45000, \App\Models\Payment::first()->amount_cents);
+    }
+
+    public function test_open_learning_collections_hold_only_free_courses(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $this->seed(\Database\Seeders\CatalogueSeeder::class);
+        $this->assertSame(0, \App\Models\Course::whereNotNull('collection')->where('fee_cents', '>', 0)->count());
+        $this->get('/oli/mind-and-wellbeing')->assertSee('OL-MW1')->assertDontSee('CLR-');
+        $this->get('/oli/neurodiversity-and-inclusion')->assertSee('OL-NI1');
     }
 }

@@ -1,8 +1,8 @@
-@extends('layouts.site')@section('title','Neurodiversity, Autism and ADHD in Educational and Community Settings')
+@extends('layouts.site')@section('title','Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion')
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/courses">Certificate Courses</a> / Neurodiversity, Autism and ADHD in Educational and Community Settings</div><h1>Neurodiversity, Autism and ADHD in Educational and Community Settings</h1><p class="lead">An introduction to neurodiversity, autism and ADHD, with practical approaches for classrooms, homes and community programmes.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/course-neuro.jpg" alt="Neurodiversity, Autism and ADHD in Educational and Community Settings" loading="lazy"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/courses">Certificate Courses</a> / Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion</div><h1>Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion</h1><p class="lead">An introduction to neurodiversity, autism and ADHD, with practical approaches for classrooms, homes and community programmes.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/course-neuro.jpg" alt="Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion" loading="lazy"></figure></div></div>
 <section class="s" style="padding-top:48px"><div class="wrap"><div class="side-layout right wide">
  <div class="prose">
   <h2>What you will learn</h2><ul class="ticks"><li>Explain the concept of neurodiversity and its place in education</li><li>Describe how autism, ADHD and dyslexia can present in young people</li><li>Adapt teaching, routines and environments to support neurodivergent learners</li><li>Challenge stigma and communicate respectfully with learners and families</li></ul>

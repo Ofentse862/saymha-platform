@@ -1,0 +1,762 @@
+[
+ {
+  "code": "CLR-GWR",
+  "slug": "clr-gwr",
+  "title": "Grant Writing and Resource Mobilisation for Nonprofit Organisations",
+  "fee_cents": 45000,
+  "hours": 12,
+  "level": "Intermediate",
+  "audience": "Programme coordinators, chapter officers, volunteers and small organisations seeking funding",
+  "summary": "A practical course on finding funders, building a fundable case and writing grant proposals and budgets that are clear, honest and realistic.",
+  "objectives": [
+   "Identify funders whose priorities fit an organisation’s work",
+   "Write a needs statement, objectives and a logic of change that a reviewer can follow",
+   "Prepare a realistic budget and explain each line",
+   "Plan reporting, accountability and relationships with funders"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "Understanding funding",
+    "lessons": [
+     {
+      "title": "The funding landscape",
+      "summary": "How grants, sponsorship, corporate social investment and giving differ, and what each expects in return."
+     },
+     {
+      "title": "Matching your work to a funder",
+      "summary": "How to read a funder’s priorities and decide whether to apply."
+     }
+    ]
+   },
+   {
+    "title": "Writing the proposal",
+    "lessons": [
+     {
+      "title": "Needs, objectives and activities",
+      "summary": "Turning a community need into a clear statement of purpose and a plan of work."
+     },
+     {
+      "title": "Budgets and justification",
+      "summary": "Building a budget that matches the plan and explaining costs plainly."
+     }
+    ]
+   },
+   {
+    "title": "After the application",
+    "lessons": [
+     {
+      "title": "Submitting and following up",
+      "summary": "Meeting requirements, deadlines and the etiquette of follow-up."
+     },
+     {
+      "title": "Reporting and stewardship",
+      "summary": "Reporting honestly on results and keeping a funder informed."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-SPR",
+  "slug": "clr-spr",
+  "title": "Suicide Prevention, Risk Recognition and Community Response",
+  "fee_cents": 50000,
+  "hours": 15,
+  "level": "Intermediate",
+  "audience": "Volunteers, educators, youth workers and community members who work alongside young people",
+  "summary": "A course on recognising warning signs, speaking safely about suicide, and connecting a young person to qualified help. It prepares people to respond and refer; it does not prepare them to treat.",
+  "objectives": [
+   "Describe common warning signs and risk factors in young people",
+   "Use safe language and avoid harm when talking about suicide",
+   "Follow an organisation’s referral and escalation steps without delay",
+   "Look after their own wellbeing and know where their role ends"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "Understanding suicide in young people",
+    "lessons": [
+     {
+      "title": "Myths, facts and language",
+      "summary": "What research says, and the words that help rather than harm."
+     },
+     {
+      "title": "Risk and protective factors",
+      "summary": "The circumstances that raise and lower risk, and why no single sign is conclusive."
+     }
+    ]
+   },
+   {
+    "title": "Responding as a non-clinician",
+    "lessons": [
+     {
+      "title": "Starting a safe conversation",
+      "summary": "How to ask, listen and stay with a young person without promising secrecy."
+     },
+     {
+      "title": "Referral and escalation",
+      "summary": "Connecting a young person with qualified help through the organisation’s protocol."
+     }
+    ]
+   },
+   {
+    "title": "Communities and care for the carer",
+    "lessons": [
+     {
+      "title": "Safe communication and media",
+      "summary": "Talking about suicide in public settings and online without causing harm."
+     },
+     {
+      "title": "Supporting yourself",
+      "summary": "Recognising the effect of this work on you and seeking support."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-MDA",
+  "slug": "clr-mda",
+  "title": "Mental Health in the Digital Age: Social Media, Technology and Young People",
+  "fee_cents": 45000,
+  "hours": 10,
+  "level": "Foundation",
+  "audience": "Educators, parents, youth workers and anyone who works with young people online",
+  "summary": "An examination of how social media, gaming and constant connection affect young people’s wellbeing, with practical guidance for adults and organisations.",
+  "objectives": [
+   "Explain what research does and does not show about technology and wellbeing",
+   "Recognise healthy and harmful patterns of online use",
+   "Support young people in building safe digital habits",
+   "Apply safe messaging principles to an organisation’s own online communication"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "What we know",
+    "lessons": [
+     {
+      "title": "Evidence on screens and wellbeing",
+      "summary": "A balanced reading of the research and its limits."
+     },
+     {
+      "title": "How platforms shape experience",
+      "summary": "Design features that hold attention and what they mean for young people."
+     }
+    ]
+   },
+   {
+    "title": "Risks and protective practice",
+    "lessons": [
+     {
+      "title": "Cyberbullying, comparison and exposure",
+      "summary": "Recognising harm online and responding proportionately."
+     },
+     {
+      "title": "Digital habits that help",
+      "summary": "Practical routines and conversations that families and schools can use."
+     }
+    ]
+   },
+   {
+    "title": "Organisations online",
+    "lessons": [
+     {
+      "title": "Safe messaging",
+      "summary": "Writing and posting about mental health responsibly."
+     },
+     {
+      "title": "Safeguarding online",
+      "summary": "Protecting young people in online programmes and groups."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-GBL",
+  "slug": "clr-gbl",
+  "title": "Grief, Bereavement and Loss in Childhood and Adolescence",
+  "fee_cents": 45000,
+  "hours": 12,
+  "level": "Intermediate",
+  "audience": "Teachers, school staff, youth workers and carers",
+  "summary": "A course on how children and adolescents experience grief at different ages, and how adults can support them while recognising when more help is needed.",
+  "objectives": [
+   "Describe how grief differs across childhood and adolescence",
+   "Respond with care to a bereaved young person in a school or community setting",
+   "Recognise signs that call for professional support",
+   "Take account of culture, faith and community in how loss is understood"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "How young people grieve",
+    "lessons": [
+     {
+      "title": "Grief across ages",
+      "summary": "What children and adolescents understand about death and how it shows in behaviour."
+     },
+     {
+      "title": "Kinds of loss",
+      "summary": "Death, separation, displacement and other losses that bring grief."
+     }
+    ]
+   },
+   {
+    "title": "Supporting a grieving young person",
+    "lessons": [
+     {
+      "title": "Listening and presence",
+      "summary": "What helps in the first days and weeks, and what to avoid saying."
+     },
+     {
+      "title": "Schools and routines",
+      "summary": "Keeping learning and belonging steady during grief."
+     }
+    ]
+   },
+   {
+    "title": "When more help is needed",
+    "lessons": [
+     {
+      "title": "Complicated grief",
+      "summary": "Signs that grief is not easing and how to refer."
+     },
+     {
+      "title": "Culture, ritual and community",
+      "summary": "Respecting the many ways South African communities mourn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-YDP",
+  "slug": "clr-ydp",
+  "title": "Designing and Managing Youth Development Programmes",
+  "fee_cents": 50000,
+  "hours": 15,
+  "level": "Intermediate",
+  "audience": "Programme coordinators, youth leaders and chapter officers",
+  "summary": "A course on designing programmes with young people, planning delivery, managing people and resources, and learning from results.",
+  "objectives": [
+   "Define a programme’s purpose, participants and outcomes",
+   "Plan activities, timelines and roles",
+   "Involve young people in design and decisions",
+   "Monitor progress and report honestly on results"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "Designing the programme",
+    "lessons": [
+     {
+      "title": "Purpose and participants",
+      "summary": "Starting from what young people need and what the organisation can deliver."
+     },
+     {
+      "title": "Outcomes and indicators",
+      "summary": "Describing change in a way that can be checked."
+     }
+    ]
+   },
+   {
+    "title": "Delivering the programme",
+    "lessons": [
+     {
+      "title": "Planning and resourcing",
+      "summary": "Schedules, budgets, partners and risks."
+     },
+     {
+      "title": "Facilitation and safeguarding",
+      "summary": "Running sessions safely and well."
+     }
+    ]
+   },
+   {
+    "title": "Learning from the programme",
+    "lessons": [
+     {
+      "title": "Monitoring and feedback",
+      "summary": "Collecting simple, ethical evidence while a programme runs."
+     },
+     {
+      "title": "Reporting and improving",
+      "summary": "Telling the truth about outputs and outcomes and acting on them."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-PFR",
+  "slug": "clr-pfr",
+  "title": "Psychological First Response: Supporting Young People in Distress",
+  "fee_cents": 50000,
+  "hours": 15,
+  "level": "Intermediate",
+  "audience": "Volunteers, educators and youth workers who may meet a young person in distress",
+  "summary": "A course in the first response to a young person in acute distress: staying calm, offering support, keeping the person safe and linking them to the right help.",
+  "objectives": [
+   "Recognise acute distress and respond calmly",
+   "Use basic principles of psychological first response",
+   "Keep a young person and others safe, and know when to call for emergency help",
+   "Document and hand over appropriately and look after yourself afterwards"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "Principles of first response",
+    "lessons": [
+     {
+      "title": "What first response is and is not",
+      "summary": "The limits of a non-clinical role and why they matter."
+     },
+     {
+      "title": "Calm, safe and connected",
+      "summary": "Core principles for the first minutes with a distressed young person."
+     }
+    ]
+   },
+   {
+    "title": "Practical response",
+    "lessons": [
+     {
+      "title": "Listening and grounding",
+      "summary": "Simple, safe techniques that steady a person without treating them."
+     },
+     {
+      "title": "Safety and emergencies",
+      "summary": "When and how to involve emergency and protection services."
+     }
+    ]
+   },
+   {
+    "title": "Afterwards",
+    "lessons": [
+     {
+      "title": "Referral, records and handover",
+      "summary": "Passing information on with consent and care for confidentiality."
+     },
+     {
+      "title": "Debrief and self-care",
+      "summary": "Recovering from a difficult encounter."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-EDR",
+  "slug": "clr-edr",
+  "title": "Understanding Emotional Development and Emotional Regulation",
+  "fee_cents": 45000,
+  "hours": 12,
+  "level": "Foundation",
+  "audience": "Teachers, parents, caregivers and youth workers",
+  "summary": "A course on how emotional skills develop from childhood to early adulthood, and how adults can support regulation in everyday settings.",
+  "objectives": [
+   "Describe stages of emotional development",
+   "Explain how stress, sleep, relationships and environment affect regulation",
+   "Use everyday strategies that help young people manage strong feelings",
+   "Recognise when difficulties go beyond typical development"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "How emotions develop",
+    "lessons": [
+     {
+      "title": "From infancy to adolescence",
+      "summary": "Milestones in understanding and managing emotion."
+     },
+     {
+      "title": "The adolescent brain",
+      "summary": "What changes in the teenage years and why it matters for behaviour."
+     }
+    ]
+   },
+   {
+    "title": "Regulation in practice",
+    "lessons": [
+     {
+      "title": "Stress and the body",
+      "summary": "How stress shows physically and how routines reduce it."
+     },
+     {
+      "title": "Strategies for home and school",
+      "summary": "Practical approaches adults can model and teach."
+     }
+    ]
+   },
+   {
+    "title": "When to seek help",
+    "lessons": [
+     {
+      "title": "Typical and atypical development",
+      "summary": "Telling ordinary struggle from patterns that need support."
+     },
+     {
+      "title": "Working with families and schools",
+      "summary": "Sharing concerns respectfully and effectively."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-YLG",
+  "slug": "clr-ylg",
+  "title": "Youth Leadership, Governance and Organisational Development",
+  "fee_cents": 50000,
+  "hours": 15,
+  "level": "Advanced",
+  "audience": "Young leaders, chapter organisers and members of student and community organisations",
+  "summary": "A course on leading a youth organisation well: making decisions, keeping records, managing money and people, and building an organisation that lasts.",
+  "objectives": [
+   "Describe the duties of people who lead a voluntary organisation",
+   "Run meetings and keep proper records",
+   "Manage money and risk responsibly",
+   "Plan for succession and the growth of the organisation"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "Leading well",
+    "lessons": [
+     {
+      "title": "Roles and duties",
+      "summary": "What it means to hold responsibility for others’ time, money and trust."
+     },
+     {
+      "title": "Decisions and conflict",
+      "summary": "Making fair decisions and handling disagreement."
+     }
+    ]
+   },
+   {
+    "title": "Running the organisation",
+    "lessons": [
+     {
+      "title": "Meetings and records",
+      "summary": "Agendas, minutes and a reliable record of decisions."
+     },
+     {
+      "title": "Money and compliance",
+      "summary": "Simple financial controls and the rules that apply to voluntary organisations."
+     }
+    ]
+   },
+   {
+    "title": "Sustaining the organisation",
+    "lessons": [
+     {
+      "title": "People and succession",
+      "summary": "Recruiting, supporting and handing over to new leaders."
+     },
+     {
+      "title": "Strategy and growth",
+      "summary": "Choosing what to do, and what not to do."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-SDM",
+  "slug": "clr-sdm",
+  "title": "Social Determinants of Mental Health: Poverty, Inequality and Community Conditions",
+  "fee_cents": 50000,
+  "hours": 15,
+  "level": "Advanced",
+  "audience": "Researchers, policy practitioners, community workers and postgraduate students",
+  "summary": "A course on how poverty, inequality, violence, housing and access to services shape mental health, with attention to South African communities and to what can be changed.",
+  "objectives": [
+   "Explain the social determinants framework and its evidence",
+   "Describe how inequality and poverty affect young people’s mental health in South Africa",
+   "Read and critique research on social conditions and wellbeing",
+   "Identify community and policy responses that address causes as well as symptoms"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "The framework",
+    "lessons": [
+     {
+      "title": "Health and social conditions",
+      "summary": "How the determinants framework developed and what it claims."
+     },
+     {
+      "title": "Evidence and its limits",
+      "summary": "Reading studies that link social conditions and mental health."
+     }
+    ]
+   },
+   {
+    "title": "South African conditions",
+    "lessons": [
+     {
+      "title": "Poverty, unemployment and inequality",
+      "summary": "How these conditions are experienced by young people."
+     },
+     {
+      "title": "Violence, housing and services",
+      "summary": "Community conditions that raise or lower risk."
+     }
+    ]
+   },
+   {
+    "title": "Responding",
+    "lessons": [
+     {
+      "title": "Community-level responses",
+      "summary": "What communities and organisations can do within their means."
+     },
+     {
+      "title": "Policy and advocacy",
+      "summary": "Evidence-informed arguments for change."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "CLR-YMP",
+  "slug": "clr-ymp",
+  "title": "Youth Mental Health Policy, Advocacy and Social Change",
+  "fee_cents": 50000,
+  "hours": 15,
+  "level": "Advanced",
+  "audience": "Advocates, policy practitioners, researchers and organisational leaders",
+  "summary": "A course on how mental health policy is made in South Africa and how evidence, organisation and persuasion can change it.",
+  "objectives": [
+   "Describe how mental health and education policy is made and implemented",
+   "Analyse a policy problem and the people with a stake in it",
+   "Plan an advocacy campaign with clear aims and ethical limits",
+   "Write a short policy brief for a decision maker"
+  ],
+  "collection": null,
+  "syllabus": [
+   {
+    "title": "Policy landscape",
+    "lessons": [
+     {
+      "title": "How policy is made",
+      "summary": "Laws, plans and the institutions that carry them out."
+     },
+     {
+      "title": "Reading a policy",
+      "summary": "Finding purpose, resources and gaps in a policy document."
+     }
+    ]
+   },
+   {
+    "title": "Building the case",
+    "lessons": [
+     {
+      "title": "Evidence and stakeholders",
+      "summary": "Gathering evidence and understanding who must be persuaded."
+     },
+     {
+      "title": "The policy brief",
+      "summary": "Writing short, accurate briefs that decision makers use."
+     }
+    ]
+   },
+   {
+    "title": "Advocacy in practice",
+    "lessons": [
+     {
+      "title": "Campaign planning",
+      "summary": "Setting aims, messages, allies and ethical limits."
+     },
+     {
+      "title": "Measuring change",
+      "summary": "Telling whether advocacy is working."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "OL-MW1",
+  "slug": "ol-mw1",
+  "title": "Understanding Youth Mental Health: A First Course",
+  "fee_cents": 0,
+  "hours": 4,
+  "level": "Open",
+  "audience": "Anyone who wishes to understand youth mental health",
+  "summary": "A short, free introduction to what mental health is, how it develops in young people, and how everyday relationships support it.",
+  "objectives": [
+   "Explain mental health and mental illness in plain terms",
+   "Describe common experiences of young people",
+   "Recognise how family, school and community support wellbeing",
+   "Know where to find qualified support for a young person"
+  ],
+  "collection": "Mind and Wellbeing",
+  "syllabus": [
+   {
+    "title": "What mental health is",
+    "lessons": [
+     {
+      "title": "Mental health and illness",
+      "summary": "Plain definitions and why the difference matters."
+     },
+     {
+      "title": "Growing up",
+      "summary": "How mental health changes from childhood to early adulthood."
+     }
+    ]
+   },
+   {
+    "title": "Support around a young person",
+    "lessons": [
+     {
+      "title": "Relationships that help",
+      "summary": "How family, friends and teachers protect wellbeing."
+     },
+     {
+      "title": "Finding qualified help",
+      "summary": "How to connect a young person with the right service."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "OL-MW2",
+  "slug": "ol-mw2",
+  "title": "Everyday Wellbeing for Young People and Families",
+  "fee_cents": 0,
+  "hours": 4,
+  "level": "Open",
+  "audience": "Young people, parents and caregivers",
+  "summary": "A free, practical course on routines and relationships that support wellbeing at home and at school.",
+  "objectives": [
+   "Describe habits that support wellbeing",
+   "Talk about feelings with confidence and respect",
+   "Build routines for sleep, activity and connection",
+   "Plan small steps that a family can keep up"
+  ],
+  "collection": "Mind and Wellbeing",
+  "syllabus": [
+   {
+    "title": "Habits that help",
+    "lessons": [
+     {
+      "title": "Sleep, movement and food",
+      "summary": "What the evidence supports and what is realistic."
+     },
+     {
+      "title": "Time online",
+      "summary": "Balancing connection with rest."
+     }
+    ]
+   },
+   {
+    "title": "Talking and connecting",
+    "lessons": [
+     {
+      "title": "Conversations about feelings",
+      "summary": "Starting and sustaining respectful conversations."
+     },
+     {
+      "title": "Small steps",
+      "summary": "Choosing changes a household can keep."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "OL-NI1",
+  "slug": "ol-ni1",
+  "title": "Introduction to Neurodiversity",
+  "fee_cents": 0,
+  "hours": 4,
+  "level": "Open",
+  "audience": "Educators, parents, learners and community members",
+  "summary": "A free introduction to neurodiversity: what the word means, how autism, ADHD and dyslexia are understood, and why inclusion matters.",
+  "objectives": [
+   "Explain neurodiversity and neurodivergence",
+   "Describe autism, ADHD and dyslexia in respectful terms",
+   "Recognise the strengths and challenges that learners may have",
+   "Challenge common myths"
+  ],
+  "collection": "Neurodiversity and Inclusion",
+  "syllabus": [
+   {
+    "title": "Understanding neurodiversity",
+    "lessons": [
+     {
+      "title": "What the word means",
+      "summary": "Origins of the idea and how it is used."
+     },
+     {
+      "title": "Autism, ADHD and dyslexia",
+      "summary": "Respectful, accurate descriptions of each."
+     }
+    ]
+   },
+   {
+    "title": "Strengths and barriers",
+    "lessons": [
+     {
+      "title": "Strengths and challenges",
+      "summary": "What helps neurodivergent learners to take part."
+     },
+     {
+      "title": "Myths and facts",
+      "summary": "Common misunderstandings and the evidence."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "OL-NI2",
+  "slug": "ol-ni2",
+  "title": "Inclusive Classrooms: First Steps",
+  "fee_cents": 0,
+  "hours": 4,
+  "level": "Open",
+  "audience": "Teachers, school staff and families",
+  "summary": "A free course of simple adjustments that make classrooms and homes more inclusive for neurodivergent learners.",
+  "objectives": [
+   "Identify barriers in a classroom or home",
+   "Apply simple adjustments to space, routine and communication",
+   "Work with learners and families on what helps",
+   "Plan one change and review whether it worked"
+  ],
+  "collection": "Neurodiversity and Inclusion",
+  "syllabus": [
+   {
+    "title": "Seeing barriers",
+    "lessons": [
+     {
+      "title": "Space, noise and routine",
+      "summary": "How the environment affects learning."
+     },
+     {
+      "title": "Communication",
+      "summary": "Clear instructions and visual supports."
+     }
+    ]
+   },
+   {
+    "title": "Making changes",
+    "lessons": [
+     {
+      "title": "Working with the learner and family",
+      "summary": "Listening first."
+     },
+     {
+      "title": "Plan and review",
+      "summary": "Trying one change and checking its effect."
+     }
+    ]
+   }
+  ]
+ }
+]
