@@ -73,6 +73,7 @@ class PortalController extends Controller
             'mapp' => Application::where('user_id', $u->id)->where('kind', 'membership')->whereIn('status', Application::OPEN)->latest('id')->first(),
             'enrolments' => Enrolment::with('course')->where('user_id', $u->id)->latest()->get(),
             'applications' => Application::where('user_id', $u->id)->where('status', '!=', 'draft')->count(),
+            'inProgress' => Application::where('user_id', $u->id)->whereIn('status', Application::OPEN)->latest('updated_at')->limit(6)->get(),
             'research' => Application::where('user_id', $u->id)->where('kind', 'research')->count(),
         ]);
     }

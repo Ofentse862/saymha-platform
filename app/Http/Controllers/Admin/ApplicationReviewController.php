@@ -21,9 +21,7 @@ class ApplicationReviewController extends Controller
     public function index(Request $r)
     {
         $q = Application::with('user')->where('status', '!=', 'draft')->latest('submitted_at');
-        foreach (['membership', 'volunteer', 'research'] as $k) {
-        }
-        $kinds = array_values(array_filter(['membership', 'volunteer', 'research'], fn ($k) => $r->user()->canReview($k)));
+        $kinds = array_values(array_filter(Application::KINDS, fn ($k) => $r->user()->canReview($k)));
         $q->whereIn('kind', $kinds);
         if ($r->filled('kind')) {
             $q->where('kind', (string) $r->query('kind'));
@@ -66,7 +64,7 @@ class ApplicationReviewController extends Controller
                     break;
                 case 'approve':
                     $rel = $a->kind === 'volunteer' ? 'volunteer' : 'membership';
-                    if ($a->kind === 'research') {
+                    if (in_array($a->kind, Application::SUBMISSIONS, true)) {
                         // Acceptance of a submission is not a membership or any other relationship.
                         $a->update(['status' => 'approved', 'decided_by' => $me->id, 'decided_at' => now(), 'decision_note' => $note ?: null]);
                         $a->log('approved', $me->id, $note ?: null);

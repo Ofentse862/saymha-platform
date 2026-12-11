@@ -13,7 +13,7 @@ def flat(p):
     p = p.split('#')[0].split('?')[0].strip('/')
     return 'index.html' if p == '' else p.replace('/', '__') + '.html'
 seeds = set(['/'] + re.findall(r'<loc>https?://[^/]+(/[^<]*)</loc>', get('/sitemap.xml')))
-seeds |= {'/login', '/register', '/forgot-password', '/events', '/research-library', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/sponsor', '/membership', '/oli'}
+seeds |= {'/login', '/register', '/forgot-password', '/events', '/research-library', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/sponsor', '/membership'}
 seeds |= {'/prog-%d' % i for i in range(1, 9)} | {'/course-%d' % i for i in range(1, 9)} | {'/pillar-%d' % i for i in range(1, 6)}
 seeds |= {'/programmes?category=' + c for c in ['community-engagement', 'neurodiversity-and-inclusion', 'recognition-and-awards', 'research-initiatives', 'school-mental-health-advocacy', 'school-mental-health-education', 'youth-development']}
 done, assets, pages = set(), set(), {}

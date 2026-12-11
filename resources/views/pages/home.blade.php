@@ -21,6 +21,20 @@
 
 
 
+
+@php
+$featured = \App\Support\Hub::search('', '', 'Open')->take(8);
+@endphp
+<section class="s" id="opportunities"><div class="wrap">
+ <div class="sechead one"><h2>Open opportunities</h2><p>Calls to volunteer, apply, write and collaborate, each with its eligibility and deadline.</p></div>
+ @if($featured->isNotEmpty())
+ <div class="x-rail" data-rail aria-roledescription="carousel" aria-label="Open opportunities"><div class="x-rail-track" tabindex="0" role="list">@foreach($featured as $o)@php($d = $o->data)<a class="card x-slide" role="listitem" href="{{ \App\Support\Hub::url($o) }}"><div class="cb"><div class="x-meta"><span class="tag">{{ $d['category'] ?? '' }}</span>@if(\App\Support\Hub::illustrative($o))<span class="x-illus">Illustrative record</span>@endif</div><h3>{{ $o->title }}</h3><p>{{ $d['summary'] ?? '' }}</p><dl class="x-mini">@if(! empty($d['deadline']))<div><dt>Deadline</dt><dd>{{ \Carbon\Carbon::parse($d['deadline'])->format('j F Y') }}</dd></div>@endif @if(! empty($d['eligibility_summary']))<div><dt>Who can apply</dt><dd>{{ $d['eligibility_summary'] }}</dd></div>@endif</dl><span class="more">View details and apply</span></div></a>@endforeach</div></div>
+ @else
+ <div class="x-rv-group x-types">@foreach([['Volunteer','Contribute skills and time to programmes, research and chapters.','/volunteer'],['Become a member','A formal annual affiliation with the Association.','/membership'],['Contribute to research','Submit research or assist with a study.','/research'],['Write and publish','Submit to the Editorial Office.','/editorial']] as $t)<a class="x-type" href="{{ $t[2] }}" style="text-decoration:none;color:inherit"><h3>{{ $t[0] }}</h3><p>{{ $t[1] }}</p></a>@endforeach</div>
+ @endif
+ <p style="margin-top:28px"><a class="btn primary" href="/opportunities">Open the Opportunities Hub</a> <a class="btn line" href="/fellowships">Fellowships and cohorts</a></p>
+</div></section>
+
 <section class="s tint"><div class="wrap">
  <div class="sechead"><h2>Our work: five strategic pillars</h2><p>SAYMHA’s work is organised around five interdependent pillars, in which research informs practice, practice strengthens institutions and young leaders sustain the progress achieved.</p></div>
  @include('partials.pillars')
@@ -53,16 +67,15 @@
 <section class="s centre on-dark"><div class="wrap"><div class="ed2">
  <figure class="ph " style="aspect-ratio:4/3"><img src="/photos/centre.jpg" alt="Learners and an educator working together at a table" loading="lazy"></figure>
  <div><span class="label light">SAYMHA Centre for Learning and Research</span><h2>Advancing knowledge through education, research and scholarship.</h2><p>The Centre is the learning and scholarship division of SAYMHA, comprising two specialist departments.</p>
-  <div class="dept"><h3><a href="/learning">Department of Learning and Development</a></h3><p>Certificate courses, the Open Learning Initiative, the Volunteer Learning Pathway, and institutional training and professional development programmes.</p></div>
+  <div class="dept"><h3><a href="/learning">Department of Learning and Development</a></h3><p>Certificate courses, the Volunteer Learning Pathway, and institutional training and professional development programmes.</p></div>
   <div class="dept"><h3><a href="/research">Department of Research and Scholarship</a></h3><p>The Research Library, research submissions, the Research Showcase, working papers and briefs, together with research opportunities, events and a collaborative network.</p></div>
   <p style="margin-top:26px"><a class="btn accent" href="/learning">Visit the Centre</a></p></div>
 </div></div></section>
 
 <section class="s"><div class="wrap">
  <div class="sechead"><h2>Learn with SAYMHA</h2><p>Rigorous, accessible learning that equips educators, practitioners, volunteers and researchers to advance youth wellbeing.</p></div>
- <div class="cards3">
+ <div class="cards3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
   <a class="card" href="/courses"><figure class="ph " style="aspect-ratio:3/2"><img src="/photos/courses.jpg" alt="Students studying together" loading="lazy"></figure><div class="cb"><span class="tag">Certificate Courses</span><h3>Professional development that builds expertise and credibility</h3><p>A portfolio of certificate courses spanning safeguarding, inclusive practice, programme leadership and research methods.</p><span class="more">Explore courses</span></div></a>
-  <a class="card" href="/oli"><figure class="ph " style="aspect-ratio:3/2"><img src="/photos/oli-mind.jpg" alt="A young person reading outdoors" loading="lazy"></figure><div class="cb"><span class="tag">Open Learning Initiative</span><h3>Knowledge freely available to every community</h3><p>Curated collections on mental wellbeing and neurodiversity, offered at no cost to learners, families and educators.</p><span class="more">Discover the collections</span></div></a>
   <a class="card" href="/research"><figure class="ph " style="aspect-ratio:3/2"><img src="/photos/research.jpg" alt="Researchers reviewing work together" loading="lazy"></figure><div class="cb"><span class="tag">Research and Scholarship</span><h3>Scholarship that informs practice and policy</h3><p>A platform for emerging and established researchers to publish, collaborate and shape the evidence base.</p><span class="more">Explore research</span></div></a>
  </div>
 </div></section>

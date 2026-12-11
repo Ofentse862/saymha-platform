@@ -14,15 +14,16 @@ $menu = [
  ['id' => 'learn', 'label' => 'Learning & Research', 'items' => [
   ['/learning', 'The SAYMHA Centre', 'Learning and Development, Research and Scholarship'],
   ['/courses', 'Certificate Courses', 'Professional courses leading to a SAYMHA certificate'],
-  ['/oli', 'Open Learning Initiative', 'Two open collections for every community'],
   ['/research', 'Research and Scholarship', 'Library, publications, opportunities and the research network'],
+  ['/editorial', 'Editorial Office', 'Calls for contributions and submissions'],
  ]],
  ['id' => 'involved', 'label' => 'Participation', 'items' => [
   ['/volunteer', 'Volunteer', 'Contribute skills and time to the work'],
   ['/participation', 'All ways to take part', 'Volunteering, membership, youth participation and partnership'],
   ['/membership', 'Membership', 'Formal annual affiliation with the Association'],
   ['/youth-participation', 'Youth participation', 'How young people help shape the work'],
-  ['/opportunities', 'Opportunities', 'Fellowships, vacancies, awards and research calls'],
+  ['/opportunities', 'Opportunities Hub', 'Search every open call, with deadlines and eligibility'],
+  ['/fellowships', 'Fellowships and cohorts', 'Structured programmes with a selected group'],
   ['/partnerships', 'Partnerships', 'Work with SAYMHA as an institution'],
   ['/sponsor', 'Sponsor a child', 'Support learners through SAYMHA programmes'],
  ]],

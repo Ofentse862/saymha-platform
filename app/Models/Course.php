@@ -6,7 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    protected $fillable = ['slug', 'title', 'summary', 'audience', 'hours', 'fee_cents', 'passing_mark', 'is_active', 'max_attempts_per_day'];
+    protected $fillable = ['slug', 'code', 'availability', 'objectives', 'syllabus', 'level', 'title', 'summary', 'audience', 'hours', 'fee_cents', 'passing_mark', 'is_active', 'max_attempts_per_day'];
+
+    protected function casts(): array
+    {
+        return ['objectives' => 'array', 'syllabus' => 'array'];
+    }
+
+    /** Enrolment opens when the course is marked open or its first lesson has been published. Nobody pays for an unwritten course. */
+    public function enrolmentOpen(): bool
+    {
+        return $this->is_active && ($this->availability === 'open' || $this->hasContent());
+    }
+
+    /** Public page for a course: the hand-built page where one exists, otherwise the catalogue page. */
+    public function url(): string
+    {
+        return str_starts_with($this->slug, 'course-') ? '/'.$this->slug : '/courses/'.$this->slug;
+    }
 
     public function lessons(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

@@ -1,0 +1,1 @@
+@php($s = \App\Support\Hub::status($o))<span class="x-status x-{{ strtolower($s) }}"><span class="x-dot" aria-hidden="true"></span>{{ $s }}</span>@if(\App\Support\Hub::illustrative($o)) <span class="x-illus" title="This record is an illustration used to demonstrate the platform. It does not describe a real call.">Illustrative record</span>@endif

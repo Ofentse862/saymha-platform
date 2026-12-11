@@ -97,4 +97,54 @@ return [
             ]],
         ],
     ],
+    'editorial' => [
+        'title' => 'Editorial Office Submission',
+        'categories' => [],
+        'sections' => [
+            'details' => ['title' => 'About your contribution', 'fields' => [
+                'category' => ['label' => 'Type of contribution', 'type' => 'select', 'options' => ['Article', 'Essay', 'Opinion piece', 'Research commentary', 'Book chapter', 'Review'], 'required' => true],
+                'title' => ['label' => 'Title', 'type' => 'text', 'required' => true],
+                'summary' => ['label' => 'Summary (what the piece argues or reports)', 'type' => 'textarea', 'required' => true],
+                'keywords' => ['label' => 'Keywords (separated by commas)', 'type' => 'text'],
+            ]],
+            'contributor' => ['title' => 'Contributor', 'fields' => [
+                'bio' => ['label' => 'Short biography and affiliation', 'type' => 'textarea', 'required' => true],
+                'coauthors' => ['label' => 'Co-contributors, if any', 'type' => 'textarea'],
+            ]],
+            'manuscript' => ['title' => 'Manuscript', 'fields' => [
+                'manuscript' => ['label' => 'Manuscript (PDF, up to 5 MB)', 'type' => 'file', 'required' => true],
+            ]],
+            'declarations' => ['title' => 'Declarations', 'fields' => [
+                'decl_original' => ['label' => 'This is my own work, or I hold the right to submit it, and it is not under consideration elsewhere.', 'type' => 'checkbox', 'required' => true],
+                'decl_editorial' => ['label' => 'I understand that submission does not guarantee publication and that the Editorial Office may ask for revisions.', 'type' => 'checkbox', 'required' => true],
+                'decl_popia' => ['label' => 'I consent to SAYMHA processing this information for editorial review.', 'type' => 'checkbox', 'required' => true],
+            ]],
+        ],
+    ],
+    'fellowship' => [
+        'title' => 'Fellowship and Cohort Application',
+        'categories' => [],
+        'sections' => [
+            'personal' => ['title' => 'Personal information', 'fields' => [
+                'phone' => ['label' => 'Contact number', 'type' => 'text', 'required' => true],
+                'province' => ['label' => 'Province', 'type' => 'select', 'options' => $provinces, 'required' => true],
+                'city' => ['label' => 'Town or city', 'type' => 'text', 'required' => true],
+            ]],
+            'background' => ['title' => 'Background', 'fields' => [
+                'occupation' => ['label' => 'Current occupation or field of study', 'type' => 'text', 'required' => true],
+                'institution' => ['label' => 'Organisation or institution', 'type' => 'text', 'required' => true],
+                'experience' => ['label' => 'Relevant experience', 'type' => 'textarea'],
+            ]],
+            'motivation' => ['title' => 'Motivation and commitment', 'fields' => [
+                'motivation' => ['label' => 'Why do you wish to take part in this programme?', 'type' => 'textarea', 'required' => true],
+                'contribution' => ['label' => 'What would you contribute to the cohort and take back to your community?', 'type' => 'textarea', 'required' => true],
+                'schedule' => ['label' => 'Can you attend the programme schedule as published?', 'type' => 'select', 'options' => ['Yes, in full', 'Yes, with a few expected absences', 'Not sure yet'], 'required' => true],
+            ]],
+            'declarations' => ['title' => 'Declarations and consent', 'fields' => [
+                'decl_true' => ['label' => 'I confirm that the information provided is accurate.', 'type' => 'checkbox', 'required' => true],
+                'decl_selection' => ['label' => 'I understand that places are limited and that selection follows the published criteria.', 'type' => 'checkbox', 'required' => true],
+                'decl_popia' => ['label' => 'I consent to SAYMHA processing this information to assess my application.', 'type' => 'checkbox', 'required' => true],
+            ]],
+        ],
+    ],
 ];
