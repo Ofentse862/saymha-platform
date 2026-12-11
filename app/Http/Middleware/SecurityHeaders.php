@@ -12,8 +12,8 @@ class SecurityHeaders
     {
         $response = $next($request);
         $h = $response->headers;
-        // Inline handlers still exist in the views, so scripts allow 'unsafe-inline'; everything else is locked down.
-        $h->set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+        // Scripts run only from this origin (no inline handlers or scripts). Inline style attributes remain, so style-src keeps 'unsafe-inline'.
+        $h->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
         $h->set('X-Content-Type-Options', 'nosniff');
         $h->set('X-Frame-Options', 'DENY');
         $h->set('Referrer-Policy', 'strict-origin-when-cross-origin');

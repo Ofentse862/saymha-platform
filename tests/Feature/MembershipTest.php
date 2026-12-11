@@ -117,8 +117,8 @@ class MembershipTest extends TestCase
         $this->actingAs($u)->get("/my-saymha/payments/{$p->id}/receipt")->assertOk()->assertSee('R180');
         $this->actingAs(User::factory()->create())->get("/my-saymha/payments/{$p->id}/receipt")->assertNotFound();
         $this->actingAs($u)->get('/my-saymha/membership/card')->assertOk();
-        $this->get('/verify-member/'.$rel->fresh()->member_number)->assertOk()->assertSee('Valid');
-        $this->get('/verify-member/SAY-MBR-1999-00000')->assertOk()->assertDontSee('Valid member');
+        $this->get('/verify-member/'.$rel->fresh()->member_number)->assertOk()->assertSee('This is a current SAYMHA member');
+        $this->get('/verify-member/SAY-MBR-1999-00000')->assertOk()->assertDontSee('This is a current SAYMHA member');
     }
 
     public function test_fee_setting_requires_super_admin_and_is_audited(): void

@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / National Learner Mental Health Summit</div><h1>National Learner Mental Health Summit</h1><p class="lead">A national convening of learners, educators and partners, giving young people a platform to articulate what they expect of their schools.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-summit.jpg" alt="National Learner Mental Health Summit" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / National Learner Mental Health Summit</div><h1>National Learner Mental Health Summit</h1><p class="lead">A national convening of learners, educators and partners, giving young people a platform to articulate what they expect of their schools.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-summit.jpg" alt="National Learner Mental Health Summit" loading="lazy"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Learners</span><span class="tag">Youth Development</span></div>

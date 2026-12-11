@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / About SAYMHA</div><h1>About SAYMHA</h1><p class="lead">A youth-focused organisation working across mental health education, research, advocacy, institutional engagement and youth development.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/about.jpg" alt="Young people and an educator in conversation" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / About SAYMHA</div><h1>About SAYMHA</h1><p class="lead">A youth-focused organisation working across mental health education, research, advocacy, institutional engagement and youth development.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/about.jpg" alt="Young people and an educator in conversation" loading="lazy"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout">
  <nav aria-label="About pages" class="subnav"><ul><li><a href="#who">Who we are</a></li><li><a href="#vision">Vision and mission</a></li><li><a href="#mandate">Organisational mandate</a></li><li><a href="#values">Principles and values</a></li><li><a href="#approach">Our approach</a></li><li><a href="#membership">Membership</a></li><li><a href="#documents">Policies and documents</a></li></ul></nav>
  <div class="prose">

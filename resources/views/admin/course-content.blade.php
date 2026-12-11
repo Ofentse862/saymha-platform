@@ -7,12 +7,12 @@
 <h2 class="sec">Lessons ({{ $lessons->count() }})</h2>
 @foreach($lessons as $l)<details class="panel"><summary><b>{{ $l->position }}. {{ $l->title }}</b> <span class="pill {{ $l->is_published ? 'active' : 'pending' }}">{{ $l->is_published ? 'Published' : 'Draft' }}</span></summary>
 <form method="post" action="/admin/courses/{{ $course->id }}/lessons/{{ $l->id }}" class="stack">@csrf @include('admin._lesson-fields',['l'=>$l])<div class="inline"><button class="btn primary small">Save lesson</button></div></form>
-<form method="post" action="/admin/courses/{{ $course->id }}/lessons/{{ $l->id }}/delete" onsubmit="return confirm('Delete this lesson? Learner completion records for it are removed.')">@csrf<button class="btn danger small">Delete lesson</button></form></details>@endforeach
+<form method="post" action="/admin/courses/{{ $course->id }}/lessons/{{ $l->id }}/delete" data-confirm="Delete this lesson? Learner completion records for it are removed.">@csrf<button class="btn danger small">Delete lesson</button></form></details>@endforeach
 <details class="panel" @if($lessons->isEmpty()) open @endif><summary><b>Add a lesson</b></summary><form method="post" action="/admin/courses/{{ $course->id }}/lessons" class="stack">@csrf @include('admin._lesson-fields',['l'=>null,'next'=>($lessons->max('position') ?? 0)+1])<button class="btn primary small">Add lesson</button></form></details>
 
 <h2 class="sec">Quiz questions ({{ $questions->count() }})</h2>
 @foreach($questions as $q)<details class="panel"><summary><b>{{ $q->position }}. {{ \Illuminate\Support\Str::limit($q->prompt,90) }}</b> <span class="pill {{ $q->is_published ? 'active' : 'pending' }}">{{ $q->is_published ? 'Published' : 'Draft' }}</span></summary>
 <form method="post" action="/admin/courses/{{ $course->id }}/questions/{{ $q->id }}" class="stack">@csrf @include('admin._question-fields',['q'=>$q])<button class="btn primary small">Save question</button></form>
-<form method="post" action="/admin/courses/{{ $course->id }}/questions/{{ $q->id }}/delete" onsubmit="return confirm('Delete this question?')">@csrf<button class="btn danger small">Delete question</button></form></details>@endforeach
+<form method="post" action="/admin/courses/{{ $course->id }}/questions/{{ $q->id }}/delete" data-confirm="Delete this question?">@csrf<button class="btn danger small">Delete question</button></form></details>@endforeach
 <details class="panel"><summary><b>Add a question</b></summary><form method="post" action="/admin/courses/{{ $course->id }}/questions" class="stack">@csrf @include('admin._question-fields',['q'=>null,'next'=>($questions->max('position') ?? 0)+1])<button class="btn primary small">Add question</button></form></details>
 @endsection

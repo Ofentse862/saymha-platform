@@ -63,12 +63,15 @@ class AuthController extends Controller
         $cred = $r->validate(['email' => ['required', 'email'], 'password' => ['required']]);
         $key = Str::lower($cred['email']).'|'.$r->ip();
 
-        if (RateLimiter::tooManyAttempts($key, 5)) {
+        // A second counter per account defeats guessing spread over many addresses.
+        $acct = 'acct|'.Str::lower($cred['email']);
+        if (RateLimiter::tooManyAttempts($key, 5) || RateLimiter::tooManyAttempts($acct, 25)) {
             return back()->withErrors(['email' => 'Too many attempts. Please wait a few minutes and try again.'])->onlyInput('email');
         }
 
         if (! Auth::attempt(['email' => strtolower($cred['email']), 'password' => $cred['password'], 'status' => 'active'], $r->boolean('remember'))) {
             RateLimiter::hit($key, 300);
+            RateLimiter::hit($acct, 3600);
 
             return back()->withErrors(['email' => 'The email address or password is incorrect.'])->onlyInput('email');
         }

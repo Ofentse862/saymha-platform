@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / National School Mental Health Education Programme</div><h1>National School Mental Health Education Programme</h1><p class="lead">A structured programme for implementation in South African high schools, with provincial coordination and institutional partnerships.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-schools.jpg" alt="National School Mental Health Education Programme" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / National School Mental Health Education Programme</div><h1>National School Mental Health Education Programme</h1><p class="lead">A structured programme for implementation in South African high schools, with provincial coordination and institutional partnerships.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-schools.jpg" alt="National School Mental Health Education Programme" loading="lazy"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Schools</span><span class="tag">School Mental Health Education</span></div>
