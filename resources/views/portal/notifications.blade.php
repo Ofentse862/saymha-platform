@@ -11,6 +11,6 @@
 </p>
 </div>
 @empty
-<p class="muted">You have no notifications.</p>
+<div class="empty"><h2>No notifications</h2><p class="muted">Updates about your applications and courses appear here.</p></div>
 @endforelse
 @endsection

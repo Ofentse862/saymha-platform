@@ -2,7 +2,7 @@
 @font-face{font-family:"Source Sans 3";src:url(/fonts/source-sans-3-latin-wght-normal.woff2);font-weight:200 900}
 @font-face{font-family:"Source Sans 3";font-style:italic;src:url(/fonts/source-sans-3-latin-wght-italic.woff2);font-weight:200 900}
 :root{
---forest:#0F3300;--green:#298600;--orange:#FCA20C;--cream:#FFF8EC;--ink:#111;--white:#fff;
+--forest:#0F3300;--green:#237600;--orange:#FCA20C;--cream:#FFF8EC;--ink:#111;--white:#fff;
 --orange-tint:#FEEECE;--green-tint:#DFEDD9;--line:#DCD3BF;--muted:#44543D;--paper:#FBF7EE;
 --err:#A8231B;--err-tint:#FBE4E1;--ok:#1E6B00;
 --head:Montserrat,Arial,sans-serif;--body:"Source Sans 3",Arial,sans-serif;
@@ -638,11 +638,7 @@ body.auth{background:#fff}
  body{font-size:17px}
  .wrap{padding-left:20px;padding-right:20px}
  .hdr{position:sticky;top:0;z-index:40}
- .hdr .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;min-height:0;padding-top:12px;padding-bottom:12px;align-items:center}
- .hdr img.logo{height:44px}
- .hdr .menu-btn{justify-self:end;min-height:44px;padding:0 20px}
- .hdr .btn.small{min-height:46px;width:100%;justify-content:center;padding:0 12px;font-size:16px}
- .hdr nav.nav{grid-column:1/-1;order:5}
+ .hdr nav.nav{flex-basis:100%;order:5}
  .nav.open{max-height:calc(100vh - 150px);overflow:auto;border-top:1px solid var(--line)}
  .nav a,.nav .top{min-height:48px;display:flex;align-items:center;font-size:17px;padding:10px 4px}
  .btn{min-height:48px;justify-content:center}
@@ -749,3 +745,62 @@ body.auth{background:#fff}
 @media(max-width:900px){.pagehero .wrap{padding-top:0}.pagehero figure{order:-1}}
 .ptile .chip{align-self:flex-start}
 .mempanel{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);padding:20px 24px;margin-top:12px;max-width:760px}.mempanel p{margin:0}
+
+/* ===== Interface refinement pass ===== */
+/* Header: one compact row on phones and tablets, with the menu opening beneath it. */
+@media (max-width:1180px){
+ .hdr .wrap{flex-wrap:wrap;align-items:center;gap:8px;min-height:64px;padding:8px 16px}
+ .hdr .wrap>a:first-child{order:0;flex:none;margin-right:auto}
+ .hdr img.logo{height:42px}
+ .hdr .wrap>.btn{min-height:44px;padding:0 14px;font-size:14px}
+ .hdr .wrap>a.btn.line{order:1}
+ .hdr .wrap>a.btn.primary{order:2}
+ .hdr .wrap>.menu-btn{order:3;margin-left:0}
+ .hdr .nav{order:5}
+}
+@media (max-width:420px){
+ .hdr .wrap{padding:8px 12px;gap:6px}
+ .hdr img.logo{height:30px}
+ .hdr .wrap>.btn{padding:0 10px;font-size:13.5px}
+}
+
+/* My SAYMHA and Administration: the section list becomes one scrolling row on phones. */
+.pside a{min-height:44px;display:flex;align-items:center}
+@media (max-width:980px){
+ .pshell{display:block}
+ .pside{display:flex;flex-direction:row;flex-wrap:nowrap;gap:0;padding:0 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .pside::-webkit-scrollbar{display:none}
+ .pside a{flex:none;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:0 14px}
+ .pside a[aria-current]{border-bottom-color:var(--orange);background:transparent}
+ .ptop .wrap{flex-wrap:wrap;gap:4px 12px;padding-top:10px;padding-bottom:6px}
+ .ptop img{height:38px}
+ .ptitle{font-size:15px;padding-left:12px;margin-left:0}
+ .who{width:100%;gap:4px 18px}
+ .who a,.who .linkbtn{display:inline-flex;align-items:center;min-height:44px}
+ .pmain table.t,.pmain table.a{display:block;max-width:100%;overflow-x:auto}
+ .pmain .tbar form,.pmain .tbar .inp{max-width:100%}
+}
+.ptile .fig{font:700 28px/1.2 var(--head);color:var(--forest);margin:8px 0 0;font-variant-numeric:tabular-nums}
+.ptile{min-height:0}
+@media (max-width:980px){.ptile{padding:18px}}
+
+/* Vision card: the sun never sits under its link on a narrow screen. */
+@media (max-width:700px){.vm-card::before{display:none}}
+
+/* Error pages keep the page gutter. */
+.errpage{padding:72px 24px 96px;max-width:720px;margin:0 auto}
+.errpage h1{margin:6px 0 14px}
+.errpage .lead{font-size:19px;color:var(--muted)}
+@media (max-width:700px){.errpage{padding:44px 20px 64px}}
+
+/* Skip link becomes visible when a keyboard user reaches it. */
+.sr:focus{left:12px;top:12px;z-index:100;background:var(--forest);color:var(--cream);padding:12px 18px;font:700 15px var(--head);border-radius:3px;text-decoration:none;outline:3px solid var(--orange)}
+/* Touch targets of at least 44px for navigation, footer and account links on phones. */
+@media (max-width:1180px){.nav a,.nav .panel a{min-height:44px;display:flex;flex-direction:column;justify-content:center}.nav a.top{flex-direction:row;align-items:center}}
+@media (max-width:980px){.ftr a{display:inline-flex;align-items:center;min-height:44px;padding:0}.ftr li{margin:0}.legal-links a,.authcard a.small,a.forgot{display:inline-flex;align-items:center;min-height:44px}}
+.authcard form a[href*="forgot"]{display:inline-flex;align-items:center;min-height:44px}
+.hdr .wrap>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+.vm-tabs button{min-height:44px;align-items:center;padding-bottom:0}
+.empty h2{font-size:20px;margin-bottom:6px}
+.empty p:last-child{margin-bottom:0}
+.empty .btn{margin:6px 8px 0 0}
