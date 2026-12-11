@@ -92,4 +92,15 @@ class SecurityHardeningTest extends TestCase
             $this->actingAs($u)->get($path)->assertNotFound();
         }
     }
+
+    public function test_missing_photographs_leave_no_broken_images(): void
+    {
+        foreach (['/', '/login', '/courses', '/programmes'] as $path) {
+            $html = $this->get($path)->getContent();
+            preg_match_all('~<img[^>]+src="(/(?:photos|img)/[^"]+)"~', $html, $m);
+            foreach ($m[1] as $src) {
+                $this->assertFileExists(public_path(ltrim($src, '/')), "$path references $src");
+            }
+        }
+    }
 }

@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->preventRequestForgery(except: ['webhooks/paystack']);
         $middleware->web(append: [\App\Http\Middleware\EnsureAccountActive::class]);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->web(append: [\App\Http\Middleware\DropMissingPhotos::class]);
         // Trust forwarded headers only from proxies named in TRUSTED_PROXIES (comma separated, or '*' behind a known load balancer).
         $middleware->trustProxies(at: env('TRUSTED_PROXIES') ? (env('TRUSTED_PROXIES') === '*' ? '*' : array_map('trim', explode(',', env('TRUSTED_PROXIES')))) : []);
         $middleware->alias(['staff' => \App\Http\Middleware\EnsureStaff::class]);

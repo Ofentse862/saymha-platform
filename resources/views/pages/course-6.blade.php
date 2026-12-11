@@ -10,7 +10,7 @@
   <h2 style="margin-top:48px">Entry requirements</h2><p>Suitable for chapter leaders, youth leaders and community organisers. Prior programme experience is helpful but not required.</p>
   <h2 style="margin-top:48px">Duration and study commitment</h2><p>About 15 hours, completed over four to five weeks. You study online at your own pace and may return to the course at any time.</p>
   <h2 style="margin-top:48px">Course outline</h2>
-  <ol class="outline"><li><span class="n">1</span><div><h3>Community development foundations</h3></div></li><li><span class="n">2</span><div><h3>Youth participation in practice</h3></div></li><li><span class="n">3</span><div><h3>Planning a programme</h3></div></li><li><span class="n">4</span><div><h3>Facilitation skills</h3></div></li><li><span class="n">5</span><div><h3>Working with partners</h3></div></li><li><span class="n">6</span><div><h3>Reflecting and improving</h3></div></li></ol>
+  @include('partials.outline',['slug'=>'course-6'])
   <h2 style="margin-top:48px">Assessment and completion</h2><p>Module tasks and a programme plan for assessment. Complete all modules and submit a programme plan for assessment.</p>
   <h2 style="margin-top:48px">Certificate</h2><p>Successful learners receive a SAYMHA institutional certificate with a reference number and a verification code. It is not a SAQA-accredited qualification and carries no NQF level.</p>
   <h2 style="margin-top:48px">How to enrol</h2><ol class="how"><li>Select Enrol in This Course.</li><li>Sign in, or create an account if you are new to SAYMHA. You return to this course afterwards.</li><li>Confirm your enrolment and pay the course fee.</li><li>Open the course from My Learning and begin.</li></ol>

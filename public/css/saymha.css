@@ -854,3 +854,48 @@ fieldset.panel{min-inline-size:0}fieldset.panel legend{font:700 17px var(--head)
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .skip,.sr:focus{position:static}
 .carousel .slide{display:flex}.carousel .slide .card{width:100%}
+
+/* ---- learner player ---- */
+@keyframes grow{from{width:0}}
+@keyframes ringin{from{stroke-dashoffset:251.33}}
+.progress span{animation:grow 1.1s cubic-bezier(.2,.7,.2,1)}
+.player{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;margin-top:10px}
+.rail{border:1px solid var(--line);border-radius:10px;background:#fff;padding:20px;position:sticky;top:16px}
+.rail-top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.rail-title{font:700 15px/1.3 var(--head);color:var(--forest);text-decoration:none;display:block;margin-bottom:4px}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--green-tint,#DFEDD9)}
+.ring .fg{stroke:var(--green);stroke-linecap:round;animation:ringin 1.2s cubic-bezier(.2,.7,.2,1)}
+.ring.done .fg{stroke:var(--orange)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 17px var(--head);color:var(--forest)}
+.rail-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail-list li>a,.rail-list li>span{display:flex;gap:11px;align-items:center;padding:10px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.rail-list li>a:hover{background:var(--paper);border-color:var(--line)}
+.rail-list li.here>a{background:var(--paper);border-color:var(--green);box-shadow:0 0 0 2px #DFEDD9}
+.rail-list i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 12px var(--head);font-style:normal;flex:none;background:#fff;color:#44543D}
+.rail-list li.done i{background:var(--green);border-color:var(--green);color:#fff}
+.rail-list li.now i{border-color:var(--orange)}
+.rail-list b{font:600 14.5px/1.35 var(--body);color:inherit}
+.rail-list b small{display:block;font-weight:400;color:#6a6a60}
+.rail-list li.locked{color:#8a9485}.rail-list li.locked>span{cursor:not-allowed}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lesson-head{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.lesson-head h1{font-size:clamp(26px,3.2vw,38px);margin-top:4px}
+.lesson .prose{margin-top:0;max-width:68ch}.lesson .prose h2{font-size:22px;margin:1.6em 0 .5em}
+.lessonnav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.rp{position:fixed;left:0;top:0;height:4px;background:var(--orange);width:0;z-index:80}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.rail{position:static}}
+@media(prefers-reduced-motion:reduce){.progress span,.ring .fg{animation:none}}
+
+/* ---- quiz ---- */
+.quizbar{position:sticky;top:0;background:var(--paper,#FBF7EE);padding:10px 0 2px;z-index:20}
+form[data-quiz] fieldset.panel{padding:22px 24px;margin:0 0 18px}
+form[data-quiz] legend{font:700 18px/1.4 var(--head);color:var(--forest);padding:0 8px;max-width:100%}
+form[data-quiz] .check{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+form[data-quiz] .check:hover{border-color:var(--green)}
+form[data-quiz] .check:has(input:checked){border-color:var(--green);background:#DFEDD9}
+form[data-quiz] .check input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+form[data-quiz] fieldset.wrong{border-color:var(--err,#A8231B)}
+.quizbar .progress span{transition:width .4s ease;animation:none}

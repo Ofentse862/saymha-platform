@@ -46,4 +46,11 @@ class CourseContentTest extends TestCase
             $this->assertStringNotContainsStringIgnoringCase('lorem', $text);
         }
     }
+
+    public function test_public_course_page_outline_matches_the_real_lessons(): void
+    {
+        $this->seed([CourseSeeder::class, CourseContentSeeder::class]);
+        $first = \App\Models\Course::where('slug', 'course-1')->first()->lessons()->orderBy('position')->first();
+        $this->get('/course-1')->assertOk()->assertSee($first->title)->assertSee('Assessment');
+    }
 }

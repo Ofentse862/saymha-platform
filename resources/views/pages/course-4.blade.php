@@ -10,7 +10,7 @@
   <h2 style="margin-top:48px">Entry requirements</h2><p>Open to volunteers, staff, facilitators and partner organisations.</p>
   <h2 style="margin-top:48px">Duration and study commitment</h2><p>About 10 hours, completed over two weeks. You study online at your own pace and may return to the course at any time.</p>
   <h2 style="margin-top:48px">Course outline</h2>
-  <ol class="outline"><li><span class="n">1</span><div><h3>Why safeguarding matters</h3></div></li><li><span class="n">2</span><div><h3>Recognising harm</h3></div></li><li><span class="n">3</span><div><h3>Responding to a disclosure</h3></div></li><li><span class="n">4</span><div><h3>Recording and reporting</h3></div></li><li><span class="n">5</span><div><h3>Safe programmes, safe communications</h3></div></li></ol>
+  @include('partials.outline',['slug'=>'course-4'])
   <h2 style="margin-top:48px">Assessment and completion</h2><p>A scenario-based assessment. A pass is required before any role involving children. Complete all modules and pass the assessment. Required before any role involving children.</p>
   <h2 style="margin-top:48px">Certificate</h2><p>Successful learners receive a SAYMHA institutional certificate with a reference number and a verification code. It is not a SAQA-accredited qualification and carries no NQF level.</p>
   <h2 style="margin-top:48px">How to enrol</h2><ol class="how"><li>Select Enrol in This Course.</li><li>Sign in, or create an account if you are new to SAYMHA. You return to this course afterwards.</li><li>Confirm your enrolment.</li><li>Open the course from My Learning and begin.</li></ol>

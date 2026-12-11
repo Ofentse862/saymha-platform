@@ -10,7 +10,7 @@
   <h2 style="margin-top:48px">Entry requirements</h2><p>No prior experience required. Open to all approved volunteers.</p>
   <h2 style="margin-top:48px">Duration and study commitment</h2><p>About 6 hours, completed over one to two weeks. You study online at your own pace and may return to the course at any time.</p>
   <h2 style="margin-top:48px">Course outline</h2>
-  <ol class="outline"><li><span class="n">1</span><div><h3>Welcome to SAYMHA</h3></div></li><li><span class="n">2</span><div><h3>Mandate, pillars and programmes</h3></div></li><li><span class="n">3</span><div><h3>Ethics, conduct and confidentiality</h3></div></li><li><span class="n">4</span><div><h3>Boundaries, referral and escalation</h3></div></li><li><span class="n">5</span><div><h3>Working with programmes and chapters</h3></div></li></ol>
+  @include('partials.outline',['slug'=>'course-1'])
   <h2 style="margin-top:48px">Assessment and completion</h2><p>A short assessment at the end of the course. A pass is required to proceed to placement. Complete all modules and pass the short assessment.</p>
   <h2 style="margin-top:48px">Certificate</h2><p>Successful learners receive a SAYMHA institutional certificate with a reference number and a verification code. It is not a SAQA-accredited qualification and carries no NQF level.</p>
   <h2 style="margin-top:48px">How to enrol</h2><ol class="how"><li>Select Enrol in This Course.</li><li>Sign in, or create an account if you are new to SAYMHA. You return to this course afterwards.</li><li>Confirm your enrolment.</li><li>Open the course from My Learning and begin.</li></ol>

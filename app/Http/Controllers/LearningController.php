@@ -74,7 +74,7 @@ class LearningController extends Controller
         $all = Learning::lessons($e)->values();
         $i = $all->search(fn ($l) => $l->id === $lesson->id);
 
-        return view('portal.lesson', ['e' => $e, 'course' => $course, 'lesson' => $lesson, 'prev' => $all[$i - 1] ?? null, 'following' => $all[$i + 1] ?? null, 'done' => in_array($lesson->id, Learning::doneIds($e), true), 'n' => $i + 1, 'total' => $all->count()]);
+        return view('portal.lesson', ['e' => $e, 'course' => $course, 'lesson' => $lesson, 'prev' => $all[$i - 1] ?? null, 'following' => $all[$i + 1] ?? null, 'done' => in_array($lesson->id, Learning::doneIds($e), true), 'n' => $i + 1, 'total' => $all->count(), 'lessons' => $all, 'doneIds' => Learning::doneIds($e), 'next' => Learning::nextLesson($e), 'quizReady' => Learning::lessonsComplete($e)]);
     }
 
     public function completeLesson(Request $r, Course $course, Lesson $lesson)

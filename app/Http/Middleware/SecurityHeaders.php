@@ -12,6 +12,7 @@ class SecurityHeaders
     {
         $response = $next($request);
         $h = $response->headers;
+        header_remove('X-Powered-By');
         // Scripts run only from this origin (no inline handlers or scripts). Inline style attributes remain, so style-src keeps 'unsafe-inline'.
         $h->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
         $h->set('X-Content-Type-Options', 'nosniff');
