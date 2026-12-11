@@ -6,7 +6,7 @@
 <p>The governing documents and policies of SAYMHA, each available as a PDF.</p>
 @foreach(config('documents') as $g)
 <h2>{{ $g['group'] }}</h2>
-<div class="docgrid">@foreach($g['items'] as $d)<a href="{{ $d[2] }}"><b>{{ $d[0] }}</b><span>{{ $d[1] }}<small>PDF</small></span></a>@endforeach</div>
+<div class="docgrid">@foreach($g['items'] as $d)<a href="{{ $d[1] }}"><span>{{ $d[0] }}</span></a>@endforeach</div>
 @endforeach
 </div></div></section></main>
 @endsection

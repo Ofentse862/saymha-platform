@@ -595,7 +595,7 @@ body.auth{background:#fff}
 .linkbtn{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 /* ---- documents and legal pages ---- */
 .docgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
-.docgrid a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--forest);font:600 15px/1.35 var(--head);background:#fff;border-radius:3px}
+.docgrid a{display:grid;display:block;border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--forest);font:600 15px/1.35 var(--head);background:#fff;border-radius:3px}
 .docgrid a:hover{border-color:var(--green)}
 .docgrid a b{font:700 17px var(--head);color:var(--green)}
 .docgrid a small{display:block;font:400 13px var(--body);color:var(--muted)}

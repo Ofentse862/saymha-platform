@@ -148,7 +148,7 @@ def cover_html(d, total):
   <div class="cv-logo"><img src="assets/primary_reversed.svg" alt="SAYMHA logo"></div>
   <div class="cv-badge">{cover_badge(d['icon'])}</div>
   <div class="cv-mid">
-    <div class="cv-num"><b></b>Document {d['num']:02d} of {total:02d}</div>
+    <div class="cv-num"><b></b>SAYMHA policy document</div>
     <div class="cv-title">{html.escape(d['title'])}</div>
     <div class="cv-sub">{html.escape(d['sub'])}</div>
   </div>
@@ -195,7 +195,7 @@ def web_svg(d, docs):
         anchor = 'end' if side < 0 else 'start'
         tx = x - 9 if side < 0 else x + 9
         y0 = y - (len(lines) - 1) * 1.9 + 1
-        out.append(f'<text x="{tx}" y="{y0 - 3.6:.1f}" text-anchor="{anchor}" font-family="Montserrat" font-weight="700" font-size="2.5" fill="#298600">{r["num"]:02d}</text>')
+        out.append(f'')
         for j, ln in enumerate(lines):
             out.append(f'<text x="{tx}" y="{y0 + j * 3.8:.1f}" text-anchor="{anchor}" font-size="3.1" font-weight="600" fill="#0F3300">{html.escape(ln)}</text>')
     out.append('</svg>')
@@ -228,7 +228,7 @@ def purpose_html(d, docs, toc):
 def back_html(total):
     return f'''<section class="back">
   <div class="b-logo"><img src="assets/primary_reversed.svg" alt="SAYMHA logo"></div>
-  <div class="b-line">One of {total} documents in the public document suite of the<br>{ORG}.</div>
+  <div class="b-line">A public policy document of the<br>{ORG}.</div>
   <div class="b-sun"></div>
 </section>'''
 
@@ -257,7 +257,7 @@ def build(slugs=None):
         src = page(d, docs)
         hp = os.path.join(ROOT, f"{d['num']:02d}-{d['slug']}.html")
         open(hp, 'w', encoding='utf-8').write(src)
-        pdf = os.path.join(OUT, 'pdf', f"SAYMHA {d['num']:02d} {d['title']}.pdf")
+        pdf = os.path.join(OUT, 'pdf', f"SAYMHA {d['title']}.pdf")
         HTML(hp, base_url=ROOT).write_pdf(pdf, pdf_variant=None)
         print('built', os.path.basename(pdf))
 

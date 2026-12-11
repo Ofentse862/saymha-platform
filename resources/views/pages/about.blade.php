@@ -20,7 +20,7 @@
   <div class="steps4"><div class="step"><span class="n">1</span><h3>Start with institutions</h3><p>Young people develop within schools, families and communities. SAYMHA engages these institutions in order to strengthen the environments in which young people learn and grow.</p></div><div class="step"><span class="n">2</span><h3>Build the evidence</h3><p>Research and documented practice inform every programme and every position that SAYMHA adopts.</p></div><div class="step"><span class="n">3</span><h3>Teach what is learned</h3><p>Findings are returned to educators, learners and communities through courses, open learning and workshops.</p></div><div class="step"><span class="n">4</span><h3>Develop young leaders</h3><p>Young people participate at every level, as learners, researchers, advocates and leaders.</p></div></div>
   <h2 id="documents" style="margin-top:56px">Policies and institutional documents</h2>
   <p>SAYMHA publishes the policies and institutional documents that govern its work. Each is available as a PDF.</p>
-  <p><a class="btn line" href="/policies">See all 22 documents</a></p>
+  <p><a class="btn line" href="/policies">Read our policies</a></p>
    </div>
 </div></div></section></main>
 

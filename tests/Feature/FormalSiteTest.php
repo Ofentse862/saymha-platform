@@ -22,7 +22,7 @@ class FormalSiteTest extends TestCase
     {
         foreach (config('documents') as $g) {
             foreach ($g['items'] as $d) {
-                $this->assertFileExists(public_path(ltrim($d[2], '/')));
+                $this->assertFileExists(public_path(ltrim($d[1], '/')));
             }
         }
     }

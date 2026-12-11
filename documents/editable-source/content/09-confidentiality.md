@@ -7,7 +7,7 @@ icon: lock
 sub: What SAYMHA keeps private, what it may be required to share, and what it will never promise.
 purpose: This policy explains how SAYMHA treats what people tell it in confidence, particularly young people. It sets out the rules for keeping information private, the narrow circumstances in which it must be shared, and the honest way to explain both to a young person before they speak.
 audience: Everyone who acts in SAYMHA's name, and the learners, parents, schools and partners who deal with it. It is read together with the Privacy Notice, which describes how personal information is processed under the law.
-related: 10, 7, 8, 22, 6
+related: 10, 7, 8, 22, 6, 23
 ---
 
 ## Why confidentiality matters

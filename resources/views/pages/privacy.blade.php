@@ -13,6 +13,6 @@
 <p>Card payments are made on the Paystack payment page. Card details never reach SAYMHA. We keep the amount, the reference and the status of each payment.</p>
 <h2>Your rights</h2>
 <p>You may ask to see the personal information we hold about you, to correct it, or to ask for it to be deleted where the law allows. Make the request through the Contact page, addressed to the Information Officer. You may complain to the Information Regulator of South Africa.</p>
-<p>The full notice is available as a PDF: <a href="/documents/saymha-10-privacy-notice.pdf">Privacy Notice (PDF)</a>.</p>
+<p>The full notice and the related policies are available as PDFs: <a href="/documents/privacy-notice.pdf">Privacy Notice</a>, <a href="/documents/childrens-privacy-and-consent-policy.pdf">Children’s Privacy and Consent Policy</a>, <a href="/documents/information-security-policy.pdf">Information Security Policy</a>, <a href="/documents/data-breach-response-procedure.pdf">Data Breach Response Procedure</a>, <a href="/documents/cookie-and-website-privacy-notice.pdf">Cookie and Website Privacy Notice</a> and <a href="/documents/data-retention-and-records-policy.pdf">Data Retention and Records Policy</a>.</p>
 </div></div></section></main>
 @endsection
