@@ -11,7 +11,7 @@ class FormalSiteTest extends TestCase
 
     public function test_legal_pages_render_without_names_numbers_or_placeholders(): void
     {
-        foreach (['about', 'documents', 'privacy', 'terms', 'accessibility', 'safeguarding', 'complaints', 'contact'] as $page) {
+        foreach (['about', 'policies', 'privacy', 'terms', 'accessibility', 'safeguarding', 'complaints', 'contact'] as $page) {
             $r = $this->get('/'.$page)->assertOk();
             $r->assertDontSee('TO BE CONFIRMED', false)->assertDontSee('Mohloke', false);
         }
