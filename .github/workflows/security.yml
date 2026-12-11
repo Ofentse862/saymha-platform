@@ -1,0 +1,49 @@
+name: Security
+
+on:
+  push:
+    branches: [main, 'security/**']
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    name: Dependencies, secrets and security regression tests
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: 8.3
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Composer vulnerability audit
+        run: composer audit --locked
+
+      - name: Credential scan of tracked files
+        run: tools/scan-secrets.sh
+
+      - name: Environment and configuration checks
+        run: |
+          cp .env.example .env && php artisan key:generate
+          grep -q '^APP_DEBUG=false' .env.example
+          grep -q '^APP_ENV=production' .env.example
+          grep -q '^SESSION_SECURE_COOKIE=true' .env.example
+          grep -q '^SESSION_ENCRYPT=true' .env.example
+
+      - name: Security regression tests
+        run: php artisan test --filter='Security|Tier1Hardening|Tier2Headers|TwoFactor|PermissionsAndAdminConsole|GoogleSignIn|PaystackTest|PaymentLifecycle'

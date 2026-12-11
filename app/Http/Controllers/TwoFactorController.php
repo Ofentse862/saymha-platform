@@ -34,6 +34,12 @@ class TwoFactorController extends Controller
 
             return back()->withErrors(['code' => 'That code is not correct.']);
         }
+        // A code that has been accepted once is refused for the rest of its validity window.
+        if (! \Illuminate\Support\Facades\Cache::add('totp-used:'.$u->id.':'.hash('sha256', preg_replace('/\s+/', '', $d['code'])), 1, 120)) {
+            RateLimiter::hit($key, 300);
+
+            return back()->withErrors(['code' => 'That code has already been used. Wait for the next one.']);
+        }
         RateLimiter::clear($key);
         if (! $u->totp_confirmed_at) {
             $u->forceFill(['totp_confirmed_at' => now()])->save();

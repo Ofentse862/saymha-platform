@@ -26,10 +26,10 @@ class ApplicationReviewController extends Controller
         $kinds = array_values(array_filter(['membership', 'volunteer', 'research'], fn ($k) => $r->user()->canReview($k)));
         $q->whereIn('kind', $kinds);
         if ($r->filled('kind')) {
-            $q->where('kind', $r->query('kind'));
+            $q->where('kind', (string) $r->query('kind'));
         }
         if ($r->filled('status')) {
-            $q->where('status', $r->query('status'));
+            $q->where('status', (string) $r->query('status'));
         }
 
         return view('admin.applications', ['apps' => $q->paginate(40)->withQueryString()]);
@@ -47,10 +47,12 @@ class ApplicationReviewController extends Controller
         $this->authorise($r, $application);
         $a = $application;
         $me = $r->user();
-        abort_if(in_array($a->status, ['draft', 'withdrawn', 'declined', 'approved'], true) && ! in_array($action, ['note', 'clear_requirements'], true), 403);
         $note = trim((string) $r->input('note'));
 
-        DB::transaction(function () use ($a, $me, $action, $note, $r) {
+        DB::transaction(function () use (&$a, $me, $action, $note, $r) {
+            // Re-read under a row lock so two reviewers (or a double click) cannot both act on the same state.
+            $a = Application::lockForUpdate()->findOrFail($a->id);
+            abort_if(in_array($a->status, ['draft', 'withdrawn', 'declined', 'approved'], true) && ! in_array($action, ['note', 'clear_requirements'], true), 403);
             switch ($action) {
                 case 'review':
                     $a->update(['status' => 'under_review', 'reviewer_id' => $me->id]);

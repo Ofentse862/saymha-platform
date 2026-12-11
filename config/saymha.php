@@ -1,8 +1,9 @@
 <?php
 
 return [
-    // Staff must use a second factor. Only tests switch this off.
-    'require_staff_2fa' => env('SAYMHA_REQUIRE_STAFF_2FA', true),
+    // Staff must use a second factor. Only local and test environments may switch this off.
+    // In production the environment cannot switch this off.
+    'require_staff_2fa' => env('APP_ENV') === 'production' ? true : filter_var(env('SAYMHA_REQUIRE_STAFF_2FA', true), FILTER_VALIDATE_BOOLEAN),
 
     // Password policy: breach check against Have I Been Pwned (k-anonymity range API). Fails open if unreachable.
     'check_breached_passwords' => env('SAYMHA_CHECK_PWNED', true),

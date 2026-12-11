@@ -42,7 +42,7 @@ class PortalController extends Controller
     {
         $d = $r->validate(['current_password' => 'required|current_password', 'password' => ['required', 'confirmed', new \App\Rules\StrongPassword([$r->user()?->email, $r->user()?->first_name, $r->user()?->surname])]]);
         $r->user()->forceFill(['password' => Hash::make($d['password'])])->save();
-        Auth::logoutOtherDevices($d['password']);
+        $this->dropOtherSessions($r);
 
         return back()->with('status', 'Your password has been changed and other devices have been signed out.');
     }
@@ -50,9 +50,16 @@ class PortalController extends Controller
     public function signOutOthers(Request $r)
     {
         $r->validate(['current_password' => 'required|current_password']);
-        Auth::logoutOtherDevices($r->input('current_password'));
+        $this->dropOtherSessions($r);
 
         return back()->with('status', 'Other devices have been signed out.');
+    }
+
+    /** Removes every other server-side session and any remember-me token for this account. */
+    private function dropOtherSessions(Request $r): void
+    {
+        \Illuminate\Support\Facades\DB::table('sessions')->where('user_id', $r->user()->id)->where('id', '!=', $r->session()->getId())->delete();
+        $r->user()->forceFill(['remember_token' => \Illuminate\Support\Str::random(60)])->save();
     }
 
     public function dashboard(Request $r)
@@ -93,9 +100,12 @@ class PortalController extends Controller
         $u = $r->user();
         abort_unless($u->holds('volunteer'), 403, 'Hours are recorded once your volunteering is active.');
         $d = $r->validate(['worked_on' => 'required|date|before_or_equal:today|after:'.now()->subDays(120)->toDateString(), 'hours' => 'required|numeric|min:0.25|max:12', 'activity' => 'required|string|max:500']);
-        $day = (float) \App\Models\VolunteerHour::where('user_id', $u->id)->where('worked_on', $d['worked_on'])->whereIn('status', ['pending', 'approved'])->sum('hours');
-        abort_if($day + (float) $d['hours'] > 16, 422, 'More than 16 hours cannot be recorded for one day.');
-        \App\Models\VolunteerHour::create($d + ['user_id' => $u->id]);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($u, $d) {
+            \App\Models\User::whereKey($u->id)->lockForUpdate()->first();   // concurrent entries cannot slip past the daily cap
+            $day = (float) \App\Models\VolunteerHour::where('user_id', $u->id)->where('worked_on', $d['worked_on'])->whereIn('status', ['pending', 'approved'])->sum('hours');
+            abort_if($day + (float) $d['hours'] > 16, 422, 'More than 16 hours cannot be recorded for one day.');
+            \App\Models\VolunteerHour::create($d + ['user_id' => $u->id]);
+        });
 
         return back()->with('status', 'Recorded. A coordinator will confirm it.');
     }
