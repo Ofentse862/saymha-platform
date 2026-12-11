@@ -7,7 +7,7 @@ icon: board
 sub: How the Board of Directors governs SAYMHA, how it divides authority with the executive, and how it holds itself to account.
 purpose: This charter explains how the Board of Directors carries out the responsibilities given to it by the Founding Constitution. It sets out what the Board decides, what it delegates, how its meetings run, and how it protects the organisation, its funds and the young people it serves.
 audience: Directors and prospective directors, the National Executive Leadership, advisory structures, funders and partners who wish to understand how SAYMHA is governed.
-related: 2, 4, 5, 18, 7
+related: 2, 5, 7
 ---
 
 ## Why the charter exists

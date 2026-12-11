@@ -7,7 +7,7 @@ icon: key
 sub: What personal information SAYMHA collects, why it collects it, how it is protected, and what rights people have over it.
 purpose: This notice explains, in plain language, how SAYMHA handles personal information in line with the Protection of Personal Information Act 4 of 2013 (POPIA). It describes what is collected, from whom, for what purpose, how long it is kept and who sees it, and it explains how a person can exercise their rights.
 audience: Learners, parents and guardians, members, volunteers, participants in research and programmes, partners, donors and anyone else whose information SAYMHA may hold. Young people are addressed directly in a short section.
-related: 9, 22, 11, 7, 21, 27
+related: 9, 22, 11, 7, 27
 status: This notice describes SAYMHA's commitments for the handling of personal information. It is a general notice for the public and is not a substitute for legal advice. SAYMHA is to confirm the notice with a legal adviser before use, and to keep it aligned with the current text of the law and with guidance from the Information Regulator.
 ---
 

@@ -7,7 +7,7 @@ icon: access
 sub: How SAYMHA makes its programmes, meetings, documents and platforms usable by young people whose needs are too often left out.
 purpose: This policy commits SAYMHA to accessible practice as a condition of its work, and says what that requires in programmes, events, documents, digital platforms and governance. It applies to a young organisation the point that institutions often miss: that inclusion planned from the start costs far less than inclusion added afterwards, and that an organisation which asks others to change must do so itself.
 audience: Everyone who plans or delivers a SAYMHA activity, including directors, directorate staff, facilitators, chapter leaders, event organisers, communications volunteers and the partners and venues SAYMHA works with.
-related: 4, 13, 21, 16, 14, 15
+related: 
 ---
 
 ## Policy statement

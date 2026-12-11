@@ -7,7 +7,7 @@ icon: grid
 sub: What records SAYMHA keeps, for how long, where they are held, who may see them, and how they are destroyed.
 purpose: This policy makes sure that SAYMHA keeps the records it needs, keeps them safely, and does not keep what it no longer has a reason to hold. It applies the principle that personal information is kept only as long as the purpose requires, and it sets out how each class of record is handled from creation to destruction.
 audience: Directors, the Secretariat, the Information Officer, the Safeguarding Lead, programme leads, researchers, chapter leaders and anyone who creates or holds an organisational record.
-related: 10, 9, 7, 11, 18, 19
+related: 10, 9, 7, 11, 19
 status: The retention periods in this policy are SAYMHA's working standards. Specific periods are set by law for particular records, including financial, tax, employment and company records, and they are to be confirmed with a legal or accounting adviser, and updated whenever the law changes. Where the law sets a longer period than this policy, the law applies.
 ---
 

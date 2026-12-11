@@ -7,7 +7,7 @@ icon: shield
 sub: How SAYMHA protects the children and young people who take part in its work, and what every person acting in its name must do.
 purpose: This policy sets the standard of care that SAYMHA owes to every learner and young person it works with. It explains how the organisation prevents harm, how it recognises and responds to concerns, and how it reports them, so that no child is placed at risk by a programme designed to help them.
 audience: Every director, office-bearer, employee, volunteer, facilitator, chapter member, School Mental Health Advocate, researcher and contractor who acts in SAYMHA's name. Schools, parents, caregivers and partners may read it to understand what they can expect of the organisation.
-related: 8, 6, 12, 13, 9, 15
+related: 8, 6, 9
 ---
 
 ## Policy statement

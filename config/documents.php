@@ -3,10 +3,8 @@
 // The public policy documents. Files live in public/documents.
 return [
     ['group' => 'Governance', 'items' => [
-        ["Organisational Overview", '/documents/organisational-overview.pdf'],
         ["Founding Constitution", '/documents/founding-constitution.pdf'],
         ["Board Charter and Governance Framework", '/documents/board-charter-and-governance-framework.pdf'],
-        ["Advisory Structures Terms of Reference", '/documents/advisory-structures-terms-of-reference.pdf'],
         ["Conflict of Interest Policy", '/documents/conflict-of-interest-policy.pdf'],
         ["Code of Ethics and Conduct", '/documents/code-of-ethics-and-conduct.pdf'],
     ]],
@@ -26,16 +24,7 @@ return [
         ["Data Retention and Records Policy", '/documents/data-retention-and-records-policy.pdf'],
         ["Acceptable Use Policy", '/documents/acceptable-use-policy.pdf'],
     ]],
-    ['group' => 'People, programmes and partners', 'items' => [
-        ["Volunteer Handbook", '/documents/volunteer-handbook.pdf'],
-        ["Facilitator Practice Standards", '/documents/facilitator-practice-standards.pdf'],
-        ["School Partnership Framework", '/documents/school-partnership-framework.pdf'],
-        ["Chapter Charter", '/documents/chapter-charter.pdf'],
-        ["Programme Portfolio", '/documents/programme-portfolio.pdf'],
-    ]],
-    ['group' => 'Operations and communication', 'items' => [
-        ["Financial Management and Procurement Principles", '/documents/financial-management-and-procurement-principles.pdf'],
+    ['group' => 'Access and inclusion', 'items' => [
         ["Accessibility and Inclusion Policy", '/documents/accessibility-and-inclusion-policy.pdf'],
-        ["Communications and Safe Messaging Policy", '/documents/communications-and-safe-messaging-policy.pdf'],
     ]],
 ];

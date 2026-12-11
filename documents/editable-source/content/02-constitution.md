@@ -7,7 +7,7 @@ icon: book
 sub: The rules by which SAYMHA is governed: its name, objects, membership, bodies, decisions and accountability.
 purpose: This document sets out the founding rules of the South African Youth Mental Health Association. It says what the organisation exists to do, who may belong to it, how it is governed, how decisions are made and what happens when it ends. Every other document in the suite operates within it.
 audience: Founding directors and members, prospective members, partners and funders who wish to understand how SAYMHA is governed, and any person asked to act on its behalf.
-related: 3, 4, 15, 5, 1
+related: 3, 5
 status: This text is the founding governing framework in the form SAYMHA proposes to adopt. It takes effect on adoption by the founding members, and it is to be read together with any Memorandum of Incorporation that SAYMHA adopts as a company. Where the two differ, the Memorandum of Incorporation prevails to the extent that the law requires. Legal review is advised before adoption.
 ---
 

@@ -7,7 +7,7 @@ icon: flag
 sub: The standard of behaviour SAYMHA expects from everyone who acts in its name, in person, in writing and online.
 purpose: This code describes how people connected to SAYMHA are expected to behave, towards young people, towards one another, towards partners and in public. It states what is required, what is forbidden, and what follows when the standard is not met.
 audience: Every director, member, employee, volunteer, facilitator, researcher, chapter member, School Mental Health Advocate and contractor. Each person signs it before taking up a role.
-related: 7, 12, 13, 5, 19, 21
+related: 7, 5, 19
 ---
 
 ## Why a code

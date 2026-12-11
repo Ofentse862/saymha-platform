@@ -7,7 +7,7 @@ icon: scales
 sub: How SAYMHA recognises, declares and manages the situations in which a personal interest could pull against its purpose.
 purpose: This policy explains what a conflict of interest is, why it matters to a youth organisation that depends on trust, and what every director, office-bearer, employee, volunteer and adviser must do when one arises. Its aim is to protect decisions from the suspicion, as well as the fact, of personal advantage.
 audience: Directors, members of advisory structures, executive leadership, employees, chapter leaders, volunteers, contractors and anyone involved in decisions about money, appointments, partnerships or research.
-related: 3, 6, 18, 19
+related: 3, 6, 19
 ---
 
 ## Policy statement

@@ -7,7 +7,7 @@ icon: shield
 sub: How the SAYMHA website, portal and systems may and may not be used.
 purpose: This policy sets the rules for using the SAYMHA website, the member portal, the learning platform and the systems behind them. It protects young people, protects the organisation's information and makes clear what SAYMHA will do about misuse.
 audience: Every person with a SAYMHA account, including members, volunteers, learners, researchers, facilitators, staff and directors.
-related: 23, 6, 21, 27, 7
+related: 23, 6, 27, 7
 ---
 
 ## Your account

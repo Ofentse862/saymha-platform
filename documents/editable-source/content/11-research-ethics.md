@@ -7,7 +7,7 @@ icon: lens
 sub: The conditions under which SAYMHA may carry out, support or publish research involving young people and their information.
 purpose: This framework sets the ethical rules for research connected with SAYMHA, including surveys, consultations, fellowships, collaborations and the use of existing data. It exists because being a non-profit gives an organisation no automatic permission to research human participants, and because the people who take part are often young and in some cases vulnerable.
 audience: Researchers, fellows, academic collaborators, directorate staff, the Research and Academic Advisory Council, schools and universities that host research, and young people invited to take part.
-related: 4, 10, 7, 9, 5
+related: 10, 7, 9, 5
 ---
 
 ## Why a framework
