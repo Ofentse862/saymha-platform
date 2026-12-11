@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class PasswordController extends Controller
 {
@@ -27,7 +26,7 @@ class PasswordController extends Controller
 
     public function update(Request $r)
     {
-        $r->validate(['token' => 'required', 'email' => 'required|email', 'password' => ['required', 'confirmed', PasswordRule::min(10)]]);
+        $r->validate(['token' => 'required', 'email' => 'required|email', 'password' => ['required', 'confirmed', new \App\Rules\StrongPassword([$r->input('email')])]]);
 
         $status = Password::reset($r->only('email', 'password', 'password_confirmation', 'token'), function ($user, $password) {
             $user->forceFill(['password' => Hash::make($password), 'remember_token' => Str::random(60)])->save();

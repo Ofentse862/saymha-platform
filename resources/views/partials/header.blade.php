@@ -1,9 +1,42 @@
-
-<a class="sr" href="#main">Skip to main content</a>
+@php
+$menu = [
+ ['id' => 'about', 'label' => 'About SAYMHA', 'items' => [
+  ['/about', 'Who we are', 'The organisation, its vision and mission'],
+  ['/about#mandate', 'Mandate and approach', 'What SAYMHA does and how it works'],
+  ['/about#values', 'Principles and values', 'What guides our work and decisions'],
+  ['/about#documents', 'Policies and documents', 'The institutional documents SAYMHA works under'],
+ ]],
+ ['id' => 'work', 'label' => 'Our Work', 'items' => [
+  ['/pillar', 'Five strategic pillars', 'The five areas of work and how they connect'],
+  ['/programmes', 'Programmes', 'Programmes across schools, universities and communities'],
+  ['/chapters', 'Chapters', 'Provincial chapters in schools and communities'],
+ ]],
+ ['id' => 'learn', 'label' => 'Learning & Research', 'items' => [
+  ['/learning', 'The SAYMHA Centre', 'Learning and Development, Research and Scholarship'],
+  ['/courses', 'Certificate Courses', 'Professional courses leading to a SAYMHA certificate'],
+  ['/oli', 'Open Learning Initiative', 'Two open collections for every community'],
+  ['/research', 'Research and Scholarship', 'Library, publications, opportunities and the research network'],
+ ]],
+ ['id' => 'involved', 'label' => 'Participation', 'items' => [
+  ['/volunteer', 'Volunteer', 'Contribute skills and time to the work'],
+  ['/participation', 'All ways to take part', 'Volunteering, membership, youth participation and partnership'],
+  ['/membership', 'Membership', 'Formal annual affiliation with the Association'],
+  ['/youth-participation', 'Youth participation', 'How young people help shape the work'],
+  ['/opportunities', 'Opportunities', 'Fellowships, vacancies, awards and research calls'],
+  ['/partnerships', 'Partnerships', 'Work with SAYMHA as an institution'],
+  ['/sponsor', 'Sponsor a child', 'Support learners through SAYMHA programmes'],
+ ]],
+];
+@endphp
+<a class="sr" href="#main" data-skip>Skip to main content</a>
 <header class="hdr"><div class="wrap">
  <a href="/"><img class="logo" src="/img/horizontal.svg" alt="South African Youth Mental Health Association, home"></a>
  <button class="btn line small menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
- <nav class="nav" id="nav" aria-label="Main"><div class="dd"><a class="top" href="/about" aria-haspopup="true">About SAYMHA<span class="car" aria-hidden="true"></span></a><div class="panel" role="group" aria-label="About SAYMHA"><a href="/about"><b>Who we are</b><span>The organisation, its vision and mission</span></a><a href="/about#mandate"><b>Mandate and approach</b><span>What SAYMHA does and how it works</span></a><a href="/about#values"><b>Principles and values</b><span>What guides our work and decisions</span></a><a href="/about#documents"><b>Policies and documents</b><span>The institutional documents SAYMHA works under</span></a></div></div><div class="dd"><a class="top" href="/pillar" aria-haspopup="true">Our Work<span class="car" aria-hidden="true"></span></a><div class="panel" role="group" aria-label="Our Work"><a href="/pillar"><b>Five strategic pillars</b><span>The five areas of work and how they connect</span></a><a href="/programmes"><b>Programmes</b><span>Programmes across schools, universities and communities</span></a></div></div><div class="dd"><a class="top" href="/learning" aria-haspopup="true">Learning &amp; Research<span class="car" aria-hidden="true"></span></a><div class="panel" role="group" aria-label="Learning and Research"><a href="/learning"><b>The SAYMHA Centre</b><span>Learning and Development, Research and Scholarship</span></a><a href="/courses"><b>Certificate Courses</b><span>Professional courses leading to a SAYMHA certificate</span></a><a href="/oli"><b>Open Learning Initiative</b><span>Two open collections for every community</span></a><a href="/my-saymha"><b>Institutional Training</b><span>Training and professional development for organisations</span></a><a href="/research"><b>Research and Scholarship</b><span>Library, publications, opportunities and the research network</span></a></div></div><div class="dd"><a class="top plain feature" href="/volunteer">Volunteer</a></div><div class="dd"><a class="top" href="/participation" aria-haspopup="true">Participation<span class="car" aria-hidden="true"></span></a><div class="panel" role="group" aria-label="Participation"><a href="/membership"><b>Membership</b><span>Formal annual affiliation with the Association</span></a><a href="/youth-participation"><b>Youth participation</b><span>How young people help shape the work</span></a><a href="/chapters"><b>Chapters</b><span>Provincial chapters in schools and communities</span></a><a href="/opportunities"><b>Opportunities</b><span>Fellowships, vacancies, awards and research calls</span></a><a href="/partnerships"><b>Partnerships</b><span>Work with SAYMHA as an institution</span></a><a href="/sponsor"><b>Support SAYMHA</b><span>Sponsor a Child</span></a></div></div><div class="dd"><a class="top plain" href="/get-help">Get Help</a></div></nav>
+ <nav class="nav" id="nav" aria-label="Main" data-nav>
+@foreach($menu as $m)
+  <div class="dd"><button type="button" class="top" aria-expanded="false" aria-controls="mn-{{ $m['id'] }}">{{ $m['label'] }}<span class="car" aria-hidden="true"></span></button><div class="panel" id="mn-{{ $m['id'] }}" role="group" aria-label="{{ $m['label'] }}">@foreach($m['items'] as $i)<a href="{{ $i[0] }}"@if(request()->path() === ltrim(explode('#', $i[0])[0], '/') && ! str_contains($i[0], '#')) aria-current="page"@endif><b>{{ $i[1] }}</b><span>{{ $i[2] }}</span></a>@endforeach</div></div>
+@endforeach
+ </nav>
  <a class="btn line small" href="/login">Log in</a>
  <a class="btn primary small" href="/register">Sign up</a>
 </div></header>

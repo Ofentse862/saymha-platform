@@ -1,0 +1,164 @@
+{
+ "lessons": [
+  {
+   "title": "Projects and the project life cycle",
+   "minutes": 45,
+   "body": "A **project** is a temporary effort, with a defined beginning and end, to create a specific result. A **programme** is a group of related projects managed together, and **operations** are the ongoing work of an organisation. Programmes in schools, communities and non-profit organisations are usually made up of projects, and benefit from being managed as such.\n\n## The life cycle\n\nMost projects pass through five stages.\n\n1. **Initiation.** The idea is defined: the need, the purpose, who is involved, and whether the project is feasible and worth doing.\n2. **Planning.** The work is organised into tasks, with a schedule, a budget, a team, a risk plan and arrangements for communication and for monitoring.\n3. **Execution.** The plan is carried out. The team works, resources are used, and progress is recorded.\n4. **Monitoring and control.** Progress is compared with the plan, and corrections are made. This takes place alongside execution.\n5. **Closure.** The project is completed, results are handed over, records are finalised, lessons are recorded and the team and stakeholders are thanked.\n\n## The constraints\n\nEvery project operates within constraints that pull against one another: the **scope** of what is to be delivered, the **time** available, the **cost** or budget, and the **quality** required. A change to one affects the others. Adding to the scope without adding time or money lowers quality or exhausts the team. Project management is largely the art of handling these trade-offs openly.\n\n## Stakeholders\n\nA stakeholder is any person or group who affects, or is affected by, the project. They include participants, partners, funders, the host institution, the team and the wider community. Identify them early. Understand what each expects, and decide how each will be kept informed or involved.\n\n## Success\n\nA project succeeds when it achieves its purpose, within acceptable time and cost, in a way that is accepted by those it serves. Delivering on time and within budget is not success if the result does not meet the need."
+  },
+  {
+   "title": "Planning: scope, time and responsibility",
+   "minutes": 55,
+   "body": "## Defining scope\n\nA clear statement of scope says what the project will deliver, and what it will not. Writing down what is outside the project is as important as writing down what is inside, because unrecorded assumptions are the usual source of disagreement. Describe the main deliverables, the results that they should produce and the criteria by which they will be judged complete.\n\n## Breaking the work down\n\nDivide the deliverables into tasks small enough that one person can understand, estimate and complete each. A simple list or hierarchy, known as a work breakdown structure, is often sufficient. For each task, record what is to be done, who is responsible and what it depends on.\n\n## Estimating and scheduling\n\nEstimate how long each task will take, in effort and in elapsed time. Estimates are usually too optimistic, so allow a margin and consult those who will do the work. Arrange tasks in order, noting which cannot begin until another is finished. The sequence of dependent tasks that determines the earliest finish date is the **critical path**. Delay to a task on the critical path delays the project. Show the schedule in a form the team can use, such as a calendar or a simple chart, and identify **milestones**, which are key points at which progress is checked.\n\n## Roles and responsibility\n\nEvery task needs a named person who is responsible. A simple responsibility chart records who does the work, who is accountable for the result, who must be consulted and who must be informed. Confusion about responsibility is a common cause of tasks that are not done.\n\n## Resources\n\nList what the project needs: people, venues, equipment, transport, materials and funds. Check availability and lead times. In under-resourced settings, consider load shedding, connectivity, transport costs and the school calendar when planning.\n\n## Planning for a school or community setting\n\nSchools have fixed terms, examination periods and events. Agree dates early with the host, allow for cancellations, and arrange a fallback date. Obtain the permissions the host and the authorities require before activities begin.\n\n## The plan as a working document\n\nA plan is not a promise that nothing will change. Record the version, review it regularly and tell stakeholders when it changes."
+  },
+  {
+   "title": "Budgeting and financial control",
+   "minutes": 50,
+   "body": "## Why a budget\n\nA budget is a plan for the use of money. It states the expected costs and the sources of funds, and it provides a basis for monitoring. Public benefit organisations hold funds in trust for a purpose, and they must be able to show that funds were used as intended.\n\n## Building a budget\n\nList the costs, group them in categories, and estimate each carefully from quotations or known prices where possible. Typical categories include personnel and stipends, venue hire, materials and printing, transport and subsistence, communication, equipment, monitoring and evaluation, and administration. Include a reasonable contingency for unforeseen costs. Do not omit costs because they are small, nor assume that volunteers or partners will absorb costs unless that is agreed.\n\n## Income\n\nRecord the sources of funds and when they are expected, because a project can be sound and still fail when cash arrives later than costs fall due. Where funds are restricted to a purpose, spend them on that purpose and report on them as the funder requires.\n\n## Controls\n\nBasic financial control protects the organisation and the people who handle its money.\n\n- **Separate duties.** The person who requests a payment is not the person who approves it, and not the person who records it.\n- **Approval before spending.** Commit funds only with authority.\n- **Documents.** Keep invoices, receipts and records of every transaction.\n- **Prefer traceable payments.** Pay by electronic transfer where possible, and keep cash to a minimum with careful records.\n- **Reconcile regularly.** Compare records with bank statements.\n- **Declare interests.** A person with a personal interest in a supplier does not decide on its appointment.\n- **Fair procurement.** Obtain more than one quotation for significant purchases and record the reasons for the choice.\n\n## Reporting\n\nReport to the team and to funders on budget against actual spending, explain differences, and flag problems early. Never conceal an overspend or a loss. Early honesty allows the problem to be solved.\n\n## Integrity\n\nMisuse of funds is a serious wrong, and attempts to hide it make it worse. Raise any concern about financial conduct under the organisation's complaints and whistleblowing procedure."
+  },
+  {
+   "title": "Managing risk, communication and people",
+   "minutes": 50,
+   "body": "## Managing risk\n\nA risk is an uncertain event that, if it happens, affects the project. Managing risk is a continuous habit.\n\n1. **Identify** what could go wrong, with the team and with those who have experience of the setting.\n2. **Assess** how likely each risk is and how serious its effect would be.\n3. **Respond.** Decide whether to avoid the risk, reduce it, transfer it, for example through insurance or an agreement, or accept it.\n4. **Assign** an owner to each risk.\n5. **Review** the list regularly.\n\nTypical risks for programmes with young people include safeguarding risks, absence of key people, weather, transport failures, disruption to the school calendar, funding delay and loss of data. Safeguarding risks are assessed before any activity involving children, and no activity proceeds without the controls being in place.\n\n## Communication\n\nPlan who needs what information, how often and by what means. A brief regular update to the team and to stakeholders prevents most misunderstanding. Keep a record of decisions and of agreements, and confirm important agreements in writing. Use approved channels, and protect personal information. Be honest about problems, and early.\n\n## Meetings\n\nMeet for a purpose. Circulate an agenda, start on time, record decisions and actions with names and dates, and end when the purpose is met.\n\n## Working with people\n\nA project is carried out by people with different strengths, commitments and needs. Define roles clearly, set realistic workloads and recognise contributions. Treat volunteers with particular care, since they give their time freely. Resolve conflict early and fairly, by listening to each person before deciding. Make decisions in an open way, and explain them.\n\n## Managing change\n\nChanges to scope, time or cost are normal. Record each proposed change, consider its effect on the other constraints, and approve it before it is made. Uncontrolled change is a common cause of overrun.\n\n## Looking after the team\n\nProjects fail when people are exhausted. Plan for rest, share the load and ask about wellbeing."
+  },
+  {
+   "title": "Monitoring, reporting and closing a project",
+   "minutes": 45,
+   "body": "## Monitoring progress\n\nCompare what has been done with the plan at regular intervals. For each milestone, ask whether it was reached on time, whether costs match the budget and whether quality is acceptable. Where there is a difference, find the cause, decide on a correction, and tell those affected. A simple status report, with progress, problems, risks and decisions needed, is enough for most projects.\n\n## Indicators\n\nAn indicator is a measure that shows progress. Choose a small number that matter and that can be collected reliably, for example the number of sessions delivered, the number of participants, the proportion of milestones met on time, and spending against the budget. Where the project aims at a change, plan how the change will be measured. Do not report as achieved what has not been measured.\n\n## Reports\n\nReports should be accurate, concise and written for the reader. State the purpose, the activities, the results, the use of funds, the problems that arose and what was learned. Use plain language and separate facts from interpretation. Protect the identity of participants, and use their stories only with consent.\n\n## Records\n\nKeep records of decisions, agreements, financial transactions, attendance, consent and incident reports. Keep them securely, for as long as the organisation's records policy requires, and then dispose of them as the policy and the Protection of Personal Information Act 4 of 2013 direct. Records that contain personal information are accessible only to those who need them.\n\n## Closing the project\n\nAt closure:\n\n- confirm that the deliverables are complete and accepted;\n- hand over materials, records and any continuing responsibilities;\n- settle accounts and return unspent restricted funds if the funder requires it;\n- thank participants, partners, volunteers and funders;\n- report to funders and stakeholders;\n- hold a review with the team to record what worked and what did not.\n\n## Learning\n\nA project that is reviewed honestly improves the next. Record the lessons, and share them with others who may benefit."
+  }
+ ],
+ "questions": [
+  {
+   "prompt": "Which best describes a project?",
+   "options": [
+    "An ongoing operation",
+    "A temporary effort with a defined beginning and end to create a specific result",
+    "A group of unrelated tasks",
+    "A permanent department"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Projects are temporary and result-oriented."
+  },
+  {
+   "prompt": "Which are the four constraints that a project manager balances? Select all that apply.",
+   "options": [
+    "Scope",
+    "Time",
+    "Cost",
+    "Popularity"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Scope, time, cost and quality are the usual constraints. Popularity is not one of them."
+  },
+  {
+   "prompt": "What is the critical path?",
+   "options": [
+    "The most expensive tasks",
+    "The longest sequence of dependent tasks that determines the earliest finish date",
+    "The path to the venue",
+    "The tasks that volunteers do"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Delay on the critical path delays the whole project."
+  },
+  {
+   "prompt": "Why record what is outside the scope of a project?",
+   "options": [
+    "To make the document longer",
+    "Because unrecorded assumptions are a common source of disagreement",
+    "Because funders insist",
+    "It has no purpose"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "A clear boundary prevents misunderstanding."
+  },
+  {
+   "prompt": "Which is a sound financial control?",
+   "options": [
+    "One person requests, approves and records a payment",
+    "Separating the duties of requesting, approving and recording",
+    "Keeping receipts only when convenient",
+    "Paying all suppliers in cash"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Separation of duties reduces the risk of error and fraud."
+  },
+  {
+   "prompt": "What should be done when a project is overspending?",
+   "options": [
+    "Hide it until the end",
+    "Report it early and honestly so that the problem can be solved",
+    "Reduce quality quietly",
+    "Stop keeping records"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Early honesty allows correction."
+  },
+  {
+   "prompt": "Which response to risk reduces its likelihood or effect?",
+   "options": [
+    "Ignoring it",
+    "Taking steps in advance, such as a second venue or additional supervision",
+    "Hoping it will not occur",
+    "Transferring the blame"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Reduction means acting beforehand to lessen the risk."
+  },
+  {
+   "prompt": "Before an activity involving children, what must be assessed?",
+   "options": [
+    "Only the budget",
+    "Safeguarding risks, with controls in place before the activity proceeds",
+    "Only the weather",
+    "Nothing, if the school approves"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "No activity involving children proceeds without safeguarding controls."
+  },
+  {
+   "prompt": "Which describes good practice for a proposed change to scope?",
+   "options": [
+    "Make it immediately",
+    "Record it, consider its effect on time, cost and quality and approve it before it is made",
+    "Ignore it",
+    "Pass the cost to participants"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Controlled change prevents overruns."
+  },
+  {
+   "prompt": "Which activity belongs to project closure?",
+   "options": [
+    "Starting a new project without review",
+    "Handing over materials, settling accounts, thanking stakeholders and holding a review",
+    "Destroying all records at once",
+    "Cancelling the report"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Closure completes the work and captures learning."
+  }
+ ],
+ "passing_mark": 70
+}

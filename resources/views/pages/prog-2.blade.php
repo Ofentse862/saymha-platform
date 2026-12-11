@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / School Mental Health Advocates</div><h1>School Mental Health Advocates</h1><p class="lead">A learner advocacy initiative in schools where suitable partnerships exist, with adult oversight.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-advocates.jpg" alt="School Mental Health Advocates" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / School Mental Health Advocates</div><h1>School Mental Health Advocates</h1><p class="lead">A learner advocacy initiative in schools where suitable partnerships exist, with adult oversight.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-advocates.jpg" alt="School Mental Health Advocates" loading="lazy"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Schools</span><span class="tag">School Mental Health Advocacy</span></div>

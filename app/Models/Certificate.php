@@ -9,7 +9,7 @@ class Certificate extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['enrolment_id', 'user_id', 'course_id', 'reference', 'issued_at'];
+    protected $fillable = ['enrolment_id', 'user_id', 'course_id', 'reference', 'issued_at', 'revoked_at'];
 
     protected function casts(): array
     {
@@ -24,5 +24,10 @@ class Certificate extends Model
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
+    }
+
+    public function enrolment(): BelongsTo
+    {
+        return $this->belongsTo(Enrolment::class);
     }
 }

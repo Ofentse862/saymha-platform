@@ -11,7 +11,7 @@ class RecordController extends Controller
 {
     private function cfg(Request $r, string $type): array
     {
-        abort_unless($r->user()->hasRole('super_admin') || $r->user()->hasRole('content_editor'), 404);
+        abort_unless($r->user()->hasPermission('content.manage'), 404);
 
         return config('records.'.$type) ?? abort(404);
     }

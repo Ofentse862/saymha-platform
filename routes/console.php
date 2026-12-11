@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 
 \Illuminate\Support\Facades\Schedule::command('saymha:backup')->dailyAt('02:00')->onOneServer();
 \Illuminate\Support\Facades\Schedule::command('saymha:membership-reminders')->dailyAt('07:00')->onOneServer();
+\Illuminate\Support\Facades\Schedule::command('saymha:payments-sweep')->everyThirtyMinutes()->onOneServer();

@@ -25,6 +25,16 @@ class Enrolment extends Model
         return $this->belongsTo(Course::class);
     }
 
+    public function completions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(LessonCompletion::class);
+    }
+
+    public function attempts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(QuizAttempt::class);
+    }
+
     public function certificate(): HasOne
     {
         return $this->hasOne(Certificate::class);

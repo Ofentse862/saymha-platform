@@ -40,7 +40,7 @@ class VolunteeringTest extends TestCase
     {
         foreach (['/', '/about', '/participation', '/volunteer'] as $p) {
             $r = $this->get($p)->assertOk();
-            $r->assertSee('href="/volunteer"', false)->assertSee('Participation')->assertSee('Get Help');
+            $r->assertSee('href="/volunteer"', false)->assertSee('Participation')->assertDontSee('Get Help');
             $this->assertStringNotContainsString('Get involved', $r->getContent());
         }
         $this->get('/volunteering')->assertRedirect('/volunteer');
@@ -52,7 +52,9 @@ class VolunteeringTest extends TestCase
     public function test_homepage_leads_with_volunteering_and_membership_comes_last(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('Volunteer with SAYMHA', $html);
+        // The hero leads with sponsoring (founder instruction, 11 Dec); volunteering keeps its single call to action in the page body.
+        $this->assertLessThan(strpos($html, 'Explore our work'), strpos($html, 'Sponsor a child'));
+        $this->assertSame(1, substr_count($html, '>Volunteer with us<'));
         $this->assertLessThan(strpos($html, 'class="s mem-home"'), strpos($html, 'class="s sponsorband"'));
         $this->assertLessThan(strpos($html, 'class="s mem-home"'), strpos($html, 'Contribute to the work'));
     }

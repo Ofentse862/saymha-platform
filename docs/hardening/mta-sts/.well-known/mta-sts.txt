@@ -1,0 +1,4 @@
+version: STSv1
+mode: testing
+mx: REPLACE-WITH-YOUR-MX-HOST
+max_age: 86400
