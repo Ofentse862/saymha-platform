@@ -40,7 +40,7 @@ class VolunteeringTest extends TestCase
     {
         foreach (['/', '/about', '/participation', '/volunteer'] as $p) {
             $r = $this->get($p)->assertOk();
-            $r->assertSee('href="/volunteer"', false)->assertSee('Participation')->assertSee('Get Help');
+            $r->assertSee('href="/volunteer"', false)->assertSee('Participation')->assertDontSee('Get Help');
             $this->assertStringNotContainsString('Get involved', $r->getContent());
         }
         $this->get('/volunteering')->assertRedirect('/volunteer');

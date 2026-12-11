@@ -12,7 +12,7 @@
 <h2>Content and conduct</h2>
 <p>The SAYMHA name, logo and published material remain the property of the organisation and may be used only for approved purposes. You may not use this site to harass, to collect personal information about others, or to interfere with its operation.</p>
 <h2>Not a crisis service</h2>
-<p>This website does not offer crisis support or clinical advice. If someone is in danger, contact the emergency services at once. See <a href="/get-help">Get help</a>.</p>
+<p>This website does not offer crisis support or clinical advice. If someone is in danger, contact the emergency services at once.</p>
 <h2>Acceptable use and cookies</h2>
 <p>Use of the website is also governed by the <a href="/documents/acceptable-use-policy.pdf">Acceptable Use Policy</a> and the <a href="/documents/cookie-and-website-privacy-notice.pdf">Cookie and Website Privacy Notice</a>.</p>
 <h2>Law</h2>
