@@ -148,6 +148,7 @@ Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin'
     Route::get('/finance.csv', [AdminController::class, 'financeCsv'])->middleware('throttle:10,1');
     Route::get('/settings', [AdminController::class, 'settings']);
     Route::post('/settings', [AdminController::class, 'saveSettings']);
+    Route::post('/settings/quote', [AdminController::class, 'saveQuote']);
     Route::post('/settings/membership-fee', [AdminController::class, 'saveMembershipFee']);
     Route::get('/audit', [AdminController::class, 'audit_log']);
     Route::get('/learning', [EnrolmentAdminController::class, 'index']);

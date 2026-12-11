@@ -260,7 +260,7 @@ class AdminController extends Controller
     {
         $this->need($r, 'settings.manage');
 
-        return view('admin.settings', ['amounts' => Setting::get('sponsor.amounts', [5000, 10000, 25000, 50000, 100000]), 'fee' => \App\Support\Membership::feeRands()]);
+        return view('admin.settings', ['amounts' => Setting::get('sponsor.amounts', [5000, 10000, 25000, 50000, 100000]), 'fee' => \App\Support\Membership::feeRands(), 'quote' => Setting::get('proof.quote', [])]);
     }
 
     public function saveSettings(Request $r)
@@ -274,6 +274,20 @@ class AdminController extends Controller
         Audit::log('settings.sponsor_amounts', $r->user()->id, 'setting', 0, ['rands' => $rands]);
 
         return back()->with('status', 'Contribution amounts updated.');
+    }
+
+    public function saveQuote(Request $r)
+    {
+        $this->need($r, 'settings.manage');
+        $d = $r->validate(['text' => 'nullable|string|max:400', 'by' => 'nullable|string|max:150']);
+        if (blank($d['text'] ?? null) || blank($d['by'] ?? null)) {
+            Setting::put('proof.quote', []);
+        } else {
+            Setting::put('proof.quote', ['text' => trim($d['text']), 'by' => trim($d['by'])]);
+        }
+        Audit::log('settings.home_quote', $r->user()->id, 'setting', 0, []);
+
+        return back()->with('status', 'Home page quotation saved.');
     }
 
     public function saveMembershipFee(Request $r)

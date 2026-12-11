@@ -11,4 +11,7 @@ return [
     'admin_allowed_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('ADMIN_ALLOWED_IPS', ''))))),
     // Idle time (minutes) after which an administration session must be started again; the public session is longer.
     'admin_idle_minutes' => (int) env('ADMIN_IDLE_MINUTES', 20),
+
+    // Smallest figure the home page trust band will print.
+    'proof_min' => (int) env('PROOF_MIN', 25),
 ];

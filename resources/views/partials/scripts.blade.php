@@ -1,1 +1,1 @@
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v={{ substr(md5_file(public_path('js/site.js')), 0, 8) }}" defer></script>

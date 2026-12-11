@@ -27,7 +27,8 @@ class DropMissingPhotos
             $path = public_path(ltrim($m[1], '/'));
 
             if (is_file($path)) {
-                return $m[0];
+                // Offer AVIF, WebP and JPEG at three widths where the build step has produced them.
+                return preg_replace_callback('~<img\b[^>]*>~i', fn ($i) => \App\Support\Photos::picture($i[0]), $m[0], 1);
             }
             // Keep the figure and its aspect-ratio box; only the missing image and its caption are left out.
             $box = preg_replace('~<img\b[^>]*>|<figcaption\b.*?</figcaption>~is', '', $m[0]);
