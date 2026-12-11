@@ -11,6 +11,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\HubController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PortalController;
@@ -92,7 +93,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/my-saymha/volunteering/hours', [PortalController::class, 'logHours'])->middleware('throttle:30,10');
     Route::post('/my-saymha/volunteering/hours/{hour}/delete', [PortalController::class, 'deleteHours']);
     Route::get('/my-saymha/certificates', [LearningController::class, 'myCertificates']);
-    Route::get('/apply/{kind}', [ApplicationController::class, 'start'])->where('kind', 'membership|volunteer|research');
+    Route::get('/apply/{kind}', [ApplicationController::class, 'start'])->where('kind', 'membership|volunteer|research|editorial|fellowship');
     Route::get('/my-saymha/applications', [ApplicationController::class, 'index']);
     Route::get('/my-saymha/applications/{application}', [ApplicationController::class, 'show']);
     Route::get('/my-saymha/applications/{application}/edit/{step}', [ApplicationController::class, 'edit'])->whereNumber('step');
@@ -164,8 +165,8 @@ Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin'
 Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
 Route::get('/sitemap.xml', function () {
-    $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search'])->reject(fn ($p) => $p === '/search')
-        ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering'], true))->map(fn ($n) => '/'.$n))->unique()->values();
+    $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search', '/opportunities', '/editorial', '/fellowships', '/chapters', '/oli/mind-and-wellbeing', '/oli/neurodiversity-and-inclusion'])->reject(fn ($p) => $p === '/search')
+        ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering', 'chapters', 'opportunities'], true))->map(fn ($n) => '/'.$n))->unique()->values();
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(rtrim((string) config('app.url'), '/').($p === '/' ? '/' : $p)).'</loc></url>')->implode('').'</urlset>';
 
     return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
@@ -182,5 +183,13 @@ Route::redirect('/get-help', '/contact', 301);
 Route::get('/volunteer', fn () => view('pages.volunteer'));
 Route::get('/volunteer/opportunities', fn () => view('pages.volunteer-opportunities'));
 Route::get('/volunteer/training', fn () => view('pages.volunteer-training'));
+Route::get('/opportunities', [HubController::class, 'opportunities']);
+Route::get('/opportunities/{key}', [HubController::class, 'opportunity']);
+Route::get('/editorial', [HubController::class, 'editorial']);
+Route::get('/editorial/{key}', [HubController::class, 'publication']);
+Route::get('/fellowships', [HubController::class, 'fellowships']);
+Route::get('/fellowships/{key}', [HubController::class, 'cohort']);
+Route::get('/chapters', [HubController::class, 'chapters']);
+Route::get('/oli/{slug}', [HubController::class, 'collection']);
 Route::get('/{page}', fn (string $page) => view('pages.'.$page))
-    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|youth-participation|opportunities');
+    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|youth-participation');

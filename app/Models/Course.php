@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    protected $fillable = ['slug', 'title', 'summary', 'audience', 'hours', 'fee_cents', 'passing_mark', 'is_active', 'max_attempts_per_day'];
+    protected $fillable = ['slug', 'collection', 'level', 'title', 'summary', 'audience', 'hours', 'fee_cents', 'passing_mark', 'is_active', 'max_attempts_per_day'];
 
     public function lessons(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

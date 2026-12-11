@@ -30,7 +30,7 @@ class AdminController extends Controller
     {
         $u = $r->user();
         $queue = [];
-        foreach (['membership' => 'Membership applications', 'volunteer' => 'Volunteer applications', 'research' => 'Research submissions'] as $k => $label) {
+        foreach (['membership' => 'Membership applications', 'volunteer' => 'Volunteer applications', 'research' => 'Research submissions', 'editorial' => 'Editorial Office submissions', 'fellowship' => 'Fellowship applications'] as $k => $label) {
             if ($u->canReview($k)) {
                 $queue[] = [$label.' awaiting review', Application::where('kind', $k)->whereIn('status', ['submitted', 'under_review'])->count(), '/admin/applications?kind='.$k.'&status=submitted'];
             }
@@ -68,7 +68,7 @@ class AdminController extends Controller
             if ($u->hasPermission('users.view')) {
                 $out['people'] = User::where(fn ($w) => $w->where('email', 'like', $like)->orWhere('name', 'like', $like))->limit(15)->get();
             }
-            $kinds = array_values(array_filter(['membership', 'volunteer', 'research'], fn ($k) => $u->canReview($k)));
+            $kinds = array_values(array_filter(\App\Models\Application::KINDS, fn ($k) => $u->canReview($k)));
             $out['applications'] = Application::with('user')->whereIn('kind', $kinds)->where(fn ($w) => $w->where('reference', 'like', $like)->orWhereHas('user', fn ($x) => $x->where('email', 'like', $like)->orWhere('name', 'like', $like)))->limit(15)->get();
             if ($u->hasPermission('finance.view')) {
                 $out['payments'] = Payment::where('provider_reference', 'like', $like)->orWhere('payer_email', 'like', $like)->limit(15)->get();

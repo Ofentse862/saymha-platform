@@ -27,19 +27,29 @@ class ApplicationController extends Controller
     public function start(Request $r, string $kind)
     {
         $this->cfg($kind);
+        $submission = in_array($kind, Application::SUBMISSIONS, true);
         $rel = $kind === 'volunteer' ? 'volunteer' : 'membership';
-        if ($kind !== 'research' && ($kind === 'volunteer' ? $r->user()->involved($rel) : $r->user()->holds($rel))) {
+        if (! $submission && ($kind === 'volunteer' ? $r->user()->involved($rel) : $r->user()->holds($rel))) {
             return redirect('/my-saymha/applications')->with('status', 'You already hold this relationship with SAYMHA.');
         }
-        if (Application::where('user_id', $r->user()->id)->where('kind', $kind)->where('status', 'declined')->where('decided_at', '>', now()->subDays(30))->exists()
+        // An application may be made for a published opportunity, cohort or call; the link is kept so reviewers see what it was for.
+        $for = null;
+        if ($r->filled('for')) {
+            $target = \App\Models\Record::where('status', 'published')->whereIn('type', ['opportunity', 'cohort', 'publication'])->find((int) $r->query('for'));
+            abort_unless($target, 404);
+            $for = $target->id;
+        }
+        if (! $submission && Application::where('user_id', $r->user()->id)->where('kind', $kind)->where('status', 'declined')->where('decided_at', '>', now()->subDays(30))->exists()
             && ! Application::where('user_id', $r->user()->id)->where('kind', $kind)->whereIn('status', Application::OPEN)->exists()) {
             return redirect('/my-saymha/applications')->with('status', 'A decision was made on your last application recently. You may apply again 30 days after that decision.');
         }
-        $app = \Illuminate\Support\Facades\DB::transaction(function () use ($r, $kind) {
+        $app = \Illuminate\Support\Facades\DB::transaction(function () use ($r, $kind, $for, $submission) {
             \App\Models\User::whereKey($r->user()->id)->lockForUpdate()->first();   // two tabs cannot create two drafts
-            $app = Application::where('user_id', $r->user()->id)->where('kind', $kind)->whereIn('status', Application::OPEN)->first();
+            $open = Application::where('user_id', $r->user()->id)->where('kind', $kind)->whereIn('status', Application::OPEN)->get();
+            // Membership and volunteering allow one open application. Editorial and fellowship allow one per call or cohort.
+            $app = $submission && $for ? $open->first(fn ($a) => (int) (($a->data ?? [])['for'] ?? 0) === $for) : $open->first();
             if (! $app) {
-                $app = Application::create(['user_id' => $r->user()->id, 'kind' => $kind, 'status' => 'draft', 'data' => []]);
+                $app = Application::create(['user_id' => $r->user()->id, 'kind' => $kind, 'status' => 'draft', 'data' => $for ? ['for' => $for] : []]);
                 $app->log('draft_created', $r->user()->id);
             }
 
