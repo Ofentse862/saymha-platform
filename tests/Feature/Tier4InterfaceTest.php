@@ -12,11 +12,11 @@ class Tier4InterfaceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_hero_leads_with_sponsor_then_explore_and_the_tabs_follow_the_pillars(): void
+    public function test_hero_leads_with_volunteering_then_explore_and_the_tabs_follow_the_pillars(): void
     {
         $html = $this->get('/')->getContent();
         preg_match('~<div class="actions">(.*?)</div>~s', $html, $m);
-        $this->assertStringContainsString('class="btn primary" href="/sponsor">Sponsor a child', $m[1]);
+        $this->assertStringContainsString('class="btn primary" href="/volunteer">Volunteer with SAYMHA', $m[1]);
         $this->assertStringContainsString('class="btn line" href="/pillar">Explore our work', $m[1]);
         $this->assertGreaterThan(strpos($html, 'five strategic pillars'), strpos($html, 'data-vm'));
     }
@@ -32,7 +32,7 @@ class Tier4InterfaceTest extends TestCase
     public function test_one_membership_and_one_volunteer_button_on_home(): void
     {
         $html = $this->get('/')->getContent();
-        $this->assertSame(1, substr_count($html, '>Volunteer with us<'));
+        $this->assertSame(1, substr_count($html, '>Volunteer with SAYMHA<'));
         $this->assertSame(1, substr_count($html, '>About membership<'));
         $this->assertSame(1, substr_count($this->get('/membership')->getContent(), '>Apply for membership<'));
     }

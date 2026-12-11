@@ -6,7 +6,7 @@
  <div class="hero-text">
   <h1>Advancing Youth Mental Health Through Education, Research and Inclusive Practice.</h1>
   <p class="lead">SAYMHA is a youth-focused organisation advancing mental health education, research, advocacy, institutional engagement and youth development across South Africa’s schools, universities and communities.</p>
-  <div class="actions"><a class="btn primary" href="/sponsor">Sponsor a child</a><a class="btn line" href="/pillar">Explore our work</a></div>
+  <div class="actions"><a class="btn primary" href="/volunteer">Volunteer with SAYMHA</a><a class="btn line" href="/pillar">Explore our work</a></div>
  </div>
  <figure class="ph hero-ph" style="aspect-ratio:5/4"><img src="/photos/hero.jpg" alt="Young South Africans learning together in a classroom" fetchpriority="high"></figure>
 </div></section>
@@ -48,7 +48,7 @@
  <p style="margin-top:32px"><a class="btn line" href="/programmes">See all programmes</a></p>
 </div></section>
 
-<section class="s partfeature"><div class="wrap"><div class="cta"><div><h2>Contribute to the work</h2><p>SAYMHA welcomes individuals who wish to contribute their knowledge, skills and time to its programmes and organisational work.</p></div><div class="acts"><a class="btn primary" href="/volunteer">Volunteer with us</a></div></div></div></section>
+<section class="s partfeature"><div class="wrap"><div class="cta"><div><h2>Contribute to the work</h2><p>SAYMHA welcomes individuals who wish to contribute their knowledge, skills and time to its programmes and organisational work.</p></div><div class="acts"><a class="btn line" href="/volunteer/opportunities">Explore volunteering areas</a></div></div></div></section>
 
 <section class="s centre on-dark"><div class="wrap"><div class="ed2">
  <figure class="ph " style="aspect-ratio:4/3"><img src="/photos/centre.jpg" alt="Learners and an educator working together at a table" loading="lazy"></figure>

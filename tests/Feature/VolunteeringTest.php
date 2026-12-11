@@ -52,9 +52,10 @@ class VolunteeringTest extends TestCase
     public function test_homepage_leads_with_volunteering_and_membership_comes_last(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        // The hero leads with sponsoring (founder instruction, 11 Dec); volunteering keeps its single call to action in the page body.
-        $this->assertLessThan(strpos($html, 'Explore our work'), strpos($html, 'Sponsor a child'));
-        $this->assertSame(1, substr_count($html, '>Volunteer with us<'));
+        // Volunteering is the primary hero action (founder, 11 Dec): it comes before the secondary action, and is the only volunteer-apply button.
+        preg_match('~<div class="actions">(.*?)</div>~s', $html, $m);
+        $this->assertStringContainsString('class="btn primary" href="/volunteer">Volunteer with SAYMHA', $m[1]);
+        $this->assertSame(1, substr_count($html, '>Volunteer with SAYMHA<'));
         $this->assertLessThan(strpos($html, 'class="s mem-home"'), strpos($html, 'class="s sponsorband"'));
         $this->assertLessThan(strpos($html, 'class="s mem-home"'), strpos($html, 'Contribute to the work'));
     }
