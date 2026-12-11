@@ -18,7 +18,7 @@ class Org
         }
         $label = config("organisation.labels.$key.1") ?? strtoupper(str_replace('_', ' ', $key));
 
-        return new HtmlString('<span class="ph">['.e($label).' TO BE CONFIRMED]</span>');
+        return new HtmlString('<span class="tbc">['.e($label).' TO BE CONFIRMED]</span>');
     }
 
     public static function person(array $p): ?HtmlString
@@ -27,6 +27,6 @@ class Org
             return new HtmlString('<strong>'.e($p['name']).'</strong>');
         }
 
-        return config('organisation.show_placeholders') ? new HtmlString('<span class="ph">[NAME TO BE CONFIRMED]</span>') : null;
+        return config('organisation.show_placeholders') ? new HtmlString('<span class="tbc">[NAME TO BE CONFIRMED]</span>') : null;
     }
 }

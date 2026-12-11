@@ -594,8 +594,8 @@ body.auth{background:#fff}
 .okmsg{color:var(--forest);background:var(--cream);border:1px solid var(--green);padding:10px 14px;margin:0 0 16px;font-weight:600}
 .linkbtn{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 /* ---- organisation identity, leadership and legal pages ---- */
-.ph{background:var(--orange-tint);color:#6a3d00;padding:0 5px;border-radius:2px;font-size:.92em}
-.ftr .ph{background:#3b3a10;color:#FFD98C}
+.tbc{background:var(--orange-tint);color:#6a3d00;padding:0 5px;border-radius:2px;font-size:.92em}
+.ftr .tbc{background:#3b3a10;color:#FFD98C}
 .ftr .fl{line-height:1.7;margin:0}
 dl.ident{margin:0;border:1px solid var(--line);border-radius:3px;background:#fff}
 dl.ident>div{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:20px;padding:13px 20px;border-bottom:1px solid var(--line)}
