@@ -103,7 +103,7 @@ SAYMHA is a youth-led organisation, and it relies on the willingness of young pe
 - Represent SAYMHA accurately. Do not claim a partnership, endorsement or accreditation that has not been agreed in writing.
 - Treat partners as colleagues, and keep the independence to criticise them where the evidence supports it.
 - Use funding for the purposes for which it was given, report on it honestly and never conceal a failure.
-- Make public statements only as the Communications and Safe Messaging Policy allows.
+- Make public statements only as the Board's rules on public communication allow, with safe messaging on suicide, self-harm and abuse, and never in a way that identifies a child.
 - Do not offer or accept bribes or improper inducements. Report any attempt to offer one.
 
 ## Conduct online

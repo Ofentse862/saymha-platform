@@ -88,7 +88,7 @@ A declared interest that has been properly managed protects the person who decla
 
 ### Contracts and procurement
 
-SAYMHA does not award a contract to a director, office-bearer, employee or a business connected to any of them unless the disinterested directors approve it in writing, the terms are at or below market value, and the arrangement is recorded and disclosed in the annual report. The procedures in the Financial Management and Procurement Principles apply in every case.
+SAYMHA does not award a contract to a director, office-bearer, employee or a business connected to any of them unless the disinterested directors approve it in writing, the terms are at or below market value, and the arrangement is recorded and disclosed in the annual report. The procurement procedures approved by the Board apply in every case.
 
 ### Employment and appointments
 

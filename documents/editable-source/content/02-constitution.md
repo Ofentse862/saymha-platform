@@ -92,7 +92,7 @@ The Association has the following bodies, each with a distinct role.
 | Advisory structures | Give specialist advice. They have no executive authority. |
 | Provincial structures, district coordination and chapters | Implement programmes and represent the Association locally under the national framework. |
 
-The Board Charter and Governance Framework, the Advisory Structures Terms of Reference and the Chapter Charter set out how each operates. They are subordinate to this document.
+The Board Charter and Governance Framework sets out how the Board operates. The terms of reference of the advisory structures and the rules for chapters are adopted by the Board in writing. All of them are subordinate to this document.
 
 ## General meetings
 
@@ -151,9 +151,9 @@ Every director signs the Conflict of Interest Policy and declares any interest a
 
 ## Provincial structures and chapters
 
-1. The Association may establish provincial structures, district coordination, and chapters at universities, TVET colleges and schools. A structure comes into existence only when the Board has recognised it in writing under the Chapter Charter.
-2. Every provincial structure and chapter is part of the Association. It is not a separate organisation, and it may not enter into binding agreements, open accounts, hold funds or make public statements in the Association's name except as the Chapter Charter allows.
-3. The Board may suspend or close a provincial structure or chapter that breaks the Chapter Charter, the safeguarding policy or this document.
+1. The Association may establish provincial structures, district coordination, and chapters at universities, TVET colleges and schools. A structure comes into existence only when the Board has recognised it in writing under the written rules for chapters that the Board adopts.
+2. Every provincial structure and chapter is part of the Association. It is not a separate organisation, and it may not enter into binding agreements, open accounts, hold funds or make public statements in the Association's name except as the Board's written rules for chapters allow.
+3. The Board may suspend or close a provincial structure or chapter that breaks the rules for chapters, the safeguarding policy or this document.
 
 ## Advisory structures
 
@@ -166,7 +166,7 @@ The Association may establish advisory councils and panels with their own terms 
 3. The Board approves an annual budget, and the Treasurer reports on income and expenditure at every Board meeting.
 4. Annual financial statements are prepared, reviewed or audited as the law and the Board require, and are made available to members.
 5. No director or office-bearer receives remuneration for being a director. Reasonable reimbursement of expenses, and payment for services provided under a written contract approved by the disinterested directors, are permitted.
-6. Procurement follows the Financial Management and Procurement Principles.
+6. Procurement follows written procedures approved by the Board, which require fair, transparent and competitive selection.
 
 ## Records, privacy and transparency
 
@@ -190,5 +190,5 @@ The Association keeps accurate records of its meetings, decisions, finances and 
 | Young person | For the purposes of the youth representation provision, a person aged 35 or younger. |
 | Voting member | A founding member or full member in good standing. |
 | Board | The Board of Directors of the Association. |
-| Chapter | A university, TVET or school-based structure recognised under the Chapter Charter. |
+| Chapter | A university, TVET or school-based structure recognised under the written rules for chapters that the Board adopts. |
 | Neurodivergence | Neurological difference, including ADHD, autism, dyslexia and related conditions. |

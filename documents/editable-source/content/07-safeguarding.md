@@ -111,7 +111,7 @@ Every activity involving children is planned with a written risk assessment, app
 
 ### In schools
 
-- SAYMHA works in a school only with the written agreement of the school, as set out in the School Partnership Framework.
+- SAYMHA works in a school only with the written agreement of the school, as the Board's rules for school partnerships require.
 - A school staff member is present or immediately available during every learner session.
 - No SAYMHA person is alone with a learner out of sight of another adult. Where a learner needs a private word, it takes place in view of others.
 - Session content is age-appropriate, approved in advance and delivered from approved material.

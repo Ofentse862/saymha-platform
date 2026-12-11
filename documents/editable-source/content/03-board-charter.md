@@ -118,7 +118,7 @@ The Board and the executive work together under a delegation of authority, which
 |---|---|
 | The delivery of approved programmes within the budget. | Any proposed change to the strategy or the annual budget. |
 | The hiring of staff and engagement of facilitators within approved policies. | The appointment of any person to a senior executive post. |
-| Routine procurement within the thresholds in the Financial Management and Procurement Principles. | Any contract or commitment above the approved threshold, or lasting longer than a year. |
+| Routine procurement within the thresholds approved by the Board. | Any contract or commitment above the approved threshold, or lasting longer than a year. |
 | Day-to-day relations with schools and partners. | Any partnership that commits the organisation's name, or any memorandum of understanding. |
 | The handling of ordinary concerns and complaints. | Any serious safeguarding concern, serious complaint or allegation against a senior person. |
 
