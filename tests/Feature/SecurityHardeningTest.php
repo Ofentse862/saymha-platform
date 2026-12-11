@@ -75,4 +75,21 @@ class SecurityHardeningTest extends TestCase
         $this->get('/admin')->assertRedirect();
         $this->get('/login')->assertHeader('Cache-Control');
     }
+
+    public function test_a_learner_cannot_reach_another_learners_payment_or_hours(): void
+    {
+        $a = User::factory()->create();
+        $b = User::factory()->create();
+        $p = \App\Models\Payment::create(['user_id' => $a->id, 'purpose' => 'membership', 'amount_cents' => 100, 'status' => 'pending', 'reference' => 'T-1']);
+        $this->actingAs($b)->post('/pay/'.$p->id)->assertNotFound();
+        $this->actingAs($b)->get("/my-saymha/payments/{$p->id}/receipt")->assertNotFound();
+    }
+
+    public function test_staff_routes_refuse_ordinary_accounts(): void
+    {
+        $u = User::factory()->create();
+        foreach (['/admin', '/admin/users', '/admin/audit', '/admin/finance', '/admin/users.csv'] as $path) {
+            $this->actingAs($u)->get($path)->assertNotFound();
+        }
+    }
 }

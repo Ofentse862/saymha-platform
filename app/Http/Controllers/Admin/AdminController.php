@@ -133,6 +133,8 @@ class AdminController extends Controller
         $this->need($r, 'users.manage');
         $d = $r->validate(['role' => 'required|exists:roles,key', 'op' => 'required|in:grant,revoke']);
         $role = Role::where('key', $d['role'])->first();
+        // Defence in depth: only a holder of every permission may change who holds every permission.
+        abort_if($role->key === 'super_admin' && ! $r->user()->hasPermission('*'), 403);
         abort_if($d['op'] === 'revoke' && $user->id === $r->user()->id && $role->key === 'super_admin', 422, 'You cannot remove your own super administrator role.');
         abort_if($d['op'] === 'revoke' && $role->key === 'super_admin' && $role->users()->count() <= 1, 422, 'At least one super administrator must remain.');
         $d['op'] === 'grant' ? $user->roles()->syncWithoutDetaching([$role->id]) : $user->roles()->detach($role->id);
