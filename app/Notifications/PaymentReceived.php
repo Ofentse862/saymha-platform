@@ -33,7 +33,7 @@ class PaymentReceived extends Notification
             ->line('We confirm receipt of R'.number_format($p->amount_cents / 100, 2, '.', ',').' for '.$this->what().'.')
             ->line('Reference: '.$p->provider_reference)
             ->action('View your receipt', url('/my-saymha/payments/'.$p->id.'/receipt'))
-            ->line('Thank you for supporting young people in South Africa.');
+            ->line('This message serves as the receipt.');
     }
 
     public function toArray($notifiable): array
