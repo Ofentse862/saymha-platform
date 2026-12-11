@@ -1,0 +1,5 @@
+Contact: https://saymha.org.za/contact
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://saymha.org.za/.well-known/security.txt
+Policy: https://saymha.org.za/documents/information-security-policy.pdf

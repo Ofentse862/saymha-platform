@@ -10,11 +10,15 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            // Browser CSP violation reports. No session, no cookies, no CSRF; short and rate limited.
+            \Illuminate\Support\Facades\Route::post('/csp-report', \App\Http\Controllers\CspReportController::class)->middleware('throttle:30,1');
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectUsersTo(fn (Request $r) => \App\Support\SafeRedirect::path($r->query('next')));
         $middleware->web(replace: [\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class => \App\Http\Middleware\PreventRequestForgery::class]);
-        $middleware->preventRequestForgery(except: ['webhooks/paystack']);
+        $middleware->preventRequestForgery(except: ['webhooks/paystack', 'csp-report']);
         $middleware->web(append: [\App\Http\Middleware\EnsureAccountActive::class]);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->web(append: [\App\Http\Middleware\DropMissingPhotos::class]);
