@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectUsersTo(fn (Request $r) => \App\Support\SafeRedirect::path($r->query('next')));
         $middleware->preventRequestForgery(except: ['webhooks/paystack']);
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->trustProxies(at: '*');
         $middleware->alias(['staff' => \App\Http\Middleware\EnsureStaff::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

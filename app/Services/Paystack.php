@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Enrolment;
 use App\Models\Payment;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -49,6 +50,20 @@ class Paystack
         if ($p->status === 'paid') {
             return $p;
         }
+        // Serialise concurrent settlement (webhook and callback arriving together).
+        $lock = Cache::lock('settle:'.$p->id, 20);
+        if (! $lock->get()) {
+            return $p->fresh();
+        }
+        try {
+            return $this->confirm($p, $reference);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    private function confirm(Payment $p, string $reference): ?Payment
+    {
         $res = $this->http()->get('/transaction/verify/'.urlencode($reference));
         $d = $res->json('data') ?? [];
         if ($res->ok() && ($d['status'] ?? null) === 'success' && (int) ($d['amount'] ?? -1) === $p->amount_cents && strtoupper($d['currency'] ?? '') === $p->currency) {

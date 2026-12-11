@@ -31,9 +31,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [PasswordController::class, 'form'])->name('password.reset');
     Route::post('/reset-password', [PasswordController::class, 'update'])->name('password.update');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:30,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:8,10');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
@@ -117,9 +117,9 @@ Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(functio
 Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
 Route::get('/research-library', [PublicController::class, 'library']);
-Route::post('/sponsor-a-child', [DonationController::class, 'start']);
+Route::post('/sponsor-a-child', [DonationController::class, 'start'])->middleware('throttle:10,10');
 Route::get('/thank-you', [DonationController::class, 'thanks']);
-Route::post('/webhooks/paystack', [PaymentController::class, 'webhook']);
-Route::get('/verify/{reference}', [LearningController::class, 'verify']);
+Route::post('/webhooks/paystack', [PaymentController::class, 'webhook'])->middleware('throttle:120,1');
+Route::get('/verify/{reference}', [LearningController::class, 'verify'])->middleware('throttle:30,1');
 Route::get('/{page}', fn (string $page) => view('pages.'.$page))
-    ->where('page', 'about|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|get-help|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|volunteering');
+    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|get-help|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|volunteering');

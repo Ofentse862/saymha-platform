@@ -105,6 +105,10 @@ class ApplicationReviewController extends Controller
         $path = ($application->data ?? [])[$field] ?? null;
         abort_unless($path && str_starts_with($path, 'applications/'.$application->id.'/'), 404);
 
-        return response()->download(storage_path('app/private/'.$path));
+        $base = realpath(storage_path('app/private/applications/'.$application->id));
+        $file = realpath(storage_path('app/private/'.$path));
+        abort_unless($base && $file && str_starts_with($file, $base.DIRECTORY_SEPARATOR), 404);
+
+        return response()->download($file);
     }
 }

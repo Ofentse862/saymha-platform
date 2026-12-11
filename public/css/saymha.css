@@ -593,3 +593,10 @@ body.auth{background:#fff}
 @media (max-width:980px){.authsplit{grid-template-columns:1fr}.authleft{min-height:300px;justify-content:flex-end}.authleft-in{padding:28px 22px 30px}.authlogo{height:60px;margin-bottom:16px}.authright{padding:28px 16px}.authright .authcard{padding:26px 20px}.authlist{display:none}}
 .okmsg{color:var(--forest);background:var(--cream);border:1px solid var(--green);padding:10px 14px;margin:0 0 16px;font-weight:600}
 .linkbtn{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+/* ---- documents and legal pages ---- */
+.docgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.docgrid a{display:grid;display:block;border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--forest);font:600 15px/1.35 var(--head);background:#fff;border-radius:3px}
+.docgrid a:hover{border-color:var(--green)}
+.docgrid a b{font:700 17px var(--head);color:var(--green)}
+.docgrid a small{display:block;font:400 13px var(--body);color:var(--muted)}
+.legal h2{margin:42px 0 10px;font-size:24px}.legal h2:first-child{margin-top:0}
