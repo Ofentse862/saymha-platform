@@ -22,13 +22,13 @@ class PortalTest extends TestCase
         }
     }
 
-    public function test_modules_follow_relationships(): void
+    public function test_dashboard_follows_the_account_holders_own_relationships(): void
     {
         $u = User::factory()->create();
-        $this->actingAs($u)->get('/my-saymha')->assertDontSee('My Membership')->assertDontSee('My Volunteering');
-        $this->actingAs($u)->get('/my-saymha/membership')->assertNotFound();
+        $this->actingAs($u)->get('/my-saymha')->assertSee('My Volunteering')->assertDontSee('Payment due')->assertDontSee('R180');
+        $this->actingAs($u)->get('/my-saymha/membership')->assertOk()->assertSee('separate')->assertDontSee('Payment due');
         Relationship::create(['user_id' => $u->id, 'kind' => 'membership', 'status' => 'active']);
-        $this->actingAs($u)->get('/my-saymha')->assertSee('My Membership')->assertDontSee('My Volunteering');
+        $this->actingAs($u)->get('/my-saymha')->assertSee('My Membership');
         $this->actingAs($u)->get('/my-saymha/membership')->assertOk();
     }
 

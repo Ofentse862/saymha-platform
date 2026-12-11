@@ -47,7 +47,7 @@ class ApplicationReviewController extends Controller
         $this->authorise($r, $application);
         $a = $application;
         $me = $r->user();
-        abort_if(in_array($a->status, ['draft', 'withdrawn', 'declined', 'approved'], true) && $action !== 'note', 403);
+        abort_if(in_array($a->status, ['draft', 'withdrawn', 'declined', 'approved'], true) && ! in_array($action, ['note', 'clear_requirements'], true), 403);
         $note = trim((string) $r->input('note'));
 
         DB::transaction(function () use ($a, $me, $action, $note, $r) {
@@ -75,7 +75,13 @@ class ApplicationReviewController extends Controller
                     // Approval never bypasses the compulsory induction (volunteers start as 'onboarding') nor the annual fee (members start as 'awaiting_payment').
                     $existing = Relationship::where('user_id', $a->user_id)->where('kind', $rel)->first();
                     $status = $rel === 'volunteer' ? 'onboarding' : (($existing && $existing->status === 'active') ? 'active' : 'awaiting_payment');
-                    $relationship = Relationship::updateOrCreate(['user_id' => $a->user_id, 'kind' => $rel], ['category' => $a->category, 'status' => $status, 'approved_by' => $me->id] + ($rel === 'volunteer' ? ['approved_at' => now()] : []));
+                    $extra = [];
+                    if ($rel === 'volunteer') {
+                        $dept = config('volunteering.departments.'.$r->input('department').'.name');
+                        // Role-specific requirements are cleared at approval unless the coordinator says some apply.
+                        $extra = ['approved_at' => now(), 'department' => $dept, 'requirements_cleared_at' => $r->boolean('extra_requirements') ? null : now()];
+                    }
+                    $relationship = Relationship::updateOrCreate(['user_id' => $a->user_id, 'kind' => $rel], ['category' => $a->category, 'status' => $status, 'approved_by' => $me->id] + $extra);
                     if ($rel === 'membership' && $status === 'awaiting_payment') {
                         \App\Support\Membership::invoice($relationship);
                         $note = trim(($note ? $note.' ' : '').'Your membership is activated once the annual fee of R'.\App\Support\Membership::feeRands().' is paid. Open My Membership to pay.');
@@ -85,6 +91,14 @@ class ApplicationReviewController extends Controller
                     }
                     $a->log('approved', $me->id, $note ?: null);
                     $a->user->notify(new ApplicationUpdate($a, 'Your application has been approved', $note ?: null));
+                    break;
+                case 'clear_requirements':
+                    abort_unless($a->kind === 'volunteer' && $a->status === 'approved', 404);
+                    $relationship = Relationship::with('user')->where('user_id', $a->user_id)->where('kind', 'volunteer')->where('status', 'onboarding')->firstOrFail();
+                    $relationship->update(['requirements_cleared_at' => now()]);
+                    $a->log('requirements_confirmed', $me->id, $note ?: null);
+                    $activated = \App\Support\Volunteering::tryActivate($relationship);
+                    $a->user->notify(new ApplicationUpdate($a, $activated ? 'Your volunteering has been activated' : 'Your additional requirements have been confirmed', $activated ? 'All onboarding requirements are complete.' : 'Complete the induction course to be activated.'));
                     break;
                 case 'decline':
                     $r->validate(['note' => 'required|string|max:2000']);

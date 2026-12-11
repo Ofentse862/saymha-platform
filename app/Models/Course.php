@@ -6,7 +6,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    protected $fillable = ['slug', 'title', 'summary', 'audience', 'hours', 'fee_cents', 'passing_mark', 'is_active'];
+    protected $fillable = ['slug', 'title', 'summary', 'audience', 'hours', 'fee_cents', 'passing_mark', 'is_active', 'max_attempts_per_day'];
+
+    public function lessons(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Lesson::class)->orderBy('position')->orderBy('id');
+    }
+
+    public function questions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(QuizQuestion::class)->orderBy('position')->orderBy('id');
+    }
+
+    /** True once at least one lesson has been published for self-paced study. */
+    public function hasContent(): bool
+    {
+        return $this->lessons()->where('is_published', true)->exists();
+    }
 
     public function isFree(): bool
     {

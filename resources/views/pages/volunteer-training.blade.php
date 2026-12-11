@@ -1,0 +1,11 @@
+@extends('layouts.site')@section('title','Volunteer training')
+@section('content')
+
+<main id="main">
+<section class="band vhero"><div class="wrap"><div><div class="crumb"><a href="/">Home</a> / <a href="/volunteer">Volunteer</a> / Training</div><h1>Volunteer training and development</h1><p class="lead">Training is part of how SAYMHA onboards and supports volunteers. It is delivered through the SAYMHA Centre for Learning and Research.</p></div></div></section>
+<section class="s"><div class="wrap"><div class="tl-wrap"><div class="stick"><h2>Volunteer Induction and Organisational Practice</h2><p class="mid" style="margin-top:14px">This course is compulsory for every selected volunteer and is offered at no cost. It introduces the organisation, its Code of Ethics and Conduct, confidentiality, referral and escalation procedures and the boundaries of the volunteer role.</p><p class="mid">A volunteer is not cleared to begin a placement until the course has been completed. Completion is recorded in My SAYMHA and a certificate is issued.</p><p><a class="btn line" href="/course-1">Read about the course</a></p></div>
+<div><h3 style="margin-bottom:22px">Onboarding requirements</h3><ol class="timeline"><li><span class="n">1</span><b>Induction</b><p>Volunteer Induction and Organisational Practice, free and compulsory.</p></li><li><span class="n">2</span><b>Safeguarding</b><p>Where the role involves contact with young people.</p></li><li><span class="n">3</span><b>Confidentiality</b><p>Acknowledgement of the Confidentiality Policy.</p></li><li><span class="n">4</span><b>Role-specific training</b><p>As stated for the role.</p></li><li><span class="n">5</span><b>Checks</b><p>Any screening that applies to the role.</p></li></ol></div></div></div></section>
+<section class="closer"><div class="wrap"><div><h2>Ongoing development</h2><p>Volunteers continue to learn through role-specific training and the courses of the Centre. The Volunteer Learning Pathway sets out the courses available.</p></div><div class="acts" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary big" href="/login?next=/volunteer/apply">Apply to volunteer</a><a class="btn line big" href="/courses#pathway">Volunteer Learning Pathway</a></div></div></section>
+</main>
+
+@endsection

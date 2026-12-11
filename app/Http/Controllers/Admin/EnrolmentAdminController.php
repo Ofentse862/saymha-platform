@@ -17,7 +17,24 @@ class EnrolmentAdminController extends Controller
     {
         abort_unless($r->user()->isLearningAdmin(), 404);
 
-        return view('admin.enrolments', ['rows' => Enrolment::with('user', 'course', 'certificate')->latest()->paginate(50), 'courses' => Course::orderBy('id')->get()]);
+        $q = trim((string) $r->query('q'));
+        $rows = Enrolment::with('user', 'course', 'certificate')
+            ->when($r->filled('course'), fn ($b) => $b->where('course_id', (int) $r->query('course')))
+            ->when($r->filled('status'), fn ($b) => $b->where('status', $r->query('status')))
+            ->when($q !== '', fn ($b) => $b->whereHas('user', fn ($x) => $x->where('name', 'like', "%$q%")->orWhere('email', 'like', "%$q%")))
+            ->latest();
+        if ($r->query('export') === 'csv') {
+            abort_unless($r->user()->hasPermission('export.learning'), 404);
+            \App\Support\Audit::log('learning.export', $r->user()->id);
+
+            return \App\Support\Csv::download('saymha-enrolments', ['Name', 'Email', 'Course', 'Status', 'Progress %', 'Score', 'Completed'], (function () use ($rows) {
+                foreach ($rows->lazyById(500) as $e) {
+                    yield [$e->user->name, $e->user->email, $e->course->title, $e->status, $e->progress, $e->score, $e->completed_at?->format('Y-m-d')];
+                }
+            })());
+        }
+
+        return view('admin.enrolments', ['rows' => $rows->paginate(50)->withQueryString(), 'courses' => Course::orderBy('id')->withCount(['lessons' => fn ($q) => $q->where('is_published', true)])->get()]);
     }
 
     /** Record an assessment result. Issues a certificate only when the passing mark is met. */
@@ -28,22 +45,15 @@ class EnrolmentAdminController extends Controller
         abort_unless($enrolment->status === 'active', 403);
         $course = $enrolment->course;
 
-        DB::transaction(function () use ($enrolment, $course, $d, $r) {
-            $enrolment->score = $d['score'];
-            if ($d['score'] >= $course->passing_mark) {
-                $enrolment->fill(['status' => 'completed', 'progress' => 100, 'completed_at' => now()])->save();
-                Certificate::firstOrCreate(['enrolment_id' => $enrolment->id], [
-                    'user_id' => $enrolment->user_id, 'course_id' => $course->id,
-                    'reference' => 'SAYMHA-C'.$course->id.'-'.strtoupper(Str::random(8)), 'issued_at' => now(),
-                ]);
-                if ($course->slug === 'course-1') {
-                    Relationship::where('user_id', $enrolment->user_id)->where('kind', 'volunteer')->where('status', 'onboarding')->update(['status' => 'active']);
-                }
-            } else {
-                $enrolment->save();
-            }
-            DB::table('audit_logs')->insert(['actor_id' => $r->user()->id, 'action' => 'learning.result', 'subject_type' => 'enrolment', 'subject_id' => $enrolment->id, 'details' => json_encode(['score' => $d['score']]), 'ip' => $r->ip(), 'created_at' => now()]);
-        });
+        // Courses with published lessons are assessed in the platform. A manual result is for courses assessed elsewhere.
+        abort_if($course->hasContent(), 422, 'This course is assessed through its lessons and quiz.');
+        $enrolment->score = $d['score'];
+        if ($d['score'] >= $course->passing_mark) {
+            \App\Support\Learning::finish($enrolment, $d['score']);
+        } else {
+            $enrolment->save();
+        }
+        \App\Support\Audit::log('learning.result', $r->user()->id, 'enrolment', $enrolment->id, ['score' => $d['score']]);
 
         return back()->with('status', 'Result recorded.');
     }

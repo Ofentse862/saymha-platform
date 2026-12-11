@@ -82,10 +82,30 @@ class Paystack
             }
         } elseif (($d['status'] ?? null) === 'failed') {
             // 'abandoned' is what Paystack reports before the customer has paid, so it stays pending and can be retried.
-            $p->update(['status' => 'failed']);
+            $p->update(['status' => 'failed', 'failure_note' => mb_substr((string) ($d['gateway_response'] ?? 'Declined'), 0, 250)]);
+            if ($p->user_id && ($u = \App\Models\User::find($p->user_id))) {
+                $u->notify(new \App\Notifications\PaymentFailed($p));
+            }
         }
 
         return $p->fresh();
+    }
+
+    /**
+     * Ask Paystack to refund a settled payment, in full or in part. The local record changes only
+     * after Paystack accepts the request, so a refused refund leaves the payment untouched.
+     */
+    public function refund(Payment $p, int $amountCents): bool
+    {
+        $res = $this->http()->post('/refund', ['transaction' => $p->provider_reference, 'amount' => $amountCents, 'currency' => $p->currency]);
+
+        return $res->ok() && $res->json('status') === true;
+    }
+
+    /** Re-check a payment that is still pending with Paystack (used by the scheduled sweep). */
+    public function recheck(Payment $p): ?Payment
+    {
+        return $p->provider_reference ? $this->settle($p->provider_reference) : null;
     }
 
     public static function validSignature(string $body, ?string $signature): bool

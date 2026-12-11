@@ -28,7 +28,7 @@ class ApplicationController extends Controller
     {
         $this->cfg($kind);
         $rel = $kind === 'volunteer' ? 'volunteer' : 'membership';
-        if ($kind !== 'research' && $r->user()->holds($rel)) {
+        if ($kind !== 'research' && ($kind === 'volunteer' ? $r->user()->involved($rel) : $r->user()->holds($rel))) {
             return redirect('/my-saymha/applications')->with('status', 'You already hold this relationship with SAYMHA.');
         }
         if (Application::where('user_id', $r->user()->id)->where('kind', $kind)->where('status', 'declined')->where('decided_at', '>', now()->subDays(30))->exists()
@@ -45,6 +45,10 @@ class ApplicationController extends Controller
 
             return $app;
         });
+
+        if ($kind === 'volunteer' && $app->status === 'draft' && ($dept = config('volunteering.departments.'.(string) $r->query('department').'.name')) && empty(($app->data ?? [])['interests'])) {
+            $app->update(['data' => ['interests' => [$dept]] + ($app->data ?? [])]);
+        }
 
         return $app->isEditableByApplicant() ? redirect("/my-saymha/applications/{$app->id}/edit/1") : redirect("/my-saymha/applications/{$app->id}");
     }

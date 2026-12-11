@@ -1,0 +1,5 @@
+@extends('layouts.admin')@section('title','Memberships')
+@section('content')<h1>Memberships</h1><p class="muted">Soonest expiry first. Reminders are sent automatically before and after the end date.</p>
+<form method="get" class="toolbar"><label class="sr" for="st">Status</label><select id="st" class="inp" name="status"><option value="">Any status</option>@foreach(['active','awaiting_payment','expired'] as $s)<option value="{{ $s }}" @selected(request('status')===$s)>{{ ucwords(str_replace('_',' ',$s)) }}</option>@endforeach</select><button class="btn primary small">Filter</button></form>
+<table class="t"><thead><tr><th>Member</th><th>Category</th><th>Status</th><th>Number</th><th>Expires</th></tr></thead><tbody>@forelse($rows as $m)<tr><td><a href="/admin/users/{{ $m->user_id }}">{{ $m->user->name }}</a></td><td>{{ $m->category }}</td><td>{{ ucwords(str_replace('_',' ',$m->status)) }}</td><td>{{ $m->member_number }}</td><td>{{ $m->expires_at?->format('j M Y') }}</td></tr>@empty<tr><td colspan="5">No memberships.</td></tr>@endforelse</tbody></table>{{ $rows->links() }}
+@endsection

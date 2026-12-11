@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Models\WebhookEvent;
+use App\Support\Refunds;
 use App\Services\Paystack;
 use Illuminate\Http\Request;
 
@@ -35,16 +37,35 @@ class PaymentController extends Controller
         return redirect($to)->with('status', $p->status === 'paid' ? 'Payment received. A receipt has been sent to your email address.' : 'Your payment has not been completed. You may try again.');
     }
 
-    /** Paystack server-to-server notification. Signature is checked on the raw body. */
+    /**
+     * Paystack server-to-server notification. The signature is checked on the raw body, and each
+     * event is handled once, so a repeated delivery changes nothing.
+     */
     public function webhook(Request $r, Paystack $ps)
     {
         if (! Paystack::validSignature($r->getContent(), $r->header('x-paystack-signature'))) {
             return response('', 401);
         }
-        $event = $r->json('event');
-        $ref = $r->json('data.reference');
-        if (in_array($event, ['charge.success'], true) && $ref) {
-            $ps->settle($ref);
+        $event = (string) $r->json('event');
+        $ref = (string) ($r->json('data.reference') ?: $r->json('data.transaction_reference'));
+        $key = $event.':'.$ref.':'.($r->json('data.id') ?? '');
+        if (WebhookEvent::where('event_key', $key)->exists()) {
+            return response('', 200);
+        }
+
+        $conclusive = true;
+        if (in_array($event, ['charge.success', 'charge.failed'], true) && $ref) {
+            // settle() verifies with Paystack. A payment that is still pending afterwards is not recorded as handled,
+            // so Paystack's retry can settle it later.
+            $conclusive = ($ps->settle($ref)?->status ?? 'pending') !== 'pending';
+        } elseif ($event === 'refund.processed' && $ref) {
+            $p = Payment::where('provider_reference', $ref)->first();
+            if ($p && in_array($p->status, ['paid'], true)) {
+                Refunds::record($p, (int) $r->json('data.amount', $p->amount_cents - $p->refunded_cents), null, 'Refund confirmed by Paystack');
+            }
+        }
+        if ($conclusive) {
+            WebhookEvent::firstOrCreate(['event_key' => mb_substr($key, 0, 250)], ['event' => mb_substr($event, 0, 100)]);
         }
 
         return response('', 200);
