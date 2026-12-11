@@ -21,6 +21,20 @@
 
 
 
+
+@php
+$featured = \App\Support\Hub::search('', '', 'Open')->take(8);
+@endphp
+<section class="s" id="opportunities"><div class="wrap">
+ <div class="sechead one"><h2>Open opportunities</h2><p>Calls to volunteer, apply, write and collaborate, each with its eligibility and deadline.</p></div>
+ @if($featured->isNotEmpty())
+ <div class="x-rail" data-rail aria-roledescription="carousel" aria-label="Open opportunities"><div class="x-rail-track" tabindex="0" role="list">@foreach($featured as $o)@php($d = $o->data)<a class="card x-slide" role="listitem" href="{{ \App\Support\Hub::url($o) }}"><div class="cb"><div class="x-meta"><span class="tag">{{ $d['category'] ?? '' }}</span>@if(\App\Support\Hub::illustrative($o))<span class="x-illus">Illustrative record</span>@endif</div><h3>{{ $o->title }}</h3><p>{{ $d['summary'] ?? '' }}</p><dl class="x-mini">@if(! empty($d['deadline']))<div><dt>Deadline</dt><dd>{{ \Carbon\Carbon::parse($d['deadline'])->format('j F Y') }}</dd></div>@endif @if(! empty($d['eligibility_summary']))<div><dt>Who can apply</dt><dd>{{ $d['eligibility_summary'] }}</dd></div>@endif</dl><span class="more">View details and apply</span></div></a>@endforeach</div></div>
+ @else
+ <div class="x-rv-group x-types">@foreach([['Volunteer','Contribute skills and time to programmes, research and chapters.','/volunteer'],['Become a member','A formal annual affiliation with the Association.','/membership'],['Contribute to research','Submit research or assist with a study.','/research'],['Write and publish','Submit to the Editorial Office.','/editorial']] as $t)<a class="x-type" href="{{ $t[2] }}" style="text-decoration:none;color:inherit"><h3>{{ $t[0] }}</h3><p>{{ $t[1] }}</p></a>@endforeach</div>
+ @endif
+ <p style="margin-top:28px"><a class="btn primary" href="/opportunities">Open the Opportunities Hub</a> <a class="btn line" href="/fellowships">Fellowships and cohorts</a></p>
+</div></section>
+
 <section class="s tint"><div class="wrap">
  <div class="sechead"><h2>Our work: five strategic pillars</h2><p>SAYMHA’s work is organised around five interdependent pillars, in which research informs practice, practice strengthens institutions and young leaders sustain the progress achieved.</p></div>
  @include('partials.pillars')

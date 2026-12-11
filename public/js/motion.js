@@ -27,7 +27,7 @@
   });
 
   // Rails: native scrolling (touch, wheel, keyboard) plus previous and next buttons. No automatic movement.
-  d.querySelectorAll("[data-carousel]").forEach(function (rail) {
+  d.querySelectorAll("[data-rail]").forEach(function (rail) {
     var track = rail.querySelector(".x-rail-track"); if (!track) return;
     var ctl = d.createElement("div"); ctl.className = "x-rail-ctl";
     ctl.innerHTML = '<button type="button" data-dir="-1" aria-label="Previous items">&larr;</button><button type="button" data-dir="1" aria-label="Next items">&rarr;</button><span class="x-rail-status" role="status" aria-live="polite"></span>';

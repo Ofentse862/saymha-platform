@@ -79,3 +79,13 @@ dialog.x-dialog .acts{display:flex;gap:12px;justify-content:flex-end;margin-top:
  .x-motion .x-rv-group>*,.x-motion .x-rv{opacity:1;transform:none}
  @view-transition{navigation:none}
 }
+
+@media (prefers-reduced-motion:no-preference){
+ @keyframes xrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ @keyframes xwipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+ .hero2 .hero-text>*{animation:xrise .8s var(--ease) both}
+ .hero2 .hero-text>:nth-child(2){animation-delay:.12s}.hero2 .hero-text>:nth-child(3){animation-delay:.24s}
+ .hero2 .hero-ph{animation:xwipe 1s var(--ease) .1s both}
+ .btn,.card,.fchip,.prow{transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),box-shadow var(--t-med) var(--ease),transform var(--t-med) var(--ease),border-color var(--t-fast)}
+ .btn:active{transform:translateY(1px)}
+}
