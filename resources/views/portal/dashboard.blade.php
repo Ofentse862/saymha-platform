@@ -15,7 +15,7 @@
 @elseif($mapp)
 <div class="pgrid2"><a class="ptile" href="/my-saymha/applications/{{ $mapp->id }}"><span class="chip">{{ $mapp->statusLabel() }}</span><h3 style="margin-top:8px">Membership application</h3><p>Follow the progress of your application.</p><span class="more">View application</span></a></div>
 @else
-<p>Membership is a separate affiliation. You can apply to become a member without affecting your volunteering activities. <a href="/my-saymha/membership">Explore membership</a></p>
+<div class="mempanel"><p>Membership is a separate affiliation. You can apply to become a member without affecting your volunteering activities. <a href="/my-saymha/membership">Explore membership</a></p></div>
 @endif
 <p class="small muted" style="margin-top:22px">Cards and statuses reflect your own records. Volunteering and membership are held independently on the same account.</p>
 @endsection

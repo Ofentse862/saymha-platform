@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Recognition initiatives</div><h1>Recognition initiatives</h1><p class="lead">Recognition of young people and institutions that make a distinguished contribution to youth mental health and inclusion.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-recognition.jpg" alt="Recognition initiatives" loading="lazy" onerror="this.remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Recognition initiatives</div><h1>Recognition initiatives</h1><p class="lead">Recognition of young people and institutions that make a distinguished contribution to youth mental health and inclusion.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-recognition.jpg" alt="Recognition initiatives" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Young people</span><span class="tag">Recognition and Awards</span></div>

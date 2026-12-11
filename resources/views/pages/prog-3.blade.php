@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Neurodivergence awareness and educator development</div><h1>Neurodivergence awareness and educator development</h1><p class="lead">Awareness education on ADHD, autism, dyslexia and related differences for learners, educators, school management and parents.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-neuro.jpg" alt="Neurodivergence awareness and educator development" loading="lazy" onerror="this.remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Neurodivergence awareness and educator development</div><h1>Neurodivergence awareness and educator development</h1><p class="lead">Awareness education on ADHD, autism, dyslexia and related differences for learners, educators, school management and parents.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-neuro.jpg" alt="Neurodivergence awareness and educator development" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Educators</span><span class="tag">Neurodiversity and Inclusion</span></div>

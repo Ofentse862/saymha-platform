@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Collaborative research projects</div><h1>Collaborative research projects</h1><p class="lead">Research projects developed with universities, researchers and young people on youth mental health, neurodivergence and educational environments.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-research.jpg" alt="Collaborative research projects" loading="lazy" onerror="this.remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Collaborative research projects</div><h1>Collaborative research projects</h1><p class="lead">Research projects developed with universities, researchers and young people on youth mental health, neurodivergence and educational environments.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-research.jpg" alt="Collaborative research projects" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Researchers</span><span class="tag">Research Initiatives</span></div>

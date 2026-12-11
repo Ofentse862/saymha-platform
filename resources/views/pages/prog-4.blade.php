@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Neurodivergence and Inclusive Education Advisory Council</div><h1>Neurodivergence and Inclusive Education Advisory Council</h1><p class="lead">An advisory body that brings lived experience and professional expertise to SAYMHA’s work on inclusion.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-council.jpg" alt="Neurodivergence and Inclusive Education Advisory Council" loading="lazy" onerror="this.remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Neurodivergence and Inclusive Education Advisory Council</div><h1>Neurodivergence and Inclusive Education Advisory Council</h1><p class="lead">An advisory body that brings lived experience and professional expertise to SAYMHA’s work on inclusion.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-council.jpg" alt="Neurodivergence and Inclusive Education Advisory Council" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Advisory</span><span class="tag">Neurodiversity and Inclusion</span></div>

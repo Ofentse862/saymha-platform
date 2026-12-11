@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Community and municipal engagement</div><h1>Community and municipal engagement</h1><p class="lead">Collaboration with municipalities, community organisations and local services to ensure that support for young people is coordinated across school and community.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-community.jpg" alt="Community and municipal engagement" loading="lazy" onerror="this.remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/programmes">Programmes</a> / Community and municipal engagement</div><h1>Community and municipal engagement</h1><p class="lead">Collaboration with municipalities, community organisations and local services to ensure that support for young people is coordinated across school and community.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/prog-community.jpg" alt="Community and municipal engagement" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout right">
  <div class="prose">
   <div class="tags"><span class="tag">Communities</span><span class="tag">Community Engagement</span></div>
