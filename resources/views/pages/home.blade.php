@@ -62,7 +62,7 @@
 
 
 <section class="s sponsorband"><div class="wrap"><div class="ed2">
- <div><span class="label">Sponsor a Child</span><h2>Every child deserves access to opportunities that support their learning and wellbeing.</h2><p>Your contribution enables SAYMHA to extend mental health education, learning opportunities and youth development to a greater number of learners.</p><p style="margin-top:22px"><a class="btn primary" href="/sponsor">Sponsor a child today</a></p></div>
+ <div><span class="label">Sponsor a Child</span><h2>Every child deserves access to opportunities that support their learning and wellbeing.</h2><p>Your contribution enables SAYMHA to extend mental health education, learning opportunities and youth development to a greater number of learners.</p><p style="margin-top:22px"><a class="btn primary" href="/sponsor">Sponsor a child</a></p></div>
  <figure class="ph " style="aspect-ratio:4/3"><img src="/photos/sponsor.jpg" alt="Smiling learners in school uniform" loading="lazy" onerror="this.remove()"></figure>
 </div></div></section>
 </main>

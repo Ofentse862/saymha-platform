@@ -603,3 +603,10 @@ body.auth{background:#fff}
 /* A photograph slot with no image is hidden rather than shown as an empty green block. */
 .ph:not(:has(img)){display:none}
 .ed2:has(.ph:not(:has(img))),.phead .wrap:has(.ph:not(:has(img))),.hero .wrap:has(.ph:not(:has(img))),.hero2 .wrap:has(.ph:not(:has(img))){grid-template-columns:1fr}
+/* Header fits at common laptop widths without horizontal scrolling. */
+.hdr .wrap{gap:18px}
+.hdr img.logo{height:52px}
+.nav a{padding:12px 6px}
+.nav .dd>a.top{white-space:nowrap}
+@media(max-width:1340px){.hdr .wrap{padding:0 24px;gap:12px}.nav{font-size:13.5px}.nav a{padding:12px 5px}.hdr .btn.small{padding:8px 11px}}
+@media(max-width:1180px){.hdr .wrap{flex-wrap:wrap;gap:12px;min-height:72px}.nav{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding-bottom:12px}.menu-btn{display:inline-flex;margin-left:auto}.nav.open{display:flex}}
