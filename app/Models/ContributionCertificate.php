@@ -9,7 +9,7 @@ class ContributionCertificate extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['user_id', 'reference', 'hours', 'department', 'period_from', 'period_to', 'issued_by', 'issued_at'];
+    protected $fillable = ['user_id', 'reference', 'hours', 'department', 'period_from', 'period_to', 'issued_by', 'issued_at', 'revoked_at'];
 
     protected function casts(): array
     {
