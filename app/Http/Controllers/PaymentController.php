@@ -30,7 +30,9 @@ class PaymentController extends Controller
             return redirect('/my-saymha/learning')->with('status', 'We could not confirm that payment yet. If you were charged, it will appear here once Paystack confirms it.');
         }
 
-        return redirect('/my-saymha/learning')->with('status', $p->status === 'paid' ? 'Payment received. Thank you.' : 'Your payment has not been completed.');
+        $to = $p->purpose === 'membership' ? '/my-saymha/membership' : '/my-saymha/learning';
+
+        return redirect($to)->with('status', $p->status === 'paid' ? 'Payment received. A receipt has been sent to your email address.' : 'Your payment has not been completed. You may try again.');
     }
 
     /** Paystack server-to-server notification. Signature is checked on the raw body. */

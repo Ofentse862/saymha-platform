@@ -65,10 +65,18 @@ The Association may collaborate with qualified professionals and refer young peo
 | Category | Who may belong | Rights |
 |---|---|---|
 | Founding member | A person who adopts this document at its founding. | Vote at general meetings, stand for election, receive notice and reports. |
-| Full member | A person aged 18 or over who supports the objects, has been admitted by the Board and has agreed to the Code of Ethics and Conduct. | As for founding members. |
+| Full member | A person aged 18 or over who supports the objects, has been admitted by the Board, has paid the annual membership fee and has agreed to the Code of Ethics and Conduct. Full members belong to one of three descriptive categories, Professional, Student and Early-Career, or Associate, which do not differ in fee or rights. | As for founding members. |
 | Youth member | A person under 18 who has parental or guardian consent and the agreement of the Board. | Take part in programmes and consultations, receive information and be represented at general meetings by the youth representation provisions below. A youth member holds no office and signs no document on behalf of the Association. |
 | Institutional supporter | A school, university, institution or organisation that supports the objects and is admitted by the Board. | Take part through a nominated representative, without a vote unless the Board decides otherwise. |
 | Honorary member | A person recognised by the Board for a contribution to the objects. | Take part in the life of the Association, without a vote. |
+
+### Annual membership fee
+
+1. Full membership is annual. The Board sets the annual membership fee, publishes it, and may change it for future years but not within a year already paid for.
+2. Membership begins when the fee is received and lasts for one year from that date. A member renews by paying the fee again, and a renewal made before the end of the year adds a further year to the current term.
+3. A member whose membership has lapsed keeps their record but may not vote or receive member benefits until the fee is paid.
+4. The Board may reduce or waive the fee for youth members, for founding and honorary members, and in cases of hardship, and must apply any such decision consistently and without disclosing the reason.
+5. Fees are applied to the objects of the Association and are accounted for in its annual financial statements.
 
 ### Admission, duties and ending of membership
 

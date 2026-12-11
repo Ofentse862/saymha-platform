@@ -71,6 +71,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/my-saymha/membership', [PortalController::class, 'relationship'])->defaults('kind', 'membership');
     Route::get('/my-saymha/volunteering', [PortalController::class, 'relationship'])->defaults('kind', 'volunteer');
     Route::get('/my-saymha/research', [PortalController::class, 'research']);
+    Route::post('/my-saymha/membership/renew', [PortalController::class, 'renew'])->middleware('throttle:10,10');
+    Route::get('/my-saymha/membership/card', [PortalController::class, 'card']);
+    Route::get('/my-saymha/payments', [PortalController::class, 'payments']);
+    Route::get('/my-saymha/payments/{payment}/receipt', [PortalController::class, 'receipt']);
     Route::post('/pay/{payment}', [PaymentController::class, 'pay']);
     Route::get('/payments/callback', [PaymentController::class, 'callback']);
     Route::get('/my-saymha/learning', [LearningController::class, 'myLearning']);
@@ -106,6 +110,7 @@ Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(functio
     Route::get('/finance.csv', [AdminController::class, 'financeCsv'])->middleware('throttle:10,1');
     Route::get('/settings', [AdminController::class, 'settings']);
     Route::post('/settings', [AdminController::class, 'saveSettings']);
+    Route::post('/settings/membership-fee', [AdminController::class, 'saveMembershipFee']);
     Route::get('/audit', [AdminController::class, 'audit_log']);
     Route::get('/learning', [EnrolmentAdminController::class, 'index']);
     Route::post('/enrolments/{enrolment}/result', [EnrolmentAdminController::class, 'result']);
@@ -123,6 +128,7 @@ Route::get('/research-library', [PublicController::class, 'library']);
 Route::post('/sponsor-a-child', [DonationController::class, 'start'])->middleware('throttle:10,10');
 Route::get('/thank-you', [DonationController::class, 'thanks']);
 Route::post('/webhooks/paystack', [PaymentController::class, 'webhook'])->middleware('throttle:120,1');
+Route::get('/verify-member/{number}', [LearningController::class, 'verifyMember'])->middleware('throttle:30,1');
 Route::get('/verify/{reference}', [LearningController::class, 'verify'])->middleware('throttle:30,1');
 Route::get('/{page}', fn (string $page) => view('pages.'.$page))
     ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|chapters|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|get-help|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|volunteering');

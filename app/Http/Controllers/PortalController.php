@@ -56,7 +56,7 @@ class PortalController extends Controller
 
     public function relationship(Request $r, string $kind)
     {
-        $rel = $r->user()->relationships()->where('kind', $kind)->whereIn('status', ['active', 'onboarding'])->firstOrFail();
+        $rel = $r->user()->relationships()->where('kind', $kind)->whereIn('status', $kind === 'membership' ? ['active', 'awaiting_payment', 'expired'] : ['active', 'onboarding'])->firstOrFail();
         $induction = $kind === 'volunteer' ? Enrolment::with('course')->where('user_id', $r->user()->id)->whereHas('course', fn ($q) => $q->where('slug', 'course-1'))->first() : null;
 
         return view('portal.relationship', ['rel' => $rel, 'kind' => $kind, 'induction' => $induction]);
@@ -111,5 +111,37 @@ class PortalController extends Controller
         $r->session()->regenerateToken();
 
         return redirect('/')->with('status', 'Your account and personal details have been deleted.');
+    }
+
+    /** Pay the annual fee for a membership that is awaiting payment or due for renewal. */
+    public function renew(Request $r, \App\Services\Paystack $ps)
+    {
+        $rel = $r->user()->relationships()->where('kind', 'membership')->firstOrFail();
+        abort_unless($rel->status === 'awaiting_payment' || \App\Support\Membership::canRenew($rel), 403);
+        if (! \App\Services\Paystack::enabled()) {
+            return back()->with('status', 'Online payment is temporarily unavailable. Your approval stands, so please try again shortly.');
+        }
+        $p = \App\Support\Membership::invoice($rel);
+
+        return redirect()->away($ps->initialize($p, $r->user()->email, url('/payments/callback')));
+    }
+
+    public function payments(Request $r)
+    {
+        return view('portal.payments', ['rows' => \App\Models\Payment::where('user_id', $r->user()->id)->latest()->paginate(20)]);
+    }
+
+    public function receipt(Request $r, \App\Models\Payment $payment)
+    {
+        abort_unless($payment->user_id === $r->user()->id && $payment->status === 'paid', 404);
+
+        return view('portal.receipt', ['p' => $payment, 'u' => $r->user()]);
+    }
+
+    public function card(Request $r)
+    {
+        $rel = $r->user()->relationships()->where('kind', 'membership')->where('status', 'active')->whereNotNull('member_number')->firstOrFail();
+
+        return view('portal.member-card', ['rel' => $rel, 'u' => $r->user()]);
     }
 }

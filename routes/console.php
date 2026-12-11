@@ -8,3 +8,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 \Illuminate\Support\Facades\Schedule::command('saymha:backup')->dailyAt('02:00')->onOneServer();
+\Illuminate\Support\Facades\Schedule::command('saymha:membership-reminders')->dailyAt('07:00')->onOneServer();

@@ -610,3 +610,24 @@ body.auth{background:#fff}
 .nav .dd>a.top{white-space:nowrap}
 @media(max-width:1340px){.hdr .wrap{padding:0 24px;gap:12px}.nav{font-size:13.5px}.nav a{padding:12px 5px}.hdr .btn.small{padding:8px 11px}}
 @media(max-width:1180px){.hdr .wrap{flex-wrap:wrap;gap:12px;min-height:72px}.nav{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding-bottom:12px}.menu-btn{display:inline-flex;margin-left:auto}.nav.open{display:flex}}
+
+.mcard{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;max-width:620px;background:var(--forest);color:var(--cream);padding:28px 32px;border-radius:6px;border-bottom:8px solid var(--orange);margin:18px 0}
+.mcard .mk{font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:10px 0 0}.mcard .mn{font:700 24px var(--head);margin:2px 0}.mcard .mv{font:700 18px var(--head);margin:2px 0}
+@media print{.hdr,.ftr,.sr,.pnav,nav,.btn{display:none!important}}
+
+/* Membership */
+.mprice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1.5px solid var(--forest);background:var(--cream)}
+.mprice-fee{background:var(--forest);color:#fff;padding:40px 36px}
+.mprice-fee .small{text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.mprice-fee .amt{font:700 64px/1.05 var(--head);margin:10px 0 14px}
+.mprice-fee .amt small{font-size:20px;font-weight:600;opacity:.85}
+.mprice-fee p{opacity:.9;margin-bottom:22px}
+.mprice-fee .btn.primary{background:#fff;color:var(--forest);border-color:#fff}
+.mprice-list{padding:36px 38px}.mprice-list h2{margin-bottom:14px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--forest);border-left:1px solid var(--line);background:#fff}
+.perk{padding:28px 28px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perk .n{font:700 14px var(--head);color:var(--green)}.perk h3{margin:6px 0 8px}.perk p{color:var(--muted);font-size:16.5px}
+.mband{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
+.mband ul{margin:18px 0 26px}
+.mband .mprice-fee{padding:34px}
+@media(max-width:900px){.mprice,.mband{grid-template-columns:minmax(0,1fr)}.perks{grid-template-columns:minmax(0,1fr)}.mprice-fee .amt{font-size:52px}}

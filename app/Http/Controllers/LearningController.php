@@ -52,4 +52,12 @@ class LearningController extends Controller
 
         return view('verify-certificate', ['c' => $c]);
     }
+
+    /** Public: confirm that a member number is genuine and current. */
+    public function verifyMember(string $number)
+    {
+        $rel = \App\Models\Relationship::with('user')->where('kind', 'membership')->where('member_number', $number)->first();
+
+        return view('verify-member', ['rel' => $rel]);
+    }
 }

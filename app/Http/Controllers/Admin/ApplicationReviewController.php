@@ -72,8 +72,14 @@ class ApplicationReviewController extends Controller
                         break;
                     }
                     $a->update(['status' => 'approved', 'decided_by' => $me->id, 'decided_at' => now(), 'decision_note' => $note ?: null]);
-                    // Approval never bypasses the compulsory induction: volunteers start as 'onboarding'.
-                    Relationship::updateOrCreate(['user_id' => $a->user_id, 'kind' => $rel], ['category' => $a->category, 'status' => $rel === 'volunteer' ? 'onboarding' : 'active', 'approved_at' => now(), 'approved_by' => $me->id]);
+                    // Approval never bypasses the compulsory induction (volunteers start as 'onboarding') nor the annual fee (members start as 'awaiting_payment').
+                    $existing = Relationship::where('user_id', $a->user_id)->where('kind', $rel)->first();
+                    $status = $rel === 'volunteer' ? 'onboarding' : (($existing && $existing->status === 'active') ? 'active' : 'awaiting_payment');
+                    $relationship = Relationship::updateOrCreate(['user_id' => $a->user_id, 'kind' => $rel], ['category' => $a->category, 'status' => $status, 'approved_by' => $me->id] + ($rel === 'volunteer' ? ['approved_at' => now()] : []));
+                    if ($rel === 'membership' && $status === 'awaiting_payment') {
+                        \App\Support\Membership::invoice($relationship);
+                        $note = trim(($note ? $note.' ' : '').'Your membership is activated once the annual fee of R'.\App\Support\Membership::feeRands().' is paid. Open My Membership to pay.');
+                    }
                     if ($rel === 'volunteer' && ($induction = Course::where('slug', 'course-1')->first())) {
                         Enrolment::firstOrCreate(['user_id' => $a->user_id, 'course_id' => $induction->id], ['status' => 'active']);
                     }

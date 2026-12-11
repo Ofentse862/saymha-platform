@@ -120,7 +120,7 @@ class AdminController extends Controller
     {
         $this->superOnly($r);
 
-        return view('admin.settings', ['amounts' => Setting::get('sponsor.amounts', [5000, 10000, 25000, 50000, 100000])]);
+        return view('admin.settings', ['amounts' => Setting::get('sponsor.amounts', [5000, 10000, 25000, 50000, 100000]), 'fee' => \App\Support\Membership::feeRands()]);
     }
 
     public function saveSettings(Request $r)
@@ -134,6 +134,16 @@ class AdminController extends Controller
         $this->audit($r, 'settings.sponsor_amounts', 'setting', 0, ['rands' => $rands]);
 
         return back()->with('status', 'Contribution amounts updated.');
+    }
+
+    public function saveMembershipFee(Request $r)
+    {
+        $this->superOnly($r);
+        $d = $r->validate(['fee_rands' => 'required|integer|min:0|max:10000']);
+        Setting::put('membership.fee_cents', $d['fee_rands'] * 100);
+        $this->audit($r, 'settings.membership_fee', 'setting', 0, ['rands' => $d['fee_rands']]);
+
+        return back()->with('status', 'Membership fee updated. It applies to new invoices.');
     }
 
     public function audit_log(Request $r)
