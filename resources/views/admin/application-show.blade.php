@@ -5,6 +5,10 @@
 @if(in_array($a->status,['submitted','under_review','info_required']))
 <div class="formcard"><h2>Decision</h2><p class="small muted">All decisions are made by a person. Notes to the applicant are sent with the notification.</p>
 @foreach(['review'=>'Start Review','request_info'=>'Request Information','approve'=>'Approve','decline'=>'Decline','note'=>'Add Internal Note'] as $k=>$l)
-<form method="post" action="/admin/applications/{{ $a->id }}/{{ $k }}" style="margin:10px 0">@csrf @if($k!=='review')<textarea class="inp" name="note" rows="2" placeholder="{{ $l }} note"></textarea>@endif<button class="btn {{ $k==='approve'?'primary':'line' }}">{{ $l }}</button></form>@endforeach</div>
+<form method="post" action="/admin/applications/{{ $a->id }}/{{ $k }}" style="margin:10px 0">@csrf @if($k!=='review')<textarea class="inp" name="note" rows="2" placeholder="{{ $l }} note"></textarea>@endif
+@if($k==='approve' && $a->kind==='volunteer')<p><label>Placement area <select class="inp" name="department"><option value="">Not yet assigned</option>@foreach(config('volunteering.departments') as $slug=>$d)<option value="{{ $slug }}">{{ $d['name'] }}</option>@endforeach</select></label></p><p><label><input type="checkbox" name="extra_requirements" value="1"> This role has additional requirements (training, safeguarding or checks) to be confirmed before activation</label></p>@endif<button class="btn {{ $k==='approve'?'primary':'line' }}">{{ $l }}</button></form>@endforeach</div>
+@endif
+@if($a->kind==='volunteer' && $a->status==='approved' && \App\Models\Relationship::where('user_id',$a->user_id)->where('kind','volunteer')->where('status','onboarding')->whereNull('requirements_cleared_at')->exists())
+<div class="formcard"><h2>Additional requirements</h2><p class="small muted">Confirm once the role-specific training, safeguarding undertakings and any checks are complete. The volunteer is activated when the induction is also complete.</p><form method="post" action="/admin/applications/{{ $a->id }}/clear_requirements">@csrf<textarea class="inp" name="note" rows="2" placeholder="Note"></textarea><button class="btn primary">Confirm additional requirements</button></form></div>
 @endif
 @endsection

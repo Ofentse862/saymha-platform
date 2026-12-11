@@ -54,12 +54,34 @@ class PortalController extends Controller
         return back()->with('status', 'Other devices have been signed out.');
     }
 
-    public function relationship(Request $r, string $kind)
+    public function dashboard(Request $r)
     {
-        $rel = $r->user()->relationships()->where('kind', $kind)->whereIn('status', $kind === 'membership' ? ['active', 'awaiting_payment', 'expired'] : ['active', 'onboarding'])->firstOrFail();
-        $induction = $kind === 'volunteer' ? Enrolment::with('course')->where('user_id', $r->user()->id)->whereHas('course', fn ($q) => $q->where('slug', 'course-1'))->first() : null;
+        $u = $r->user();
 
-        return view('portal.relationship', ['rel' => $rel, 'kind' => $kind, 'induction' => $induction]);
+        return view('portal.dashboard', [
+            'u' => $u,
+            'vol' => \App\Support\Volunteering::journey($u),
+            'mrel' => $u->relationships()->where('kind', 'membership')->first(),
+            'mapp' => Application::where('user_id', $u->id)->where('kind', 'membership')->whereIn('status', Application::OPEN)->latest('id')->first(),
+            'enrolments' => Enrolment::with('course')->where('user_id', $u->id)->latest()->get(),
+            'applications' => Application::where('user_id', $u->id)->where('status', '!=', 'draft')->count(),
+            'research' => Application::where('user_id', $u->id)->where('kind', 'research')->count(),
+        ]);
+    }
+
+    public function volunteering(Request $r)
+    {
+        return view('portal.volunteering', ['j' => \App\Support\Volunteering::journey($r->user())]);
+    }
+
+    /** Membership is a separate affiliation: a person who has not applied sees an invitation, never a payment request. */
+    public function membership(Request $r)
+    {
+        $u = $r->user();
+        $rel = $u->relationships()->where('kind', 'membership')->whereIn('status', ['active', 'awaiting_payment', 'expired'])->first();
+        $app = Application::where('user_id', $u->id)->where('kind', 'membership')->latest('id')->first();
+
+        return view('portal.membership', ['rel' => $rel, 'app' => $app]);
     }
 
     public function research(Request $r)

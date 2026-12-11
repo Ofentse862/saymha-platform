@@ -2,7 +2,7 @@
 @section('content')
 
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / Get help</div><h1>Get Help</h1><p class="lead">Finding appropriate mental health information and support can be an important first step. Guidance for young people, families, schools and educators.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/gethelp.jpg" alt="A young person speaking with a supportive adult" loading="lazy" onerror="this.remove()"></figure></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / Get help</div><h1>Get Help</h1><p class="lead">Finding appropriate mental health information and support can be an important first step. Guidance for young people, families, schools and educators.</p></div><figure class="ph " style="aspect-ratio:4/3"><img src="/photos/gethelp.jpg" alt="A young person speaking with a supportive adult" loading="lazy" onerror="this.closest('figure').remove()"></figure></div></div>
 <section class="s"><div class="wrap"><div class="side-layout">
  <nav class="subnav" aria-label="On this page"><ul><li><a href="#finding">Finding mental health support</a></li><li><a href="#young">Support for young people</a></li><li><a href="#families">Parents, caregivers and families</a></li><li><a href="#schools">Schools and educators</a></li><li><a href="#resources">Mental health resources</a></li><li><a href="#further">Further assistance</a></li></ul></nav>
  <div class="prose">

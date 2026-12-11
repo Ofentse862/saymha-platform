@@ -1,9 +1,11 @@
-@extends('layouts.portal')@section('title',$kind==='volunteer'?'My Volunteering':'My Membership')
-@section('content')<h1>{{ $kind==='volunteer'?'My Volunteering':'My Membership' }}</h1>
-@if(session('status'))<p class="okmsg" role="status">{{ session('status') }}</p>@endif
-@if($kind==='membership')
+@extends('layouts.portal')@section('title','My Membership')
+@section('content')<h1>My Membership</h1>
 @php($fee=\App\Support\Membership::feeRands())
-@if($rel->status==='awaiting_payment')
+@if(! $rel)
+<div class="formcard"><h2>Membership of the Association</h2>
+@if($app && in_array($app->status,\App\Models\Application::OPEN))<p>Your membership application is {{ $app->status==='draft' ? 'a draft' : 'under way' }}. <a href="{{ $app->isEditableByApplicant() ? '/my-saymha/applications/'.$app->id.'/edit/1' : '/my-saymha/applications/'.$app->id }}">{{ $app->isEditableByApplicant() ? 'Continue your application' : 'View your application' }}</a></p>
+@else<p>Membership is a separate, annual affiliation with the Association. It is not required to volunteer, and volunteering does not make a person a member. You can apply at any time.</p><p><a class="btn line" href="/membership">About membership</a> <a class="btn primary" href="/apply/membership">Apply for membership</a></p>@endif</div>
+@elseif($rel->status==='awaiting_payment')
 <div class="formcard"><h2>Complete your membership</h2><p>Your application has been approved. Membership begins once the annual fee of <b>R{{ $fee }}</b> is paid. Payment is made through Paystack, and a receipt is sent to your email address.</p>
 <form method="post" action="/my-saymha/membership/renew">@csrf<div class="formacts"><button class="btn primary">Pay R{{ $fee }}</button></div></form></div>
 @else
@@ -13,8 +15,4 @@
 @if($rel->status==='active' && $rel->member_number)<p><a class="btn line" href="/my-saymha/membership/card">View my member card</a> <a class="btn line" href="/my-saymha/payments">Payments and receipts</a></p>@endif
 @endif
 <p class="small muted">Membership is an organisational affiliation. It is not professional registration and does not carry accredited CPD.</p>
-@else
-<p>Status: <b>{{ $rel->status==='onboarding'?'Approved, onboarding':'Active' }}</b>@if($rel->category) · Category: {{ $rel->category }}@endif · Since {{ $rel->approved_at?->format('j F Y') }}</p>
-@if($rel->status==='onboarding')<div class="okmsg">Before you begin, complete the compulsory Volunteer Induction and Organisational Practice course. @if($induction)<a href="/my-saymha/learning">Open My Learning</a>@endif</div>@endif
-@endif
 @endsection
