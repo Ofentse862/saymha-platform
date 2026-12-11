@@ -7,7 +7,7 @@ icon: book
 sub: The rules by which SAYMHA is governed: its name, objects, membership, bodies, decisions and accountability.
 purpose: This document sets out the founding rules of the South African Youth Mental Health Association. It says what the organisation exists to do, who may belong to it, how it is governed, how decisions are made and what happens when it ends. Every other document in the suite operates within it.
 audience: Founding directors and members, prospective members, partners and funders who wish to understand how SAYMHA is governed, and any person asked to act on its behalf.
-related: 3, 4, 15, 5, 1
+related: 3, 5
 status: This text is the founding governing framework in the form SAYMHA proposes to adopt. It takes effect on adoption by the founding members, and it is to be read together with any Memorandum of Incorporation that SAYMHA adopts as a company. Where the two differ, the Memorandum of Incorporation prevails to the extent that the law requires. Legal review is advised before adoption.
 ---
 
@@ -65,10 +65,18 @@ The Association may collaborate with qualified professionals and refer young peo
 | Category | Who may belong | Rights |
 |---|---|---|
 | Founding member | A person who adopts this document at its founding. | Vote at general meetings, stand for election, receive notice and reports. |
-| Full member | A person aged 18 or over who supports the objects, has been admitted by the Board and has agreed to the Code of Ethics and Conduct. | As for founding members. |
+| Full member | A person aged 18 or over who supports the objects, has been admitted by the Board, has paid the annual membership fee and has agreed to the Code of Ethics and Conduct. Full members belong to one of three descriptive categories, Professional, Student and Early-Career, or Associate, which do not differ in fee or rights. | As for founding members. |
 | Youth member | A person under 18 who has parental or guardian consent and the agreement of the Board. | Take part in programmes and consultations, receive information and be represented at general meetings by the youth representation provisions below. A youth member holds no office and signs no document on behalf of the Association. |
 | Institutional supporter | A school, university, institution or organisation that supports the objects and is admitted by the Board. | Take part through a nominated representative, without a vote unless the Board decides otherwise. |
 | Honorary member | A person recognised by the Board for a contribution to the objects. | Take part in the life of the Association, without a vote. |
+
+### Annual membership fee
+
+1. Full membership is annual. The Board sets the annual membership fee, publishes it, and may change it for future years but not within a year already paid for.
+2. Membership begins when the fee is received and lasts for one year from that date. A member renews by paying the fee again, and a renewal made before the end of the year adds a further year to the current term.
+3. A member whose membership has lapsed keeps their record but may not vote or receive member benefits until the fee is paid.
+4. The Board may reduce or waive the fee for youth members, for founding and honorary members, and in cases of hardship, and must apply any such decision consistently and without disclosing the reason.
+5. Fees are applied to the objects of the Association and are accounted for in its annual financial statements.
 
 ### Admission, duties and ending of membership
 
@@ -92,7 +100,7 @@ The Association has the following bodies, each with a distinct role.
 | Advisory structures | Give specialist advice. They have no executive authority. |
 | Provincial structures, district coordination and chapters | Implement programmes and represent the Association locally under the national framework. |
 
-The Board Charter and Governance Framework, the Advisory Structures Terms of Reference and the Chapter Charter set out how each operates. They are subordinate to this document.
+The Board Charter and Governance Framework sets out how the Board operates. The terms of reference of the advisory structures and the rules for chapters are adopted by the Board in writing. All of them are subordinate to this document.
 
 ## General meetings
 
@@ -151,9 +159,9 @@ Every director signs the Conflict of Interest Policy and declares any interest a
 
 ## Provincial structures and chapters
 
-1. The Association may establish provincial structures, district coordination, and chapters at universities, TVET colleges and schools. A structure comes into existence only when the Board has recognised it in writing under the Chapter Charter.
-2. Every provincial structure and chapter is part of the Association. It is not a separate organisation, and it may not enter into binding agreements, open accounts, hold funds or make public statements in the Association's name except as the Chapter Charter allows.
-3. The Board may suspend or close a provincial structure or chapter that breaks the Chapter Charter, the safeguarding policy or this document.
+1. The Association may establish provincial structures, district coordination, and chapters at universities, TVET colleges and schools. A structure comes into existence only when the Board has recognised it in writing under the written rules for chapters that the Board adopts.
+2. Every provincial structure and chapter is part of the Association. It is not a separate organisation, and it may not enter into binding agreements, open accounts, hold funds or make public statements in the Association's name except as the Board's written rules for chapters allow.
+3. The Board may suspend or close a provincial structure or chapter that breaks the rules for chapters, the safeguarding policy or this document.
 
 ## Advisory structures
 
@@ -166,7 +174,7 @@ The Association may establish advisory councils and panels with their own terms 
 3. The Board approves an annual budget, and the Treasurer reports on income and expenditure at every Board meeting.
 4. Annual financial statements are prepared, reviewed or audited as the law and the Board require, and are made available to members.
 5. No director or office-bearer receives remuneration for being a director. Reasonable reimbursement of expenses, and payment for services provided under a written contract approved by the disinterested directors, are permitted.
-6. Procurement follows the Financial Management and Procurement Principles.
+6. Procurement follows written procedures approved by the Board, which require fair, transparent and competitive selection.
 
 ## Records, privacy and transparency
 
@@ -190,5 +198,5 @@ The Association keeps accurate records of its meetings, decisions, finances and 
 | Young person | For the purposes of the youth representation provision, a person aged 35 or younger. |
 | Voting member | A founding member or full member in good standing. |
 | Board | The Board of Directors of the Association. |
-| Chapter | A university, TVET or school-based structure recognised under the Chapter Charter. |
+| Chapter | A university, TVET or school-based structure recognised under the written rules for chapters that the Board adopts. |
 | Neurodivergence | Neurological difference, including ADHD, autism, dyslexia and related conditions. |

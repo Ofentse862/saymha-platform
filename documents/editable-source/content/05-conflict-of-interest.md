@@ -7,7 +7,7 @@ icon: scales
 sub: How SAYMHA recognises, declares and manages the situations in which a personal interest could pull against its purpose.
 purpose: This policy explains what a conflict of interest is, why it matters to a youth organisation that depends on trust, and what every director, office-bearer, employee, volunteer and adviser must do when one arises. Its aim is to protect decisions from the suspicion, as well as the fact, of personal advantage.
 audience: Directors, members of advisory structures, executive leadership, employees, chapter leaders, volunteers, contractors and anyone involved in decisions about money, appointments, partnerships or research.
-related: 3, 6, 18, 19
+related: 3, 6, 19
 ---
 
 ## Policy statement
@@ -88,7 +88,7 @@ A declared interest that has been properly managed protects the person who decla
 
 ### Contracts and procurement
 
-SAYMHA does not award a contract to a director, office-bearer, employee or a business connected to any of them unless the disinterested directors approve it in writing, the terms are at or below market value, and the arrangement is recorded and disclosed in the annual report. The procedures in the Financial Management and Procurement Principles apply in every case.
+SAYMHA does not award a contract to a director, office-bearer, employee or a business connected to any of them unless the disinterested directors approve it in writing, the terms are at or below market value, and the arrangement is recorded and disclosed in the annual report. The procurement procedures approved by the Board apply in every case.
 
 ### Employment and appointments
 

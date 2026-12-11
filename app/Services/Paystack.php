@@ -69,11 +69,17 @@ class Paystack
         if ($res->ok() && ($d['status'] ?? null) === 'success' && (int) ($d['amount'] ?? -1) === $p->amount_cents && strtoupper($d['currency'] ?? '') === $p->currency) {
             DB::transaction(function () use ($p) {
                 $p->update(['status' => 'paid', 'paid_at' => now()]);
+                if ($p->purpose === 'membership') {
+                    \App\Support\Membership::activate($p);
+                }
                 if ($p->purpose === 'course') {
                     Enrolment::where('user_id', $p->user_id)->where('course_id', $p->purpose_id)->where('status', 'pending_payment')->update(['status' => 'active']);
                 }
                 DB::table('audit_logs')->insert(['actor_id' => null, 'action' => 'payment.paid', 'subject_type' => 'payment', 'subject_id' => $p->id, 'ip' => null, 'created_at' => now()]);
             });
+            if ($p->fresh()->status === 'paid') {
+                \App\Support\Membership::receipt($p);
+            }
         } elseif (($d['status'] ?? null) === 'failed') {
             // 'abandoned' is what Paystack reports before the customer has paid, so it stays pending and can be retried.
             $p->update(['status' => 'failed']);

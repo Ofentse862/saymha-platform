@@ -80,6 +80,11 @@ class GoogleController extends Controller
         abort_unless($p, 404);
         $d = $r->validate(['first_name' => 'required|max:100', 'surname' => 'required|max:100', 'terms' => 'accepted', 'privacy' => 'accepted']);
 
+        if (User::where('email', $p['email'])->exists()) {
+            $r->session()->forget('google_pending');
+
+            return redirect('/login')->withErrors(['email' => 'An account with this email address already exists. Please sign in.']);
+        }
         $user = User::create([
             'name' => trim($d['first_name'].' '.$d['surname']),
             'first_name' => $d['first_name'], 'surname' => $d['surname'],
@@ -98,7 +103,7 @@ class GoogleController extends Controller
             return redirect('/login')->withErrors(['email' => 'This account is not active.']);
         }
         $intent = $r->session()->pull('intent');
-        Auth::login($user, true);
+        Auth::login($user);
         $r->session()->regenerate();
         $user->forceFill(['last_login_at' => now()])->save();
         $this->audit($user, 'account.login_google', $r);

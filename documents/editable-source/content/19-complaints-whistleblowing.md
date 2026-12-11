@@ -7,7 +7,7 @@ icon: sun
 sub: How anyone can raise a complaint or a concern about SAYMHA, how it is handled, and how the person raising it is protected.
 purpose: This procedure tells people how to complain about SAYMHA, how to report wrongdoing, and what will happen when they do. It sets out the routes available, the fairness owed to everyone involved, the time within which the organisation will respond, and the protection promised to those who speak up in good faith.
 audience: Learners, parents, caregivers, schools, partners, volunteers, members, employees, contractors and the public. It is written so that a young person can follow it.
-related: 7, 6, 18, 5, 9, 12
+related: 7, 6, 5, 9
 ---
 
 ## Why this procedure exists

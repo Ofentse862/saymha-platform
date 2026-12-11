@@ -56,7 +56,7 @@ class PortalController extends Controller
 
     public function relationship(Request $r, string $kind)
     {
-        $rel = $r->user()->relationships()->where('kind', $kind)->whereIn('status', ['active', 'onboarding'])->firstOrFail();
+        $rel = $r->user()->relationships()->where('kind', $kind)->whereIn('status', $kind === 'membership' ? ['active', 'awaiting_payment', 'expired'] : ['active', 'onboarding'])->firstOrFail();
         $induction = $kind === 'volunteer' ? Enrolment::with('course')->where('user_id', $r->user()->id)->whereHas('course', fn ($q) => $q->where('slug', 'course-1'))->first() : null;
 
         return view('portal.relationship', ['rel' => $rel, 'kind' => $kind, 'induction' => $induction]);
@@ -65,5 +65,83 @@ class PortalController extends Controller
     public function research(Request $r)
     {
         return view('portal.research', ['subs' => Application::where('user_id', $r->user()->id)->where('kind', 'research')->latest()->get()]);
+    }
+
+    /** POPIA right of access: everything held about the signed-in person, as one file. */
+    public function export(Request $r)
+    {
+        $u = $r->user();
+        $payload = [
+            'exported_at' => now()->toIso8601String(),
+            'account' => $u->only(['name', 'first_name', 'surname', 'email', 'mobile', 'created_at', 'terms_accepted_at', 'last_login_at']),
+            'relationships' => $u->relationships()->get(['kind', 'category', 'status', 'approved_at', 'expires_at']),
+            'applications' => Application::where('user_id', $u->id)->get(['reference', 'kind', 'category', 'status', 'data', 'submitted_at', 'decided_at']),
+            'enrolments' => Enrolment::with('course:id,title')->where('user_id', $u->id)->get(['course_id', 'status', 'progress', 'score', 'completed_at']),
+            'certificates' => \App\Models\Certificate::where('user_id', $u->id)->get(['reference', 'issued_at']),
+            'payments' => \App\Models\Payment::where('user_id', $u->id)->get(['purpose', 'amount_cents', 'currency', 'status', 'paid_at', 'provider_reference']),
+        ];
+        \Illuminate\Support\Facades\DB::table('audit_logs')->insert(['actor_id' => $u->id, 'action' => 'account.export', 'ip' => $r->ip(), 'created_at' => now()]);
+
+        return response()->streamDownload(fn () => print(json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)), 'my-saymha-data.json', ['Content-Type' => 'application/json']);
+    }
+
+    /** POPIA right to deletion. Personal details and uploads go; payment and certificate references stay, without identity. */
+    public function deleteAccount(Request $r)
+    {
+        $u = $r->user();
+        abort_if($u->isStaff(), 403, 'Staff accounts are closed by a super administrator.');
+        $r->validate(['current_password' => 'required|current_password', 'confirm' => 'required|in:DELETE']);
+        $db = \Illuminate\Support\Facades\DB::class;
+
+        $db::transaction(function () use ($u, $r, $db) {
+            foreach (Application::where('user_id', $u->id)->get() as $a) {
+                \Illuminate\Support\Facades\Storage::disk('local')->deleteDirectory('applications/'.$a->id);
+                $a->events()->delete();
+                $a->delete();
+            }
+            $u->relationships()->delete();
+            $u->notifications()->delete();
+            \App\Models\Payment::where('user_id', $u->id)->update(['payer_name' => null, 'payer_email' => null]);
+            $db::table('sessions')->where('user_id', $u->id)->delete();
+            $u->forceFill(['name' => 'Deleted account', 'first_name' => null, 'surname' => null, 'mobile' => null, 'google_id' => null, 'email' => 'deleted-'.$u->id.'@invalid.example', 'password' => \Illuminate\Support\Str::random(40), 'remember_token' => null, 'status' => 'closed'])->save();
+            $db::table('audit_logs')->insert(['actor_id' => null, 'action' => 'account.deleted', 'subject_type' => 'user', 'subject_id' => $u->id, 'ip' => $r->ip(), 'created_at' => now()]);
+        });
+        Auth::logout();
+        $r->session()->invalidate();
+        $r->session()->regenerateToken();
+
+        return redirect('/')->with('status', 'Your account and personal details have been deleted.');
+    }
+
+    /** Pay the annual fee for a membership that is awaiting payment or due for renewal. */
+    public function renew(Request $r, \App\Services\Paystack $ps)
+    {
+        $rel = $r->user()->relationships()->where('kind', 'membership')->firstOrFail();
+        abort_unless($rel->status === 'awaiting_payment' || \App\Support\Membership::canRenew($rel), 403);
+        if (! \App\Services\Paystack::enabled()) {
+            return back()->with('status', 'Online payment is temporarily unavailable. Your approval stands, so please try again shortly.');
+        }
+        $p = \App\Support\Membership::invoice($rel);
+
+        return redirect()->away($ps->initialize($p, $r->user()->email, url('/payments/callback')));
+    }
+
+    public function payments(Request $r)
+    {
+        return view('portal.payments', ['rows' => \App\Models\Payment::where('user_id', $r->user()->id)->latest()->paginate(20)]);
+    }
+
+    public function receipt(Request $r, \App\Models\Payment $payment)
+    {
+        abort_unless($payment->user_id === $r->user()->id && $payment->status === 'paid', 404);
+
+        return view('portal.receipt', ['p' => $payment, 'u' => $r->user()]);
+    }
+
+    public function card(Request $r)
+    {
+        $rel = $r->user()->relationships()->where('kind', 'membership')->where('status', 'active')->whereNotNull('member_number')->firstOrFail();
+
+        return view('portal.member-card', ['rel' => $rel, 'u' => $r->user()]);
     }
 }

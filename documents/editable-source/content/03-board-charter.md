@@ -7,7 +7,7 @@ icon: board
 sub: How the Board of Directors governs SAYMHA, how it divides authority with the executive, and how it holds itself to account.
 purpose: This charter explains how the Board of Directors carries out the responsibilities given to it by the Founding Constitution. It sets out what the Board decides, what it delegates, how its meetings run, and how it protects the organisation, its funds and the young people it serves.
 audience: Directors and prospective directors, the National Executive Leadership, advisory structures, funders and partners who wish to understand how SAYMHA is governed.
-related: 2, 4, 5, 18, 7
+related: 2, 5, 7
 ---
 
 ## Why the charter exists
@@ -118,7 +118,7 @@ The Board and the executive work together under a delegation of authority, which
 |---|---|
 | The delivery of approved programmes within the budget. | Any proposed change to the strategy or the annual budget. |
 | The hiring of staff and engagement of facilitators within approved policies. | The appointment of any person to a senior executive post. |
-| Routine procurement within the thresholds in the Financial Management and Procurement Principles. | Any contract or commitment above the approved threshold, or lasting longer than a year. |
+| Routine procurement within the thresholds approved by the Board. | Any contract or commitment above the approved threshold, or lasting longer than a year. |
 | Day-to-day relations with schools and partners. | Any partnership that commits the organisation's name, or any memorandum of understanding. |
 | The handling of ordinary concerns and complaints. | Any serious safeguarding concern, serious complaint or allegation against a senior person. |
 

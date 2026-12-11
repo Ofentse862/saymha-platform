@@ -31,11 +31,20 @@ class ApplicationController extends Controller
         if ($kind !== 'research' && $r->user()->holds($rel)) {
             return redirect('/my-saymha/applications')->with('status', 'You already hold this relationship with SAYMHA.');
         }
-        $app = Application::where('user_id', $r->user()->id)->where('kind', $kind)->whereIn('status', Application::OPEN)->first();
-        if (! $app) {
-            $app = Application::create(['user_id' => $r->user()->id, 'kind' => $kind, 'status' => 'draft', 'data' => []]);
-            $app->log('draft_created', $r->user()->id);
+        if (Application::where('user_id', $r->user()->id)->where('kind', $kind)->where('status', 'declined')->where('decided_at', '>', now()->subDays(30))->exists()
+            && ! Application::where('user_id', $r->user()->id)->where('kind', $kind)->whereIn('status', Application::OPEN)->exists()) {
+            return redirect('/my-saymha/applications')->with('status', 'A decision was made on your last application recently. You may apply again 30 days after that decision.');
         }
+        $app = \Illuminate\Support\Facades\DB::transaction(function () use ($r, $kind) {
+            \App\Models\User::whereKey($r->user()->id)->lockForUpdate()->first();   // two tabs cannot create two drafts
+            $app = Application::where('user_id', $r->user()->id)->where('kind', $kind)->whereIn('status', Application::OPEN)->first();
+            if (! $app) {
+                $app = Application::create(['user_id' => $r->user()->id, 'kind' => $kind, 'status' => 'draft', 'data' => []]);
+                $app->log('draft_created', $r->user()->id);
+            }
+
+            return $app;
+        });
 
         return $app->isEditableByApplicant() ? redirect("/my-saymha/applications/{$app->id}/edit/1") : redirect("/my-saymha/applications/{$app->id}");
     }

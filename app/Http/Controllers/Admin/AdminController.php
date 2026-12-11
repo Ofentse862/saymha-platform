@@ -65,6 +65,9 @@ class AdminController extends Controller
         $d = $r->validate(['status' => 'required|in:active,suspended']);
         abort_if($user->id === $r->user()->id, 422, 'You cannot suspend your own account.');
         $user->forceFill(['status' => $d['status']])->save();
+        if ($d['status'] === 'suspended') {
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+        }
         $this->audit($r, 'user.status', 'user', $user->id, $d);
 
         return back()->with('status', 'Account status updated.');
@@ -74,7 +77,7 @@ class AdminController extends Controller
     {
         abort_unless($r->user()->hasRole('super_admin') || $r->user()->hasRole('content_editor'), 404);
 
-        return view('admin.enquiries', ['items' => Enquiry::latest()->limit(200)->get()]);
+        return view('admin.enquiries', ['items' => Enquiry::latest()->paginate(40)]);
     }
 
     public function enquiryStatus(Request $r, Enquiry $enquiry)
@@ -91,14 +94,33 @@ class AdminController extends Controller
     {
         $this->superOnly($r);
 
-        return view('admin.finance', ['rows' => Payment::latest()->limit(300)->get()]);
+        return view('admin.finance', ['rows' => Payment::latest()->paginate(50)]);
+    }
+
+    /** Finance export. Cells that a spreadsheet would run as a formula are neutralised. */
+    public function financeCsv(Request $r)
+    {
+        $this->superOnly($r);
+        $safe = fn ($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'".$v : (string) $v;
+        DB::table('audit_logs')->insert(['actor_id' => $r->user()->id, 'action' => 'finance.export', 'ip' => $r->ip(), 'created_at' => now()]);
+
+        return response()->streamDownload(function () use ($safe) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Date', 'Payer', 'Purpose', 'Amount (ZAR)', 'Status', 'Reference']);
+            Payment::orderBy('id')->chunk(500, function ($rows) use ($out, $safe) {
+                foreach ($rows as $p) {
+                    fputcsv($out, [$p->created_at->format('Y-m-d'), $safe($p->payer_name ?: ($p->user_id ? 'Account #'.$p->user_id : '')), $p->purpose, number_format($p->amount_cents / 100, 2, '.', ''), $p->status, $p->provider_reference]);
+                }
+            });
+            fclose($out);
+        }, 'saymha-payments-'.now()->format('Ymd').'.csv', ['Content-Type' => 'text/csv']);
     }
 
     public function settings(Request $r)
     {
         $this->superOnly($r);
 
-        return view('admin.settings', ['amounts' => Setting::get('sponsor.amounts', [5000, 10000, 25000, 50000, 100000])]);
+        return view('admin.settings', ['amounts' => Setting::get('sponsor.amounts', [5000, 10000, 25000, 50000, 100000]), 'fee' => \App\Support\Membership::feeRands()]);
     }
 
     public function saveSettings(Request $r)
@@ -114,10 +136,20 @@ class AdminController extends Controller
         return back()->with('status', 'Contribution amounts updated.');
     }
 
+    public function saveMembershipFee(Request $r)
+    {
+        $this->superOnly($r);
+        $d = $r->validate(['fee_rands' => 'required|integer|min:0|max:10000']);
+        Setting::put('membership.fee_cents', $d['fee_rands'] * 100);
+        $this->audit($r, 'settings.membership_fee', 'setting', 0, ['rands' => $d['fee_rands']]);
+
+        return back()->with('status', 'Membership fee updated. It applies to new invoices.');
+    }
+
     public function audit_log(Request $r)
     {
         $this->superOnly($r);
 
-        return view('admin.audit', ['rows' => DB::table('audit_logs')->leftJoin('users', 'users.id', '=', 'audit_logs.actor_id')->select('audit_logs.*', 'users.email as actor_email')->orderByDesc('audit_logs.id')->limit(200)->get()]);
+        return view('admin.audit', ['rows' => DB::table('audit_logs')->leftJoin('users', 'users.id', '=', 'audit_logs.actor_id')->select('audit_logs.*', 'users.email as actor_email')->orderByDesc('audit_logs.id')->paginate(100)]);
     }
 }

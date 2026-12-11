@@ -31,6 +31,7 @@ class PasswordController extends Controller
 
         $status = Password::reset($r->only('email', 'password', 'password_confirmation', 'token'), function ($user, $password) {
             $user->forceFill(['password' => Hash::make($password), 'remember_token' => Str::random(60)])->save();
+            \Illuminate\Support\Facades\DB::table('sessions')->where('user_id', $user->id)->delete();
             event(new PasswordReset($user));
         });
 

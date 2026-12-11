@@ -7,7 +7,7 @@ icon: flag
 sub: The standard of behaviour SAYMHA expects from everyone who acts in its name, in person, in writing and online.
 purpose: This code describes how people connected to SAYMHA are expected to behave, towards young people, towards one another, towards partners and in public. It states what is required, what is forbidden, and what follows when the standard is not met.
 audience: Every director, member, employee, volunteer, facilitator, researcher, chapter member, School Mental Health Advocate and contractor. Each person signs it before taking up a role.
-related: 7, 12, 13, 5, 19, 21
+related: 7, 5, 19
 ---
 
 ## Why a code
@@ -103,7 +103,7 @@ SAYMHA is a youth-led organisation, and it relies on the willingness of young pe
 - Represent SAYMHA accurately. Do not claim a partnership, endorsement or accreditation that has not been agreed in writing.
 - Treat partners as colleagues, and keep the independence to criticise them where the evidence supports it.
 - Use funding for the purposes for which it was given, report on it honestly and never conceal a failure.
-- Make public statements only as the Communications and Safe Messaging Policy allows.
+- Make public statements only as the Board's rules on public communication allow, with safe messaging on suicide, self-harm and abuse, and never in a way that identifies a child.
 - Do not offer or accept bribes or improper inducements. Report any attempt to offer one.
 
 ## Conduct online

@@ -7,7 +7,7 @@ icon: lifebuoy
 sub: What a SAYMHA facilitator, volunteer or staff member does when a young person is in distress, at risk of harm or in danger.
 purpose: This protocol sets out the steps to follow when a young person discloses suicidal thoughts, self-harm, abuse, violence or another crisis during a SAYMHA activity. It exists so that the person who hears the disclosure knows what to do, acts quickly, and stays within the limits of their role.
 audience: Every facilitator, volunteer, employee, chapter member and School Mental Health Advocate, together with school staff who work alongside SAYMHA. It is read before an activity with young people begins.
-related: 7, 9, 13, 14, 12
+related: 7, 9
 ---
 
 ## When this protocol applies

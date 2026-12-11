@@ -67,7 +67,8 @@ class ApplicationWorkflowTest extends TestCase
         $this->actingAs($rev)->post("/admin/applications/{$a->id}/approve", ['note' => 'Welcome.'])->assertRedirect();
 
         $this->assertSame('approved', $a->fresh()->status);
-        $this->assertTrue($applicant->holds('membership'));
+        $this->assertFalse($applicant->holds('membership'));   // approval opens an invoice; payment activates
+        $this->assertSame('awaiting_payment', $applicant->relationships()->where('kind', 'membership')->first()->status);
         $this->assertFalse($applicant->holds('volunteer'));    // separate relationships
         Notification::assertSentTo($applicant, ApplicationUpdate::class);
         $this->assertDatabaseHas('audit_logs', ['action' => 'application.approve', 'subject_id' => $a->id]);

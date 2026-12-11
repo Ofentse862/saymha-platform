@@ -7,7 +7,7 @@ icon: shield
 sub: How SAYMHA protects the children and young people who take part in its work, and what every person acting in its name must do.
 purpose: This policy sets the standard of care that SAYMHA owes to every learner and young person it works with. It explains how the organisation prevents harm, how it recognises and responds to concerns, and how it reports them, so that no child is placed at risk by a programme designed to help them.
 audience: Every director, office-bearer, employee, volunteer, facilitator, chapter member, School Mental Health Advocate, researcher and contractor who acts in SAYMHA's name. Schools, parents, caregivers and partners may read it to understand what they can expect of the organisation.
-related: 8, 6, 12, 13, 9, 15
+related: 8, 6, 9
 ---
 
 ## Policy statement
@@ -111,7 +111,7 @@ Every activity involving children is planned with a written risk assessment, app
 
 ### In schools
 
-- SAYMHA works in a school only with the written agreement of the school, as set out in the School Partnership Framework.
+- SAYMHA works in a school only with the written agreement of the school, as the Board's rules for school partnerships require.
 - A school staff member is present or immediately available during every learner session.
 - No SAYMHA person is alone with a learner out of sight of another adult. Where a learner needs a private word, it takes place in view of others.
 - Session content is age-appropriate, approved in advance and delivered from approved material.
