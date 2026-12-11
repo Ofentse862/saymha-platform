@@ -10,7 +10,7 @@ class PublicController extends Controller
 {
     public function enquire(Request $r, string $kind)
     {
-        abort_unless(in_array($kind, ['contact', 'partnership'], true), 404);
+        abort_unless(in_array($kind, ['contact', 'partnership', 'research'], true), 404);
         if ($r->filled('website')) {      // honeypot: real people never see this field
             return back()->with('status', 'Thank you. Your message has been received.');
         }
@@ -18,9 +18,19 @@ class PublicController extends Controller
             'name' => 'required|max:150', 'email' => 'required|email|max:190', 'organisation' => 'nullable|max:190',
             'subject' => 'nullable|max:190', 'message' => 'required|max:4000',
         ]);
+        if ($kind === 'research') {
+            $r->validate(['organisation' => 'required', 'subject' => 'required']);
+        }
         Enquiry::create($d + ['kind' => $kind]);
 
         return back()->with('status', 'Thank you. Your message has been received and a member of the team will respond.');
+    }
+
+    public function search(Request $r)
+    {
+        $q = mb_substr(trim((string) $r->query('q')), 0, 100);
+
+        return view('search', ['q' => $q] + \App\Support\SiteSearch::run($q));
     }
 
     public function library(Request $r)

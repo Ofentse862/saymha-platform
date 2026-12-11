@@ -38,6 +38,8 @@ class Volunteering
             return false;
         }
         $rel->update(['status' => 'active']);
+        $rel->user->notify(new \App\Notifications\Notice('Your volunteering has been activated', 'The induction and all onboarding requirements are complete. You may now record your contribution hours in My Volunteering.', '/my-saymha/volunteering'));
+        Audit::log('volunteer.activated', null, 'relationship', $rel->id);
 
         return true;
     }

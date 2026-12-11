@@ -74,16 +74,27 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->relationships()->where('kind', $kind)->whereIn('status', ['active', 'onboarding'])->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))->exists();
     }
 
+    /** Does any of this person's roles grant the permission? Permissions are defined in config/permissions.php. */
+    public function hasPermission(string $permission): bool
+    {
+        foreach ($this->loadedRoles() as $role) {
+            $granted = config('permissions.roles.'.$role->key.'.permissions', []);
+            if (in_array('*', $granted, true) || in_array($permission, $granted, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function isLearningAdmin(): bool
     {
-        return $this->hasRole('super_admin') || $this->hasRole('learning_admin');
+        return $this->hasPermission('learning.manage');
     }
 
     /** May this person review applications of the given kind? */
     public function canReview(string $kind): bool
     {
-        $map = ['membership' => 'membership_reviewer', 'volunteer' => 'volunteer_coordinator', 'research' => 'research_editor'];
-
-        return $this->hasRole('super_admin') || ($map[$kind] ?? null) && $this->hasRole($map[$kind]);
+        return $this->hasPermission('review.'.$kind);
     }
 }

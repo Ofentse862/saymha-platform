@@ -74,6 +74,39 @@ class PortalController extends Controller
         return view('portal.volunteering', ['j' => \App\Support\Volunteering::journey($r->user())]);
     }
 
+    public function hours(Request $r)
+    {
+        $u = $r->user();
+
+        return view('portal.hours', [
+            'rows' => \App\Models\VolunteerHour::where('user_id', $u->id)->latest('worked_on')->latest('id')->paginate(25),
+            'approved' => (float) \App\Models\VolunteerHour::where('user_id', $u->id)->where('status', 'approved')->sum('hours'),
+            'pending' => (float) \App\Models\VolunteerHour::where('user_id', $u->id)->where('status', 'pending')->sum('hours'),
+            'active' => $u->holds('volunteer'),
+        ]);
+    }
+
+    /** Only an active volunteer records hours; a coordinator confirms each entry. */
+    public function logHours(Request $r)
+    {
+        $u = $r->user();
+        abort_unless($u->holds('volunteer'), 403, 'Hours are recorded once your volunteering is active.');
+        $d = $r->validate(['worked_on' => 'required|date|before_or_equal:today|after:'.now()->subDays(120)->toDateString(), 'hours' => 'required|numeric|min:0.25|max:12', 'activity' => 'required|string|max:500']);
+        $day = (float) \App\Models\VolunteerHour::where('user_id', $u->id)->where('worked_on', $d['worked_on'])->whereIn('status', ['pending', 'approved'])->sum('hours');
+        abort_if($day + (float) $d['hours'] > 16, 422, 'More than 16 hours cannot be recorded for one day.');
+        \App\Models\VolunteerHour::create($d + ['user_id' => $u->id]);
+
+        return back()->with('status', 'Recorded. A coordinator will confirm it.');
+    }
+
+    public function deleteHours(Request $r, \App\Models\VolunteerHour $hour)
+    {
+        abort_unless($hour->user_id === $r->user()->id && $hour->status === 'pending', 403);
+        $hour->delete();
+
+        return back()->with('status', 'Entry removed.');
+    }
+
     /** Membership is a separate affiliation: a person who has not applied sees an invitation, never a payment request. */
     public function membership(Request $r)
     {
@@ -101,6 +134,8 @@ class PortalController extends Controller
             'enrolments' => Enrolment::with('course:id,title')->where('user_id', $u->id)->get(['course_id', 'status', 'progress', 'score', 'completed_at']),
             'certificates' => \App\Models\Certificate::where('user_id', $u->id)->get(['reference', 'issued_at']),
             'payments' => \App\Models\Payment::where('user_id', $u->id)->get(['purpose', 'amount_cents', 'currency', 'status', 'paid_at', 'provider_reference']),
+            'volunteer_hours' => \App\Models\VolunteerHour::where('user_id', $u->id)->get(['worked_on', 'hours', 'activity', 'status']),
+            'contribution_certificates' => \App\Models\ContributionCertificate::where('user_id', $u->id)->get(['reference', 'hours', 'period_from', 'period_to', 'issued_at']),
         ];
         \Illuminate\Support\Facades\DB::table('audit_logs')->insert(['actor_id' => $u->id, 'action' => 'account.export', 'ip' => $r->ip(), 'created_at' => now()]);
 
@@ -122,6 +157,8 @@ class PortalController extends Controller
                 $a->delete();
             }
             $u->relationships()->delete();
+            \App\Models\VolunteerHour::where('user_id', $u->id)->delete();
+            \App\Models\ContributionCertificate::where('user_id', $u->id)->delete();
             $u->notifications()->delete();
             \App\Models\Payment::where('user_id', $u->id)->update(['payer_name' => null, 'payer_email' => null]);
             $db::table('sessions')->where('user_id', $u->id)->delete();

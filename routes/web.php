@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ApplicationReviewController;
+use App\Http\Controllers\Admin\CourseContentController;
 use App\Http\Controllers\Admin\RecordController;
+use App\Http\Controllers\Admin\VolunteerAdminController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Admin\EnrolmentAdminController;
 use App\Http\Controllers\AuthController;
@@ -78,6 +80,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/pay/{payment}', [PaymentController::class, 'pay']);
     Route::get('/payments/callback', [PaymentController::class, 'callback']);
     Route::get('/my-saymha/learning', [LearningController::class, 'myLearning']);
+    Route::get('/my-saymha/learning/{course:slug}', [LearningController::class, 'course']);
+    Route::get('/my-saymha/learning/{course:slug}/lessons/{lesson}', [LearningController::class, 'lesson'])->whereNumber('lesson');
+    Route::post('/my-saymha/learning/{course:slug}/lessons/{lesson}/complete', [LearningController::class, 'completeLesson'])->whereNumber('lesson')->middleware('throttle:60,1');
+    Route::get('/my-saymha/learning/{course:slug}/quiz', [LearningController::class, 'quiz']);
+    Route::post('/my-saymha/learning/{course:slug}/quiz', [LearningController::class, 'submitQuiz'])->middleware('throttle:20,10');
+    Route::get('/my-saymha/certificates/{reference}', [LearningController::class, 'certificate']);
+    Route::get('/my-saymha/volunteering/hours', [PortalController::class, 'hours']);
+    Route::post('/my-saymha/volunteering/hours', [PortalController::class, 'logHours'])->middleware('throttle:30,10');
+    Route::post('/my-saymha/volunteering/hours/{hour}/delete', [PortalController::class, 'deleteHours']);
     Route::get('/my-saymha/certificates', [LearningController::class, 'myCertificates']);
     Route::get('/apply/{kind}', [ApplicationController::class, 'start'])->where('kind', 'membership|volunteer|research');
     Route::get('/my-saymha/applications', [ApplicationController::class, 'index']);
@@ -96,7 +107,32 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Administration (staff only; per-kind permission checked again in the controller).
 Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'overview']);
+    Route::get('/search', [AdminController::class, 'search'])->middleware('throttle:60,1');
     Route::get('/users', [AdminController::class, 'users']);
+    Route::get('/users.csv', [AdminController::class, 'usersCsv'])->middleware('throttle:10,1');
+    Route::get('/users/{user}', [AdminController::class, 'user'])->whereNumber('user');
+    Route::get('/memberships', [AdminController::class, 'memberships']);
+    Route::post('/payments/{payment}/refund', [AdminController::class, 'refund'])->middleware('throttle:20,1');
+    Route::get('/courses/{course}', [CourseContentController::class, 'show']);
+    Route::post('/courses/{course}/settings', [CourseContentController::class, 'settings']);
+    Route::post('/courses/{course}/lessons', [CourseContentController::class, 'saveLesson']);
+    Route::post('/courses/{course}/lessons/{lesson}', [CourseContentController::class, 'saveLesson']);
+    Route::post('/courses/{course}/lessons/{lesson}/delete', [CourseContentController::class, 'deleteLesson']);
+    Route::post('/courses/{course}/questions', [CourseContentController::class, 'saveQuestion']);
+    Route::post('/courses/{course}/questions/{question}', [CourseContentController::class, 'saveQuestion']);
+    Route::post('/courses/{course}/questions/{question}/delete', [CourseContentController::class, 'deleteQuestion']);
+    Route::get('/volunteers', [VolunteerAdminController::class, 'index']);
+    Route::get('/volunteers.csv', [VolunteerAdminController::class, 'csv'])->middleware('throttle:10,1');
+    Route::get('/volunteers/roles', [VolunteerAdminController::class, 'roles']);
+    Route::get('/volunteers/roles/new', [VolunteerAdminController::class, 'roleForm']);
+    Route::post('/volunteers/roles', [VolunteerAdminController::class, 'roleSave']);
+    Route::get('/volunteers/roles/{role}', [VolunteerAdminController::class, 'roleForm'])->whereNumber('role');
+    Route::post('/volunteers/roles/{role}', [VolunteerAdminController::class, 'roleSave'])->whereNumber('role');
+    Route::get('/volunteers/hours', [VolunteerAdminController::class, 'hours']);
+    Route::post('/volunteers/hours/{hour}/{decision}', [VolunteerAdminController::class, 'decideHours']);
+    Route::post('/volunteers/{relationship}/status', [VolunteerAdminController::class, 'setStatus']);
+    Route::post('/volunteers/{user}/certificate', [VolunteerAdminController::class, 'certificate']);
+    Route::post('/volunteers/certificates/{certificate}/revoke', [VolunteerAdminController::class, 'revokeCertificate']);
     Route::post('/users/{user}/role', [AdminController::class, 'setRole']);
     Route::post('/users/{user}/status', [AdminController::class, 'setStatus']);
     Route::get('/records/{type}', [RecordController::class, 'index']);
@@ -124,6 +160,7 @@ Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(functio
 // Public informational pages (Level 1: no account needed).
 Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
+Route::get('/search', [PublicController::class, 'search'])->middleware('throttle:60,1');
 Route::get('/research-library', [PublicController::class, 'library']);
 Route::post('/sponsor-a-child', [DonationController::class, 'start'])->middleware('throttle:10,10');
 Route::get('/thank-you', [DonationController::class, 'thanks']);
