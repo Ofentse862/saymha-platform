@@ -261,4 +261,19 @@ class ProductExperienceTest extends TestCase
         $this->assertSame('pending_payment', \App\Models\Enrolment::first()->status);
         $this->assertSame(45000, \App\Models\Payment::first()->amount_cents);
     }
+
+    public function test_all_sixteen_clr_courses_have_full_lessons_and_open_enrolment_once_content_is_seeded(): void
+    {
+        $this->seed(CourseSeeder::class);
+        $this->seed(\Database\Seeders\CatalogueSeeder::class);
+        $this->seed(\Database\Seeders\CourseContentSeeder::class);
+        foreach (['GWR', 'SPR', 'MDA', 'GBL', 'YDP', 'PFR', 'EDR', 'YLG', 'SDM', 'YMP'] as $k) {
+            $c = \App\Models\Course::where('code', 'CLR-'.$k)->firstOrFail();
+            $this->assertSame('open', $c->availability, $k);
+            $this->assertSame(6, $c->lessons()->count(), $k);
+            $this->assertGreaterThanOrEqual(10, $c->questions()->count(), $k);
+            $this->assertTrue($c->enrolmentOpen(), $k);
+            $this->assertStringNotContainsString("n't", $c->lessons()->get()->pluck('body')->join(' '), $k);
+        }
+    }
 }

@@ -16,5 +16,5 @@ SAYMHA's website exists to enable participation in the organisation's work: volu
 | Volunteer | Volunteer page, application, induction, My SAYMHA |
 | Researcher or writer | Research, Editorial Office, submission, tracked status |
 | Young leader or practitioner | Fellowships and cohorts, application, tracked status |
-| Learner | Open Learning collections, course, My SAYMHA learning |
+| Learner | Course catalogue, course, My SAYMHA learning |
 | Institution | Partnerships enquiry, chapter interest |

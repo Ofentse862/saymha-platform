@@ -6,7 +6,6 @@ Navigation keeps the four founder-approved groups. Entries marked NEW are added 
 - Our Work: Five strategic pillars (five pages), Programmes (directory with type and status filter, NEW), Chapters (directory, NEW)
 - Learning and Research:
   - The SAYMHA Centre (landing)
-  - Open Learning, two collections (NEW collection pages)
   - Certificate Courses
   - Research and Scholarship, Research Library
   - SAYMHA Editorial Office (NEW) with calls, guidelines and submission

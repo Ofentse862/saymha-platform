@@ -4,7 +4,7 @@ Extend, do not rewrite. New content types reuse the existing `records` table and
 
 1. Foundation: new record types `opportunity`, `cohort`, `publication`; new application kinds `editorial` and `fellowship`; course collection column.
 2. Demonstration data: one command, `php artisan saymha:demo`, refuses to run in production, marks every record as illustrative, shows an "Illustrative record" label on public pages, and can remove what it created.
-3. Public: Opportunities Hub, detail pages, Editorial Office, Fellowships, Open Learning collections, Programmes and Chapters directories, home rails.
+3. Public: Opportunities Hub, detail pages, Editorial Office, Fellowships, Programmes and Chapters directories, home rails.
 4. Application linkage: `/apply/{kind}?opportunity=ID` carries the opportunity into the application and its review screen.
 5. Motion: one small script for reveals, counters, carousels and reading progress; CSS only otherwise; reduced-motion respected.
 6. Portal and admin: dashboard shows new application kinds with status explanations; admin gains the new record types and review permissions.

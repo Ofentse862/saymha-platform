@@ -7,7 +7,7 @@ Branch `product-experience/transformation`, based on `security/comprehensive-har
 - Editorial Office: page, guidelines, process, calls, publication initiatives, `editorial` application kind with tracking.
 - Fellowships and cohorts directory and detail pages, `fellowship` application kind.
 - Chapters directory by province with established and open-to-establish states.
-- Open Learning collection pages and a database-driven certificate catalogue: 16 CLR courses with the founder's codes and prices, search and level filter, outline course pages, enrolment gated until lessons exist (`/enrol/{slug}`).
+- A database-driven certificate catalogue: 16 CLR courses with the founder's codes and prices, search and level filter, course pages, and enrolment. Full lessons and knowledge checks are written for all 16 courses (six lessons each for the ten new ones). Open Learning was removed completely at the founder's instruction.
 - Record-driven programme pages and a dashboard "Needs your attention" panel.
 - Admin: new record types, review queues, permissions.
 - Applicant status explanations and timeline; accessible confirm dialog.

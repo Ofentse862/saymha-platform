@@ -21,7 +21,7 @@ Stage 1 finding, written before any redesign work. Base: branch `product-experie
 | Opportunities | `/opportunities` is a static page that says no call is open. No data model, filters, search, detail pages or application link. |
 | Editorial Office | Does not exist. The only submission type is a research submission with a PDF. No calls, no article, essay or book-chapter types, no tracking of editorial stages. |
 | Fellowships and cohorts | Do not exist. |
-| Open Learning | Page describes two collections in prose but courses are not assigned to them and the catalogue is one flat list. |
+| Open Learning | Described two collections in prose with no courses assigned. Since removed at the founder's instruction. |
 | Programmes | Eight static pages; no status, type, participation requirements or related opportunities. |
 | Chapters | One static page. The chapter record type exists in admin but there is no directory that separates an established chapter from an opportunity to establish one. |
 | Motion | One small script (55 lines): menu and skip link. No reveals, carousels, counters, reading progress or reduced-motion handling beyond browser defaults. |
@@ -33,5 +33,5 @@ Stage 1 finding, written before any redesign work. Base: branch `product-experie
 1. The brief section 2.2 (leadership, governance, institutional information) is superseded by the correction at the end of the brief and by founder rules: no leadership, board, staff or governance content. Not built.
 2. The brief asks for a "Member Login" navigation item and "Opportunities", "Partnerships" and "Support" at top level. The founder rule keeps four navigation groups and forbids the label "Get involved". Opportunities and Partnerships stay under Participation; Support stays under Participation as Sponsor.
 3. Membership fee wording: the R180 amount is not shown on promotional pages. Kept.
-4. Open Learning is described as free. Four of the eight existing courses carry fees (R450 to R650). Not changed; recorded in OUTSTANDING_WORK.md as a founder decision.
+4. Open Learning has been removed, which also resolves the earlier question about its fees.
 5. No helpline section. Kept.
