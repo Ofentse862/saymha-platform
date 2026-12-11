@@ -1,5 +1,5 @@
 @extends('layouts.site')@section('title','Verify a certificate')
 @section('content')<main id="main"><div class="wrap" style="padding:48px 0;max-width:720px"><h1>Verify a certificate</h1>
-@if($c && !$c->revoked_at)<p class="okmsg">This is a genuine SAYMHA certificate.</p><p><b>{{ $c->user->name }}</b> completed <b>{{ $c->course->title }}</b> on {{ $c->issued_at->format('j F Y') }}.</p><p class="small muted">An institutional certificate of SAYMHA. It is not an accredited qualification.</p>
+@if($c && !$c->revoked_at)<p class="okmsg">This is a genuine SAYMHA certificate.</p><p><b>{{ $c->user->first_name }} {{ mb_substr((string) $c->user->surname, 0, 1) }}.</b> completed <b>{{ $c->course->title }}</b> on {{ $c->issued_at->format('j F Y') }}.</p><p class="small muted">Reference {{ $c->reference }}</p><p class="small muted">An institutional certificate of SAYMHA. It is not an accredited qualification.</p>
 @else<p>No valid certificate matches this reference.</p>@endif</div></main>
 @endsection

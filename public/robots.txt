@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /my-saymha
+Disallow: /pay/
+Disallow: /payments/
+Disallow: /auth/
+Disallow: /login
+Disallow: /register

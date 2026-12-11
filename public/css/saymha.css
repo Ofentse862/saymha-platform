@@ -600,3 +600,6 @@ body.auth{background:#fff}
 .docgrid a b{font:700 17px var(--head);color:var(--green)}
 .docgrid a small{display:block;font:400 13px var(--body);color:var(--muted)}
 .legal h2{margin:42px 0 10px;font-size:24px}.legal h2:first-child{margin-top:0}
+/* A photograph slot with no image is hidden rather than shown as an empty green block. */
+.ph:not(:has(img)){display:none}
+.ed2:has(.ph:not(:has(img))),.phead .wrap:has(.ph:not(:has(img))),.hero .wrap:has(.ph:not(:has(img))),.hero2 .wrap:has(.ph:not(:has(img))){grid-template-columns:1fr}

@@ -11,7 +11,11 @@ class PaymentController extends Controller
     public function pay(Request $r, Payment $payment, Paystack $ps)
     {
         abort_unless($payment->user_id === $r->user()->id, 404);
-        abort_unless($payment->status === 'pending', 403);
+        abort_if($payment->status === 'paid', 403);
+        if ($payment->status === 'failed') {
+            // A failed attempt may be retried with a fresh reference.
+            $payment->update(['status' => 'pending', 'provider_reference' => null]);
+        }
         if (! Paystack::enabled()) {
             return back()->with('status', 'Online payment is not available yet. Your place remains reserved.');
         }
@@ -22,7 +26,9 @@ class PaymentController extends Controller
     public function callback(Request $r, Paystack $ps)
     {
         $p = $r->filled('reference') && Paystack::enabled() ? $ps->settle((string) $r->query('reference')) : null;
-        abort_unless($p && $p->user_id === $r->user()->id, 404);
+        if (! $p || $p->user_id !== $r->user()->id) {
+            return redirect('/my-saymha/learning')->with('status', 'We could not confirm that payment yet. If you were charged, it will appear here once Paystack confirms it.');
+        }
 
         return redirect('/my-saymha/learning')->with('status', $p->status === 'paid' ? 'Payment received. Thank you.' : 'Your payment has not been completed.');
     }

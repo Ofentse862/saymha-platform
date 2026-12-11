@@ -44,26 +44,34 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Relationship::class);
     }
 
+    private ?\Illuminate\Support\Collection $roleCache = null;
+
+    /** Roles are read once per request instead of once per check. */
+    private function loadedRoles(): \Illuminate\Support\Collection
+    {
+        return $this->roleCache ??= $this->roles()->get(['roles.id', 'roles.key', 'roles.is_staff']);
+    }
+
     public function hasRole(string $key): bool
     {
-        return $this->roles()->where('key', $key)->exists();
+        return $this->loadedRoles()->contains('key', $key);
     }
 
     public function isStaff(): bool
     {
-        return $this->roles()->where('is_staff', true)->exists();
+        return $this->loadedRoles()->contains('is_staff', true);
     }
 
     /** Active relationship of a kind: membership, volunteer or researcher. */
     public function holds(string $kind): bool
     {
-        return $this->relationships()->where('kind', $kind)->where('status', 'active')->exists();
+        return $this->relationships()->where('kind', $kind)->where('status', 'active')->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))->exists();
     }
 
     /** Active or still onboarding (approved but not yet cleared to start). */
     public function involved(string $kind): bool
     {
-        return $this->relationships()->where('kind', $kind)->whereIn('status', ['active', 'onboarding'])->exists();
+        return $this->relationships()->where('kind', $kind)->whereIn('status', ['active', 'onboarding'])->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))->exists();
     }
 
     public function isLearningAdmin(): bool

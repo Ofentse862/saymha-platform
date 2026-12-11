@@ -65,6 +65,9 @@ class AdminController extends Controller
         $d = $r->validate(['status' => 'required|in:active,suspended']);
         abort_if($user->id === $r->user()->id, 422, 'You cannot suspend your own account.');
         $user->forceFill(['status' => $d['status']])->save();
+        if ($d['status'] === 'suspended') {
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+        }
         $this->audit($r, 'user.status', 'user', $user->id, $d);
 
         return back()->with('status', 'Account status updated.');
