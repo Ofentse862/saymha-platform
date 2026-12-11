@@ -73,3 +73,15 @@ In the server `.env`: `ADMIN_ALLOWED_IPS=<office or home public IP>,<second IP>`
 ## 7. hCaptcha (registration form only)
 
 Create a free account at hCaptcha, add the site `saymha.org.za`, then set `HCAPTCHA_SITE_KEY` and `HCAPTCHA_SECRET` in `.env`. With the keys empty the challenge is off.
+
+## 8. Bot-challenge interstitial (Googlebot and Bingbot)
+
+The application contains no bot-challenge page and never serves one to anyone. Any "checking your browser" or
+CAPTCHA screen shown to crawlers comes from the host layer (commonly Imunify360 or a server WAF on shared cPanel hosting,
+or a CDN if one is put in front). It cannot be changed from the code. Ask the host's support to:
+
+1. Confirm whether Imunify360 (or another WAF) is active on the account and whether its CAPTCHA/"grey list" challenge is enabled.
+2. Add verified search-engine crawlers (Googlebot, Bingbot) to the allowlist, matched by reverse DNS, not by user-agent text alone.
+3. Keep the challenge, if they enable one, to sign-in and form posts, never to ordinary page requests.
+
+Check after the change: Google Search Console > URL Inspection > "Test live URL" on `https://saymha.org.za/` must show the page as fetched, and the rendered HTML must not contain a challenge. Public pages are plain server-rendered HTML and need no JavaScript.

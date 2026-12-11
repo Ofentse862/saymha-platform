@@ -601,8 +601,6 @@ body.auth{background:#fff}
 .docgrid a small{display:block;font:400 13px var(--body);color:var(--muted)}
 .legal h2{margin:42px 0 10px;font-size:24px}.legal h2:first-child{margin-top:0}
 /* A photograph slot with no image is hidden rather than shown as an empty green block. */
-.ph:not(:has(img)){display:none}
-.ed2:has(.ph:not(:has(img))),.phead .wrap:has(.ph:not(:has(img))),.hero .wrap:has(.ph:not(:has(img))),.hero2 .wrap:has(.ph:not(:has(img))){grid-template-columns:1fr}
 /* Header fits at common laptop widths without horizontal scrolling. */
 .hdr .wrap{gap:18px}
 .hdr img.logo{height:52px}
@@ -904,6 +902,7 @@ form[data-quiz] fieldset.wrong{border-color:var(--err,#A8231B)}
 .amt:has(input:checked){background:var(--forest);color:var(--cream);box-shadow:0 0 0 3px var(--orange)}
 .amt:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:3px}
 .amt:has(input[type=number]:focus){background:#fff;color:var(--forest)}
-.ph-gone{display:none}
-.ed2:has(.ph-gone),.ed:has(.ph-gone),.phead .wrap:has(.ph-gone),.pagehero .wrap:has(.ph-gone),.hero .wrap:has(.ph-gone),.hero2 .wrap:has(.ph-gone),.spon-hero .wrap:has(.ph-gone){grid-template-columns:minmax(0,1fr)}
-.ed2:has(.ph-gone)>div,.ed:has(.ph-gone)>div,.hero2 .wrap:has(.ph-gone) .hero-text,.spon-hero .wrap:has(.ph-gone) .spon-text,.pagehero .wrap:has(.ph-gone)>div{max-width:760px}
+/* Photograph slots keep their box when an image is missing or fails, so cards and heroes never collapse. */
+.ph{aspect-ratio:3/2}
+.ph-empty{background:linear-gradient(135deg,#0F3300 0%,#1E5A00 100%)}
+@supports not (aspect-ratio:1){.ph{min-height:220px}}
