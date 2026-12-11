@@ -1,7 +1,7 @@
 @extends('layouts.site')@section('title','Certificate Courses')
 @section('content')
 @php
-$all = \App\Models\Course::where('is_active', true)->whereNull('collection')->orderBy('id')->get();
+$all = \App\Models\Course::where('is_active', true)->orderBy('id')->get();
 $levels = ['Foundation', 'Intermediate', 'Advanced'];
 $lv = in_array(request('level'), $levels, true) ? request('level') : '';
 $q = mb_strtolower(trim((string) request('q')));
@@ -17,7 +17,7 @@ $clr = $rows->filter(fn ($c) => $c->code); $org = $rows->reject(fn ($c) => $c->c
  @if($org->isNotEmpty())<h2 style="margin-top:12px">Foundation courses for volunteers</h2><div class="x-grid" style="margin-top:20px">@foreach($org as $c)@include('hub._course-card', ['c' => $c])@endforeach</div>@endif
  @if($clr->isNotEmpty())<h2 style="margin-top:48px">Centre for Learning and Research certificate courses</h2><div class="x-grid x-rv-group" style="margin-top:20px">@foreach($clr as $c)@include('hub._course-card', ['c' => $c])@endforeach</div>@endif
  @if($rows->isEmpty())<div class="x-empty"><h3>No course matches your search</h3><p>Try fewer words or choose All levels.</p></div>@endif
- <div class="note" id="pathway" style="margin-top:48px"><p><strong>Volunteer Learning Pathway.</strong> New volunteers begin with the Volunteer Induction course, offered at no cost, and complete Safeguarding and Child Protection before undertaking any role that involves children. Free introductory learning is in <a href="/oli">Open Learning</a>.</p></div>
+ <div class="note" id="pathway" style="margin-top:48px"><p><strong>Volunteer Learning Pathway.</strong> New volunteers begin with the Volunteer Induction course, offered at no cost, and complete Safeguarding and Child Protection before undertaking any role that involves children.</p></div>
  <p class="small muted" style="margin-top:20px">Certificates are issued by SAYMHA as institutional certificates; they are not SAQA-accredited qualifications and carry no NQF level. A course marked “Lessons in preparation” is listed with its outline, and enrolment opens when its first lesson is published.</p>
 </div></section></main>
 @endsection

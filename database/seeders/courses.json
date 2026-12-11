@@ -6,7 +6,6 @@
         "fee_cents": 0,
         "summary": "The foundation for every SAYMHA volunteer, introducing the organisation, its mandate and the standards of conduct expected of all who work in its name.",
         "audience": "New SAYMHA volunteers",
-        "collection": null,
         "level": "Foundation",
         "code": null
     },
@@ -17,7 +16,6 @@
         "fee_cents": 45000,
         "summary": "A grounding in how young people experience mental health, and in how adults and peers can respond with understanding and skill.",
         "audience": "Community members, youth workers, volunteers and educators",
-        "collection": null,
         "level": "Foundation",
         "code": "CLR-YML"
     },
@@ -28,7 +26,6 @@
         "fee_cents": 55000,
         "summary": "An introduction to neurodiversity, autism and ADHD, with practical approaches for classrooms, homes and community programmes.",
         "audience": "Educators, school staff, parents, caregivers and youth workers",
-        "collection": null,
         "level": "Foundation",
         "code": "CLR-NDI"
     },
@@ -39,7 +36,6 @@
         "fee_cents": 0,
         "summary": "Essential knowledge for every adult working with young people: safeguarding responsibilities, and the correct response when a concern arises.",
         "audience": "Volunteers, staff, facilitators and partner organisations",
-        "collection": null,
         "level": "Foundation",
         "code": null
     },
@@ -50,7 +46,6 @@
         "fee_cents": 45000,
         "summary": "Principles for engaging young people ethically and with an awareness of trauma, whether facilitating a session, leading a project or collecting research data.",
         "audience": "Facilitators, volunteers, researchers and youth workers",
-        "collection": null,
         "level": "Intermediate",
         "code": "CLR-ETP"
     },
@@ -61,7 +56,6 @@
         "fee_cents": 55000,
         "summary": "Practical competencies for community work, and for designing and facilitating programmes in which young people participate meaningfully.",
         "audience": "Chapter leaders, youth leaders, community organisers and facilitators",
-        "collection": null,
         "level": "Intermediate",
         "code": "CLR-CYP"
     },
@@ -72,7 +66,6 @@
         "fee_cents": 55000,
         "summary": "The fundamentals of planning, delivering and reporting on a project, developed for practitioners building programmes in schools, communities and non-profit organisations.",
         "audience": "Programme coordinators, volunteers, chapter officers and early-career professionals",
-        "collection": null,
         "level": "Intermediate",
         "code": "CLR-PMA"
     },
@@ -83,7 +76,6 @@
         "fee_cents": 65000,
         "summary": "A practical introduction to research design, ethics and academic writing, for those who wish to contribute evidence or apply it with rigour.",
         "audience": "Undergraduate and postgraduate students, emerging researchers and practitioners",
-        "collection": null,
         "level": "Advanced",
         "code": "CLR-RMA"
     }

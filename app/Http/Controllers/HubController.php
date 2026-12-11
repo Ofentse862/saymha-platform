@@ -60,12 +60,6 @@ class HubController extends Controller
         return view('hub.chapters', ['chapters' => $chapters, 'provinces' => ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape']]);
     }
 
-    public function collection(string $slug)
-    {
-        $c = Hub::collections()[$slug] ?? abort(404);
-
-        return view('hub.collection', ['slug' => $slug, 'c' => $c, 'courses' => Course::where('is_active', true)->where('collection', $c['name'])->orderBy('level')->orderBy('slug')->get()]);
-    }
 
     public function programme(string $key)
     {

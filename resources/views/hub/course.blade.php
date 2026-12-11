@@ -2,7 +2,7 @@
 @section('content')
 @php($open = $c->enrolmentOpen())
 <main id="main">
-<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/learning">Learning and Research</a> / <a href="{{ $c->collection ? '/oli/'.\Illuminate\Support\Str::slug($c->collection) : '/courses' }}">{{ $c->collection ? 'Open Learning' : 'Certificate Courses' }}</a> / {{ $c->code ?? $c->title }}</div><div class="x-meta" style="margin-top:18px">@if($c->code)<span class="tag">{{ $c->code }}</span>@endif<span class="tag">{{ $c->level }}</span><span class="x-status x-{{ $open ? 'open' : 'upcoming' }}"><span class="x-dot" aria-hidden="true"></span>{{ $open ? 'Enrolment open' : 'Lessons in preparation' }}</span></div><h1>{{ $c->title }}</h1><p class="lead">{{ $c->summary }}</p></div></div></div>
+<div class="phead"><div class="wrap"><div class="phead-text"><div class="crumb"><a href="/">Home</a> / <a href="/learning">Learning and Research</a> / <a href="/courses">Certificate Courses</a> / {{ $c->code ?? $c->title }}</div><div class="x-meta" style="margin-top:18px">@if($c->code)<span class="tag">{{ $c->code }}</span>@endif<span class="tag">{{ $c->level }}</span><span class="x-status x-{{ $open ? 'open' : 'upcoming' }}"><span class="x-dot" aria-hidden="true"></span>{{ $open ? 'Enrolment open' : 'Lessons in preparation' }}</span></div><h1>{{ $c->title }}</h1><p class="lead">{{ $c->summary }}</p></div></div></div>
 <section class="s" style="padding-top:44px"><div class="wrap"><div class="side-layout right wide"><div class="prose">
  @if($c->objectives)<h2>What you will learn</h2><ul class="ticks">@foreach($c->objectives as $o)<li>{{ $o }}</li>@endforeach</ul>@endif
  <h2 style="margin-top:44px">Who it is for</h2><p>{{ $c->audience }}</p>

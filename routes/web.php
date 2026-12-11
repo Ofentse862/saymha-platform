@@ -167,7 +167,7 @@ Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin'
 Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
 Route::get('/sitemap.xml', function () {
-    $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search', '/opportunities', '/editorial', '/fellowships', '/chapters', '/oli/mind-and-wellbeing', '/oli/neurodiversity-and-inclusion'])->reject(fn ($p) => $p === '/search')
+    $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search', '/opportunities', '/editorial', '/fellowships', '/chapters'])->reject(fn ($p) => $p === '/search')
         ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering', 'chapters', 'opportunities'], true))->map(fn ($n) => '/'.$n))->unique()->values();
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(rtrim((string) config('app.url'), '/').($p === '/' ? '/' : $p)).'</loc></url>')->implode('').'</urlset>';
 
@@ -194,6 +194,5 @@ Route::get('/editorial/{key}', [HubController::class, 'publication']);
 Route::get('/fellowships', [HubController::class, 'fellowships']);
 Route::get('/fellowships/{key}', [HubController::class, 'cohort']);
 Route::get('/chapters', [HubController::class, 'chapters']);
-Route::get('/oli/{slug}', [HubController::class, 'collection']);
 Route::get('/{page}', fn (string $page) => view('pages.'.$page))
-    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|learning|membership|oli|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|youth-participation');
+    ->where('page', 'about|policies|privacy|terms|accessibility|safeguarding|complaints|contact|course|course-1|course-2|course-3|course-4|course-5|course-6|course-7|course-8|courses|learning|membership|participation|partnerships|pillar|pillar-1|pillar-2|pillar-3|pillar-4|pillar-5|prog-1|prog-2|prog-3|prog-4|prog-5|prog-6|prog-7|prog-8|programme|programmes|research|sponsor|youth-participation');

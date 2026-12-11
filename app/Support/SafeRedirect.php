@@ -12,7 +12,7 @@ class SafeRedirect
     public const ALLOWED_SEGMENTS = [
         'my-saymha', 'apply', 'enrol', 'membership', 'volunteer', 'volunteering', 'courses', 'course', 'learning', 'research',
         'research-library', 'sponsor', 'events', 'programmes', 'chapters', 'contact', 'partnerships', 'opportunities',
-        'participation', 'about', 'oli', 'two-factor', 'admin', 'thank-you',
+        'participation', 'about', 'two-factor', 'admin', 'thank-you',
     ];
 
     public static function path(?string $target, string $fallback = '/my-saymha'): string

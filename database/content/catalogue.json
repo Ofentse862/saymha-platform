@@ -14,7 +14,6 @@
    "Prepare a realistic budget and explain each line",
    "Plan reporting, accountability and relationships with funders"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "Understanding funding",
@@ -72,7 +71,6 @@
    "Follow an organisation’s referral and escalation steps without delay",
    "Look after their own wellbeing and know where their role ends"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "Understanding suicide in young people",
@@ -130,7 +128,6 @@
    "Support young people in building safe digital habits",
    "Apply safe messaging principles to an organisation’s own online communication"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "What we know",
@@ -188,7 +185,6 @@
    "Recognise signs that call for professional support",
    "Take account of culture, faith and community in how loss is understood"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "How young people grieve",
@@ -246,7 +242,6 @@
    "Involve young people in design and decisions",
    "Monitor progress and report honestly on results"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "Designing the programme",
@@ -304,7 +299,6 @@
    "Keep a young person and others safe, and know when to call for emergency help",
    "Document and hand over appropriately and look after yourself afterwards"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "Principles of first response",
@@ -362,7 +356,6 @@
    "Use everyday strategies that help young people manage strong feelings",
    "Recognise when difficulties go beyond typical development"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "How emotions develop",
@@ -420,7 +413,6 @@
    "Manage money and risk responsibly",
    "Plan for succession and the growth of the organisation"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "Leading well",
@@ -478,7 +470,6 @@
    "Read and critique research on social conditions and wellbeing",
    "Identify community and policy responses that address causes as well as symptoms"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "The framework",
@@ -536,7 +527,6 @@
    "Plan an advocacy campaign with clear aims and ethical limits",
    "Write a short policy brief for a decision maker"
   ],
-  "collection": null,
   "syllabus": [
    {
     "title": "Policy landscape",
@@ -574,186 +564,6 @@
      {
       "title": "Measuring change",
       "summary": "Telling whether advocacy is working."
-     }
-    ]
-   }
-  ]
- },
- {
-  "code": "OL-MW1",
-  "slug": "ol-mw1",
-  "title": "Understanding Youth Mental Health: A First Course",
-  "fee_cents": 0,
-  "hours": 4,
-  "level": "Open",
-  "audience": "Anyone who wishes to understand youth mental health",
-  "summary": "A short, free introduction to what mental health is, how it develops in young people, and how everyday relationships support it.",
-  "objectives": [
-   "Explain mental health and mental illness in plain terms",
-   "Describe common experiences of young people",
-   "Recognise how family, school and community support wellbeing",
-   "Know where to find qualified support for a young person"
-  ],
-  "collection": "Mind and Wellbeing",
-  "syllabus": [
-   {
-    "title": "What mental health is",
-    "lessons": [
-     {
-      "title": "Mental health and illness",
-      "summary": "Plain definitions and why the difference matters."
-     },
-     {
-      "title": "Growing up",
-      "summary": "How mental health changes from childhood to early adulthood."
-     }
-    ]
-   },
-   {
-    "title": "Support around a young person",
-    "lessons": [
-     {
-      "title": "Relationships that help",
-      "summary": "How family, friends and teachers protect wellbeing."
-     },
-     {
-      "title": "Finding qualified help",
-      "summary": "How to connect a young person with the right service."
-     }
-    ]
-   }
-  ]
- },
- {
-  "code": "OL-MW2",
-  "slug": "ol-mw2",
-  "title": "Everyday Wellbeing for Young People and Families",
-  "fee_cents": 0,
-  "hours": 4,
-  "level": "Open",
-  "audience": "Young people, parents and caregivers",
-  "summary": "A free, practical course on routines and relationships that support wellbeing at home and at school.",
-  "objectives": [
-   "Describe habits that support wellbeing",
-   "Talk about feelings with confidence and respect",
-   "Build routines for sleep, activity and connection",
-   "Plan small steps that a family can keep up"
-  ],
-  "collection": "Mind and Wellbeing",
-  "syllabus": [
-   {
-    "title": "Habits that help",
-    "lessons": [
-     {
-      "title": "Sleep, movement and food",
-      "summary": "What the evidence supports and what is realistic."
-     },
-     {
-      "title": "Time online",
-      "summary": "Balancing connection with rest."
-     }
-    ]
-   },
-   {
-    "title": "Talking and connecting",
-    "lessons": [
-     {
-      "title": "Conversations about feelings",
-      "summary": "Starting and sustaining respectful conversations."
-     },
-     {
-      "title": "Small steps",
-      "summary": "Choosing changes a household can keep."
-     }
-    ]
-   }
-  ]
- },
- {
-  "code": "OL-NI1",
-  "slug": "ol-ni1",
-  "title": "Introduction to Neurodiversity",
-  "fee_cents": 0,
-  "hours": 4,
-  "level": "Open",
-  "audience": "Educators, parents, learners and community members",
-  "summary": "A free introduction to neurodiversity: what the word means, how autism, ADHD and dyslexia are understood, and why inclusion matters.",
-  "objectives": [
-   "Explain neurodiversity and neurodivergence",
-   "Describe autism, ADHD and dyslexia in respectful terms",
-   "Recognise the strengths and challenges that learners may have",
-   "Challenge common myths"
-  ],
-  "collection": "Neurodiversity and Inclusion",
-  "syllabus": [
-   {
-    "title": "Understanding neurodiversity",
-    "lessons": [
-     {
-      "title": "What the word means",
-      "summary": "Origins of the idea and how it is used."
-     },
-     {
-      "title": "Autism, ADHD and dyslexia",
-      "summary": "Respectful, accurate descriptions of each."
-     }
-    ]
-   },
-   {
-    "title": "Strengths and barriers",
-    "lessons": [
-     {
-      "title": "Strengths and challenges",
-      "summary": "What helps neurodivergent learners to take part."
-     },
-     {
-      "title": "Myths and facts",
-      "summary": "Common misunderstandings and the evidence."
-     }
-    ]
-   }
-  ]
- },
- {
-  "code": "OL-NI2",
-  "slug": "ol-ni2",
-  "title": "Inclusive Classrooms: First Steps",
-  "fee_cents": 0,
-  "hours": 4,
-  "level": "Open",
-  "audience": "Teachers, school staff and families",
-  "summary": "A free course of simple adjustments that make classrooms and homes more inclusive for neurodivergent learners.",
-  "objectives": [
-   "Identify barriers in a classroom or home",
-   "Apply simple adjustments to space, routine and communication",
-   "Work with learners and families on what helps",
-   "Plan one change and review whether it worked"
-  ],
-  "collection": "Neurodiversity and Inclusion",
-  "syllabus": [
-   {
-    "title": "Seeing barriers",
-    "lessons": [
-     {
-      "title": "Space, noise and routine",
-      "summary": "How the environment affects learning."
-     },
-     {
-      "title": "Communication",
-      "summary": "Clear instructions and visual supports."
-     }
-    ]
-   },
-   {
-    "title": "Making changes",
-    "lessons": [
-     {
-      "title": "Working with the learner and family",
-      "summary": "Listening first."
-     },
-     {
-      "title": "Plan and review",
-      "summary": "Trying one change and checking its effect."
      }
     ]
    }

@@ -130,12 +130,4 @@ class Hub
         return $kind === 'external' && str_starts_with($u, 'https://') ? $u : null;
     }
 
-    /** Courses grouped under the two Open Learning Collections. */
-    public static function collections(): array
-    {
-        return [
-            'mind-and-wellbeing' => ['name' => 'Mind and Wellbeing', 'photo' => 'oli-mind', 'lead' => 'Self-paced learning that builds understanding of youth mental health and the skills to respond with care.'],
-            'neurodiversity-and-inclusion' => ['name' => 'Neurodiversity and Inclusion', 'photo' => 'oli-neuro', 'lead' => 'Learning that helps educators, families and communities understand neurodivergence and build inclusive classrooms and programmes.'],
-        ];
-    }
 }

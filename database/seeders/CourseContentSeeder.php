@@ -17,7 +17,7 @@ class CourseContentSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (glob(database_path('content/courses/course-*.json')) as $file) {
+        foreach (glob(database_path('content/courses/*.json')) as $file) {
             $slug = basename($file, '.json');
             $course = Course::where('slug', $slug)->first();
             if (! $course) {
@@ -41,7 +41,8 @@ class CourseContentSeeder extends Seeder
             }
             QuizQuestion::where('course_id', $course->id)->where('position', '>', count($data['questions']))->delete();
 
-            $course->update(['passing_mark' => $data['passing_mark'] ?? 70]);
+            // A course whose lessons and questions are loaded is ready to study, so enrolment opens.
+            $course->update(['passing_mark' => $data['passing_mark'] ?? 70, 'availability' => 'open']);
         }
     }
 }

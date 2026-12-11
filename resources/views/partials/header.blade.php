@@ -14,7 +14,6 @@ $menu = [
  ['id' => 'learn', 'label' => 'Learning & Research', 'items' => [
   ['/learning', 'The SAYMHA Centre', 'Learning and Development, Research and Scholarship'],
   ['/courses', 'Certificate Courses', 'Professional courses leading to a SAYMHA certificate'],
-  ['/oli', 'Open Learning', 'Mind and Wellbeing, and Neurodiversity and Inclusion'],
   ['/research', 'Research and Scholarship', 'Library, publications, opportunities and the research network'],
   ['/editorial', 'Editorial Office', 'Calls for contributions and submissions'],
  ]],

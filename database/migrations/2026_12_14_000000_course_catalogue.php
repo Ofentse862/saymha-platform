@@ -11,21 +11,20 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('courses', function (Blueprint $t) {
-            $t->string('collection')->nullable()->after('slug');
-            $t->string('level')->nullable()->after('collection');
+            $t->string('level')->nullable()->after('slug');
             $t->string('code')->nullable()->unique()->after('slug');
             $t->string('availability')->default('open');     // open, or outline while lessons are still being written
             $t->json('objectives')->nullable();
             $t->json('syllabus')->nullable();
         });
         $map = [
-            'course-1' => [null, 'Foundation'], 'course-2' => [null, 'Foundation'], 'course-3' => [null, 'Foundation'],
-            'course-4' => [null, 'Foundation'], 'course-5' => [null, 'Intermediate'], 'course-6' => [null, 'Intermediate'],
-            'course-7' => [null, 'Intermediate'], 'course-8' => [null, 'Advanced'],
+            'course-1' => 'Foundation', 'course-2' => 'Foundation', 'course-3' => 'Foundation',
+            'course-4' => 'Foundation', 'course-5' => 'Intermediate', 'course-6' => 'Intermediate',
+            'course-7' => 'Intermediate', 'course-8' => 'Advanced',
         ];
         $codes = ['course-2' => 'CLR-YML', 'course-3' => 'CLR-NDI', 'course-5' => 'CLR-ETP', 'course-6' => 'CLR-CYP', 'course-7' => 'CLR-PMA', 'course-8' => 'CLR-RMA'];
-        foreach ($map as $slug => [$collection, $level]) {
-            DB::table('courses')->where('slug', $slug)->update(['collection' => $collection, 'level' => $level, 'code' => $codes[$slug] ?? null]);
+        foreach ($map as $slug => $level) {
+            DB::table('courses')->where('slug', $slug)->update(['level' => $level, 'code' => $codes[$slug] ?? null]);
         }
         DB::table('courses')->where('slug', 'course-3')->update(['title' => 'Understanding Neurodiversity: Cognitive Differences, Learning and Inclusion']);
         (new \Database\Seeders\CatalogueSeeder)->run();
@@ -33,6 +32,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('courses', fn (Blueprint $t) => $t->dropColumn(['collection', 'level', 'code', 'availability', 'objectives', 'syllabus']));
+        Schema::table('courses', fn (Blueprint $t) => $t->dropColumn(['level', 'code', 'availability', 'objectives', 'syllabus']));
     }
 };

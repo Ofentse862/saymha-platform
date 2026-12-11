@@ -151,13 +151,19 @@ class ProductExperienceTest extends TestCase
         $this->get('/chapters')->assertSee('Campus Chapter')->assertSee('Established');
     }
 
-    public function test_collections_group_courses_and_unknown_collection_is_404(): void
+    public function test_open_learning_has_been_removed_everywhere(): void
     {
         $this->seed(CourseSeeder::class);
         $this->seed(\Database\Seeders\CatalogueSeeder::class);
-        $this->get('/oli/mind-and-wellbeing')->assertOk()->assertSee('Understanding Youth Mental Health')->assertDontSee('Introduction to Neurodiversity');
-        $this->get('/oli/neurodiversity-and-inclusion')->assertOk()->assertSee('Introduction to Neurodiversity');
-        $this->get('/oli/nothing')->assertNotFound();
+        foreach (['/oli', '/oli/mind-and-wellbeing', '/oli/neurodiversity-and-inclusion'] as $gone) {
+            $this->get($gone)->assertNotFound();
+        }
+        foreach (['/', '/learning', '/courses', '/about', '/sitemap.xml'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            $this->assertStringNotContainsStringIgnoringCase('open learning', $html, $page);
+            $this->assertStringNotContainsString('/oli', $html, $page);
+        }
+        $this->assertSame(0, \App\Models\Course::where('code', 'like', 'OL-%')->count());
     }
 
     public function test_fellowship_directory_and_cohort_page(): void
@@ -193,7 +199,7 @@ class ProductExperienceTest extends TestCase
 
     public function test_sitemap_lists_new_sections_and_every_new_page_has_one_h1(): void
     {
-        $this->get('/sitemap.xml')->assertSee('/opportunities')->assertSee('/editorial')->assertSee('/fellowships')->assertSee('/oli/mind-and-wellbeing');
+        $this->get('/sitemap.xml')->assertSee('/opportunities')->assertSee('/editorial')->assertSee('/fellowships');
         foreach (['/opportunities', '/editorial', '/fellowships', '/chapters'] as $path) {
             $html = $this->get($path)->assertOk()->getContent();
             $this->assertSame(1, substr_count($html, '<h1'), $path);
@@ -254,14 +260,5 @@ class ProductExperienceTest extends TestCase
         $this->actingAs($u)->post('/enrol/clr-gwr')->assertRedirect('/my-saymha/learning');
         $this->assertSame('pending_payment', \App\Models\Enrolment::first()->status);
         $this->assertSame(45000, \App\Models\Payment::first()->amount_cents);
-    }
-
-    public function test_open_learning_collections_hold_only_free_courses(): void
-    {
-        $this->seed(CourseSeeder::class);
-        $this->seed(\Database\Seeders\CatalogueSeeder::class);
-        $this->assertSame(0, \App\Models\Course::whereNotNull('collection')->where('fee_cents', '>', 0)->count());
-        $this->get('/oli/mind-and-wellbeing')->assertSee('OL-MW1')->assertDontSee('CLR-');
-        $this->get('/oli/neurodiversity-and-inclusion')->assertSee('OL-NI1');
     }
 }
