@@ -1,4 +1,4 @@
-@extends('layouts.site')@section('title','Home')
+@extends('layouts.site')@section('title','Youth mental health education, research and practice')
 @section('content')
 
 <main id="main">
@@ -8,7 +8,7 @@
   <p class="lead">SAYMHA is a youth-focused organisation advancing mental health education, research, advocacy, institutional engagement and youth development across South Africa’s schools, universities and communities.</p>
   <div class="actions"><a class="btn primary" href="/volunteer">Volunteer with SAYMHA</a><a class="btn line" href="/pillar">Explore our work</a></div>
  </div>
- <figure class="ph hero-ph" style="aspect-ratio:5/4"><img src="/photos/hero.jpg" alt="Young South Africans learning together in a classroom" loading="lazy"></figure>
+ <figure class="ph hero-ph" style="aspect-ratio:5/4"><img src="/photos/hero.jpg" alt="Young South Africans learning together in a classroom" fetchpriority="high"></figure>
 </div></section>
 
 <section class="quick"><div class="wrap">

@@ -164,7 +164,7 @@ Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middlewa
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
 Route::get('/sitemap.xml', function () {
     $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search'])->reject(fn ($p) => $p === '/search')
-        ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training'], true))->map(fn ($n) => '/'.$n))->unique()->values();
+        ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering'], true))->map(fn ($n) => '/'.$n))->unique()->values();
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(url($p)).'</loc></url>')->implode('').'</urlset>';
 
     return response($xml, 200, ['Content-Type' => 'application/xml']);

@@ -25,7 +25,7 @@ class DropMissingPhotos
         $html = preg_replace_callback('~<figure\b[^>]*>\s*<img\b[^>]*\bsrc="(/(?:photos|img)/[^"?#]+)"[^>]*>\s*(?:<figcaption\b.*?</figcaption>\s*)?</figure>~is', function ($m) {
             $path = public_path(ltrim($m[1], '/'));
 
-            return is_file($path) ? $m[0] : '';
+            return is_file($path) ? $m[0] : '<i class="ph-gone" hidden></i>';
         }, $html);
         $response->setContent($html);
 

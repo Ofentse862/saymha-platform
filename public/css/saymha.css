@@ -139,7 +139,7 @@ table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums
 /* footer */
 .ftr{background:var(--forest);color:#E7E0CD;padding:64px 0 32px;font-size:15.5px}
 .ftr img{height:96px}
-.ftr h4{color:var(--cream);margin-bottom:12px;font-size:15px}
+.ftr .fh{font:700 15px/1.3 var(--head);color:var(--cream);margin:0 0 12px}
 .ftr a{color:#E7E0CD}
 .ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .ftr .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
@@ -367,7 +367,7 @@ body{font-size:18px;line-height:1.65}
 .subnav ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--forest)}
 .subnav li{padding:11px 0;border-bottom:1px solid var(--line)}
 .subnav a{text-decoration:none;color:var(--forest);font-weight:600}
-.subnav h4{margin-bottom:10px}.subnav li.cur a{color:var(--green)}
+.subnav h2{font-size:16px;font-weight:700;margin-bottom:10px}.subnav li.cur a{color:var(--green)}
 .prose h2{margin-bottom:14px}
 .prose p{font-size:18.5px}
 .vm2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
@@ -899,3 +899,11 @@ form[data-quiz] .check:has(input:checked){border-color:var(--green);background:#
 form[data-quiz] .check input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
 form[data-quiz] fieldset.wrong{border-color:var(--err,#A8231B)}
 .quizbar .progress span{transition:width .4s ease;animation:none}
+
+/* ---- sponsor amounts, focus ---- */
+.amt:has(input:checked){background:var(--forest);color:var(--cream);box-shadow:0 0 0 3px var(--orange)}
+.amt:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:3px}
+.amt:has(input[type=number]:focus){background:#fff;color:var(--forest)}
+.ph-gone{display:none}
+.ed2:has(.ph-gone),.ed:has(.ph-gone),.phead .wrap:has(.ph-gone),.pagehero .wrap:has(.ph-gone),.hero .wrap:has(.ph-gone),.hero2 .wrap:has(.ph-gone),.spon-hero .wrap:has(.ph-gone){grid-template-columns:minmax(0,1fr)}
+.ed2:has(.ph-gone)>div,.ed:has(.ph-gone)>div,.hero2 .wrap:has(.ph-gone) .hero-text,.spon-hero .wrap:has(.ph-gone) .spon-text,.pagehero .wrap:has(.ph-gone)>div{max-width:760px}
