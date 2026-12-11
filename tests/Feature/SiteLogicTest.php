@@ -65,4 +65,30 @@ class SiteLogicTest extends TestCase
         $this->get('/no-such-page')->assertNotFound()->assertSee('Page not found');
         $this->assertStringContainsString('Disallow: /admin', file_get_contents(public_path('robots.txt')));
     }
+
+    public function test_person_can_download_their_data_and_delete_their_account(): void
+    {
+        $u = $this->member(['first_name' => 'Thandi', 'surname' => 'Nkosi', 'name' => 'Thandi Nkosi', 'email' => 'thandi@example.test', 'password' => 'a-long-password-1']);
+        $this->actingAs($u)->get('/my-saymha/settings/export')->assertOk()->assertHeader('content-type', 'application/json');
+        $this->assertStringContainsString('thandi@example.test', $this->actingAs($u)->get('/my-saymha/settings/export')->streamedContent());
+
+        $this->actingAs($u)->post('/my-saymha/settings/delete', ['current_password' => 'a-long-password-1', 'confirm' => 'no'])->assertSessionHasErrors('confirm');
+        $this->post('/my-saymha/settings/delete', ['current_password' => 'a-long-password-1', 'confirm' => 'DELETE'])->assertRedirect('/');
+        $u->refresh();
+        $this->assertSame('closed', $u->status);
+        $this->assertNull($u->first_name);
+        $this->assertStringNotContainsString('thandi', $u->email);
+    }
+
+    public function test_only_super_admin_exports_finance_and_formulas_are_neutralised(): void
+    {
+        $this->seed(\Database\Seeders\RoleSeeder::class);
+        $sa = $this->member();
+        $sa->roles()->attach(\App\Models\Role::where('key', 'super_admin')->first()->id);
+        Payment::create(['purpose' => 'sponsorship', 'amount_cents' => 5000, 'status' => 'paid', 'payer_name' => '=HYPERLINK("x")', 'payer_email' => 'a@b.test']);
+        config(['saymha.require_staff_2fa' => false]);
+        $csv = $this->actingAs($sa)->get('/admin/finance.csv')->assertOk()->streamedContent();
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+        $this->actingAs($this->member())->get('/admin/finance.csv')->assertNotFound();
+    }
 }

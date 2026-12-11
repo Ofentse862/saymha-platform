@@ -66,4 +66,50 @@ class PortalController extends Controller
     {
         return view('portal.research', ['subs' => Application::where('user_id', $r->user()->id)->where('kind', 'research')->latest()->get()]);
     }
+
+    /** POPIA right of access: everything held about the signed-in person, as one file. */
+    public function export(Request $r)
+    {
+        $u = $r->user();
+        $payload = [
+            'exported_at' => now()->toIso8601String(),
+            'account' => $u->only(['name', 'first_name', 'surname', 'email', 'mobile', 'created_at', 'terms_accepted_at', 'last_login_at']),
+            'relationships' => $u->relationships()->get(['kind', 'category', 'status', 'approved_at', 'expires_at']),
+            'applications' => Application::where('user_id', $u->id)->get(['reference', 'kind', 'category', 'status', 'data', 'submitted_at', 'decided_at']),
+            'enrolments' => Enrolment::with('course:id,title')->where('user_id', $u->id)->get(['course_id', 'status', 'progress', 'score', 'completed_at']),
+            'certificates' => \App\Models\Certificate::where('user_id', $u->id)->get(['reference', 'issued_at']),
+            'payments' => \App\Models\Payment::where('user_id', $u->id)->get(['purpose', 'amount_cents', 'currency', 'status', 'paid_at', 'provider_reference']),
+        ];
+        \Illuminate\Support\Facades\DB::table('audit_logs')->insert(['actor_id' => $u->id, 'action' => 'account.export', 'ip' => $r->ip(), 'created_at' => now()]);
+
+        return response()->streamDownload(fn () => print(json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)), 'my-saymha-data.json', ['Content-Type' => 'application/json']);
+    }
+
+    /** POPIA right to deletion. Personal details and uploads go; payment and certificate references stay, without identity. */
+    public function deleteAccount(Request $r)
+    {
+        $u = $r->user();
+        abort_if($u->isStaff(), 403, 'Staff accounts are closed by a super administrator.');
+        $r->validate(['current_password' => 'required|current_password', 'confirm' => 'required|in:DELETE']);
+        $db = \Illuminate\Support\Facades\DB::class;
+
+        $db::transaction(function () use ($u, $r, $db) {
+            foreach (Application::where('user_id', $u->id)->get() as $a) {
+                \Illuminate\Support\Facades\Storage::disk('local')->deleteDirectory('applications/'.$a->id);
+                $a->events()->delete();
+                $a->delete();
+            }
+            $u->relationships()->delete();
+            $u->notifications()->delete();
+            \App\Models\Payment::where('user_id', $u->id)->update(['payer_name' => null, 'payer_email' => null]);
+            $db::table('sessions')->where('user_id', $u->id)->delete();
+            $u->forceFill(['name' => 'Deleted account', 'first_name' => null, 'surname' => null, 'mobile' => null, 'google_id' => null, 'email' => 'deleted-'.$u->id.'@invalid.example', 'password' => \Illuminate\Support\Str::random(40), 'remember_token' => null, 'status' => 'closed'])->save();
+            $db::table('audit_logs')->insert(['actor_id' => null, 'action' => 'account.deleted', 'subject_type' => 'user', 'subject_id' => $u->id, 'ip' => $r->ip(), 'created_at' => now()]);
+        });
+        Auth::logout();
+        $r->session()->invalidate();
+        $r->session()->regenerateToken();
+
+        return redirect('/')->with('status', 'Your account and personal details have been deleted.');
+    }
 }

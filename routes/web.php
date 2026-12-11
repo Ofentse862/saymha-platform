@@ -66,6 +66,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/my-saymha/settings', [PortalController::class, 'settings']);
     Route::post('/my-saymha/settings/password', [PortalController::class, 'changePassword']);
     Route::post('/my-saymha/settings/sign-out-others', [PortalController::class, 'signOutOthers']);
+    Route::get('/my-saymha/settings/export', [PortalController::class, 'export'])->middleware('throttle:5,10');
+    Route::post('/my-saymha/settings/delete', [PortalController::class, 'deleteAccount'])->middleware('throttle:5,10');
     Route::get('/my-saymha/membership', [PortalController::class, 'relationship'])->defaults('kind', 'membership');
     Route::get('/my-saymha/volunteering', [PortalController::class, 'relationship'])->defaults('kind', 'volunteer');
     Route::get('/my-saymha/research', [PortalController::class, 'research']);
@@ -101,6 +103,7 @@ Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(functio
     Route::get('/enquiries', [AdminController::class, 'enquiries']);
     Route::post('/enquiries/{enquiry}', [AdminController::class, 'enquiryStatus']);
     Route::get('/finance', [AdminController::class, 'finance']);
+    Route::get('/finance.csv', [AdminController::class, 'financeCsv'])->middleware('throttle:10,1');
     Route::get('/settings', [AdminController::class, 'settings']);
     Route::post('/settings', [AdminController::class, 'saveSettings']);
     Route::get('/audit', [AdminController::class, 'audit_log']);

@@ -17,7 +17,7 @@ class EnrolmentAdminController extends Controller
     {
         abort_unless($r->user()->isLearningAdmin(), 404);
 
-        return view('admin.enrolments', ['rows' => Enrolment::with('user', 'course', 'certificate')->latest()->get(), 'courses' => Course::orderBy('id')->get()]);
+        return view('admin.enrolments', ['rows' => Enrolment::with('user', 'course', 'certificate')->latest()->paginate(50), 'courses' => Course::orderBy('id')->get()]);
     }
 
     /** Record an assessment result. Issues a certificate only when the passing mark is met. */

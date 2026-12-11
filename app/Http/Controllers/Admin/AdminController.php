@@ -77,7 +77,7 @@ class AdminController extends Controller
     {
         abort_unless($r->user()->hasRole('super_admin') || $r->user()->hasRole('content_editor'), 404);
 
-        return view('admin.enquiries', ['items' => Enquiry::latest()->limit(200)->get()]);
+        return view('admin.enquiries', ['items' => Enquiry::latest()->paginate(40)]);
     }
 
     public function enquiryStatus(Request $r, Enquiry $enquiry)
@@ -94,7 +94,26 @@ class AdminController extends Controller
     {
         $this->superOnly($r);
 
-        return view('admin.finance', ['rows' => Payment::latest()->limit(300)->get()]);
+        return view('admin.finance', ['rows' => Payment::latest()->paginate(50)]);
+    }
+
+    /** Finance export. Cells that a spreadsheet would run as a formula are neutralised. */
+    public function financeCsv(Request $r)
+    {
+        $this->superOnly($r);
+        $safe = fn ($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'".$v : (string) $v;
+        DB::table('audit_logs')->insert(['actor_id' => $r->user()->id, 'action' => 'finance.export', 'ip' => $r->ip(), 'created_at' => now()]);
+
+        return response()->streamDownload(function () use ($safe) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Date', 'Payer', 'Purpose', 'Amount (ZAR)', 'Status', 'Reference']);
+            Payment::orderBy('id')->chunk(500, function ($rows) use ($out, $safe) {
+                foreach ($rows as $p) {
+                    fputcsv($out, [$p->created_at->format('Y-m-d'), $safe($p->payer_name ?: ($p->user_id ? 'Account #'.$p->user_id : '')), $p->purpose, number_format($p->amount_cents / 100, 2, '.', ''), $p->status, $p->provider_reference]);
+                }
+            });
+            fclose($out);
+        }, 'saymha-payments-'.now()->format('Ymd').'.csv', ['Content-Type' => 'text/csv']);
     }
 
     public function settings(Request $r)
@@ -121,6 +140,6 @@ class AdminController extends Controller
     {
         $this->superOnly($r);
 
-        return view('admin.audit', ['rows' => DB::table('audit_logs')->leftJoin('users', 'users.id', '=', 'audit_logs.actor_id')->select('audit_logs.*', 'users.email as actor_email')->orderByDesc('audit_logs.id')->limit(200)->get()]);
+        return view('admin.audit', ['rows' => DB::table('audit_logs')->leftJoin('users', 'users.id', '=', 'audit_logs.actor_id')->select('audit_logs.*', 'users.email as actor_email')->orderByDesc('audit_logs.id')->paginate(100)]);
     }
 }

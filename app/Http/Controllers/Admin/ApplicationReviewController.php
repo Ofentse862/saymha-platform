@@ -32,7 +32,7 @@ class ApplicationReviewController extends Controller
             $q->where('status', $r->query('status'));
         }
 
-        return view('admin.applications', ['apps' => $q->get()]);
+        return view('admin.applications', ['apps' => $q->paginate(40)->withQueryString()]);
     }
 
     public function show(Request $r, Application $application)
