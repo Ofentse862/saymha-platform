@@ -66,4 +66,12 @@ class HubController extends Controller
 
         return view('hub.collection', ['slug' => $slug, 'c' => $c, 'courses' => Course::where('is_active', true)->where('collection', $c['name'])->orderBy('level')->orderBy('slug')->get()]);
     }
+
+    public function programme(string $key)
+    {
+        $p = Hub::find('programme', $key);
+        $related = Hub::published('opportunity')->filter(fn ($o) => mb_strtolower($o->data['programme'] ?? '') === mb_strtolower($p->title) && Hub::status($o) !== 'Archived')->values();
+
+        return view('hub.programme', ['p' => $p, 'related' => $related]);
+    }
 }

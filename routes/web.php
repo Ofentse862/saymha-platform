@@ -185,6 +185,7 @@ Route::get('/volunteer/opportunities', fn () => view('pages.volunteer-opportunit
 Route::get('/volunteer/training', fn () => view('pages.volunteer-training'));
 Route::get('/opportunities', [HubController::class, 'opportunities']);
 Route::get('/opportunities/{key}', [HubController::class, 'opportunity']);
+Route::get('/programmes/{key}', [HubController::class, 'programme']);
 Route::get('/editorial', [HubController::class, 'editorial']);
 Route::get('/editorial/{key}', [HubController::class, 'publication']);
 Route::get('/fellowships', [HubController::class, 'fellowships']);

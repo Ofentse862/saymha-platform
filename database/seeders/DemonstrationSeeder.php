@@ -31,6 +31,13 @@ class DemonstrationSeeder extends Seeder
         foreach ($this->publications() as $p) {
             $this->record('publication', $p['title'], $p['d']);
         }
+        foreach ([
+            ['School Mental Health Advocates', ['nature' => 'Ongoing programme', 'programme_status' => 'Open for participation', 'summary' => 'Trains learners to support mental health awareness in their own schools.', 'objectives' => "Build peer-led awareness in participating schools.\n\nGive learners a structured, supervised role.", 'target_population' => 'Learners in participating schools, nominated by the school.', 'activities' => 'Training sessions, a school awareness activity and a closing reflection.', 'participation' => 'Guardian consent and school nomination.']],
+            ['Inclusive Classroom Practice Campaign', ['nature' => 'Campaign', 'programme_status' => 'Ongoing', 'summary' => 'A public campaign on small classroom adjustments that help neurodivergent learners.', 'objectives' => 'Make simple, evidence-informed adjustments widely known.', 'target_population' => 'Teachers, school staff and families.', 'activities' => 'Short guides, workshops and a shared resource page.', 'participation' => 'Open to all; no registration needed.']],
+            ['Learner Mental Health Summit 2025', ['nature' => 'Project', 'programme_status' => 'Completed', 'summary' => 'An illustrative record of a completed summit, kept to show how finished initiatives appear.', 'objectives' => 'Not applicable to this record.']],
+        ] as [$t, $d]) {
+            $this->record('programme', $t, $d);
+        }
         $this->record('chapter', 'Illustrative University Chapter', ['province' => 'Western Cape', 'summary' => 'An illustrative university chapter used to show how an established chapter appears in the directory.', 'coverage' => 'One university campus and its surrounding community', 'activities' => 'Monthly awareness sessions, a peer-led reading group and volunteer induction days.']);
         $this->accounts($password ?? bin2hex(random_bytes(8)));
     }

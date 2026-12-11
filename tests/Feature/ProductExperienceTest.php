@@ -199,4 +199,22 @@ class ProductExperienceTest extends TestCase
             $this->assertStringNotContainsString('Lorem', $html);
         }
     }
+
+    public function test_programme_directory_detail_and_related_opportunities(): void
+    {
+        $p = Record::create(['type' => 'programme', 'title' => 'Test Programme', 'status' => 'published', 'data' => ['nature' => 'Campaign', 'programme_status' => 'Ongoing', 'summary' => 'About it.', 'activities' => 'Things done.']]);
+        $this->opp(['programme' => 'Test Programme'], 'Linked call');
+        $this->get('/programmes')->assertSee('Test Programme');
+        $this->get(Hub::url($p))->assertOk()->assertSee('Things done.')->assertSee('Linked call');
+        Record::create(['type' => 'programme', 'title' => 'Hidden', 'status' => 'draft', 'data' => []]);
+        $this->get('/programmes/'.(Record::where('title', 'Hidden')->first()->id))->assertNotFound();
+    }
+
+    public function test_dashboard_lists_what_needs_attention(): void
+    {
+        $u = User::factory()->create();
+        $this->actingAs($u)->get('/my-saymha')->assertSee('Nothing is waiting on you');
+        Application::create(['user_id' => $u->id, 'kind' => 'fellowship', 'status' => 'info_required', 'reference' => 'SAY-F-9', 'data' => []]);
+        $this->actingAs($u)->get('/my-saymha')->assertSee('Fellowship and cohort')->assertSee('needs more from you');
+    }
 }
