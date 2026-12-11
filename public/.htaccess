@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # One canonical address: https://saymha.org.za. HTTP and www are redirected in a single 301 hop.
+    # The ACME path is left alone so certificate renewal (AutoSSL) keeps working.
+    RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|pki-validation)/
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://saymha.org.za%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

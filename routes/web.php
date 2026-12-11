@@ -35,9 +35,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [PasswordController::class, 'form'])->name('password.reset');
     Route::post('/reset-password', [PasswordController::class, 'update'])->name('password.update');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:30,1');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:60,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:8,10');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:30,60');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
@@ -107,7 +107,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 // Administration (staff only; per-kind permission checked again in the controller).
-Route::middleware(['auth', 'verified', 'staff'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'overview']);
     Route::get('/search', [AdminController::class, 'search'])->middleware('throttle:60,1');
     Route::get('/users', [AdminController::class, 'users']);

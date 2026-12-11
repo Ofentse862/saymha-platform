@@ -36,7 +36,7 @@ class FormalSiteTest extends TestCase
 
     public function test_registration_is_rate_limited(): void
     {
-        for ($i = 0; $i < 8; $i++) {
+        for ($i = 0; $i < 30; $i++) {
             $this->post('/register', []);
         }
         $this->post('/register', [])->assertStatus(429);

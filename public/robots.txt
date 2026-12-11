@@ -7,4 +7,4 @@ Disallow: /auth/
 Disallow: /login
 Disallow: /register
 
-Sitemap: https://www.saymha.org.za/sitemap.xml
+Sitemap: https://saymha.org.za/sitemap.xml
