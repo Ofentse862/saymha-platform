@@ -79,6 +79,8 @@ class Learning
     public static function submitQuiz(Enrolment $e, array $answers): array
     {
         abort_unless($e->status === 'active' && self::lessonsComplete($e), 403);
+        return DB::transaction(function () use ($e, $answers) {
+        Enrolment::whereKey($e->id)->lockForUpdate()->first();   // concurrent submissions cannot beat the daily limit
         $today = QuizAttempt::where('enrolment_id', $e->id)->where('created_at', '>=', now()->startOfDay())->count();
         abort_if($today >= max(1, (int) $e->course->max_attempts_per_day), 429, 'The daily limit of attempts has been reached. Please return tomorrow.');
 
@@ -96,13 +98,18 @@ class Learning
         }
         $score = $qs->count() ? (int) round($right / $qs->count() * 100) : 0;
         $passed = $qs->count() > 0 && $score >= $e->course->passing_mark;
-        QuizAttempt::create(['enrolment_id' => $e->id, 'score' => $score, 'passed' => $passed, 'answers' => $answers]);
+        $kept = [];
+        foreach ($qs as $q) {
+            $kept[$q->id] = array_values(array_map('intval', array_filter((array) ($answers[$q->id] ?? []), 'is_numeric')));
+        }
+        QuizAttempt::create(['enrolment_id' => $e->id, 'score' => $score, 'passed' => $passed, 'answers' => $kept]);
         $e->update(['score' => max((int) $e->score, $score)]);
         if ($passed) {
             self::finish($e, $score);
         }
 
         return compact('score', 'passed', 'wrong');
+        });
     }
 
     /** Mark the enrolment complete, issue the certificate once, and clear the volunteer induction step. */
@@ -110,6 +117,7 @@ class Learning
     {
         $e->loadMissing('course', 'user');
         DB::transaction(function () use ($e, $score) {
+            Enrolment::whereKey($e->id)->lockForUpdate()->first();
             $e->fill(['status' => 'completed', 'progress' => 100, 'score' => max((int) $e->score, $score), 'completed_at' => now()])->save();
             Certificate::firstOrCreate(['enrolment_id' => $e->id], [
                 'user_id' => $e->user_id, 'course_id' => $e->course_id,

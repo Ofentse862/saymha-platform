@@ -84,6 +84,9 @@ class ApplicationController extends Controller
             if ($type === 'file') {
                 if ($r->hasFile($name)) {
                     $r->validate([$name => ['file', 'mimes:pdf', 'max:5120']]);
+                    if (! empty($data[$name]) && str_starts_with((string) $data[$name], 'applications/'.$a->id.'/')) {
+                        Storage::disk('local')->delete($data[$name]);
+                    }
                     $path = $r->file($name)->storeAs('applications/'.$a->id, Str::random(24).'.pdf', 'local');
                     $data[$name] = $path;
                 }

@@ -47,7 +47,9 @@ class Paystack
         if (! $p) {
             return null;
         }
-        if ($p->status === 'paid') {
+        // Only an open payment can be settled. A paid or refunded payment is final, so a replayed
+        // callback or webhook for an old reference cannot turn a refunded payment back into a paid one.
+        if (! in_array($p->status, ['pending', 'failed'], true)) {
             return $p;
         }
         // Serialise concurrent settlement (webhook and callback arriving together).
@@ -68,6 +70,10 @@ class Paystack
         $d = $res->json('data') ?? [];
         if ($res->ok() && ($d['status'] ?? null) === 'success' && (int) ($d['amount'] ?? -1) === $p->amount_cents && strtoupper($d['currency'] ?? '') === $p->currency) {
             DB::transaction(function () use ($p) {
+                $p = Payment::lockForUpdate()->find($p->id);
+                if (! in_array($p->status, ['pending', 'failed'], true)) {
+                    return;
+                }
                 $p->update(['status' => 'paid', 'paid_at' => now()]);
                 if ($p->purpose === 'membership') {
                     \App\Support\Membership::activate($p);

@@ -233,6 +233,10 @@ class AdminController extends Controller
     {
         $this->need($r, 'finance.refund');
         $d = $r->validate(['amount_rands' => 'nullable|numeric|min:1|max:100000', 'manual' => 'nullable|boolean', 'note' => 'required|string|max:300']);
+        $lock = \Illuminate\Support\Facades\Cache::lock('refund:'.$payment->id, 60);
+        abort_unless($lock->get(), 429, 'Another refund for this payment is in progress.');
+        try {
+        $payment->refresh();
         abort_unless($payment->status === 'paid', 422, 'Only a paid payment can be refunded.');
         $cents = isset($d['amount_rands']) ? (int) round($d['amount_rands'] * 100) : $payment->amount_cents - $payment->refunded_cents;
         abort_if($cents < 100 || $cents > $payment->amount_cents - $payment->refunded_cents, 422, 'The refund exceeds what remains refundable.');
@@ -241,6 +245,9 @@ class AdminController extends Controller
             abort_unless($ps->refund($payment, $cents), 502, 'Paystack did not accept the refund. Nothing has been changed.');
         }
         \App\Support\Refunds::record($payment, $cents, $r->user()->id, $d['note']);
+        } finally {
+            $lock->release();
+        }
 
         return back()->with('status', 'Refund recorded.');
     }

@@ -13,7 +13,7 @@ class PaymentController extends Controller
     public function pay(Request $r, Payment $payment, Paystack $ps)
     {
         abort_unless($payment->user_id === $r->user()->id, 404);
-        abort_if($payment->status === 'paid', 403);
+        abort_unless(in_array($payment->status, ['pending', 'failed'], true), 403);
         if ($payment->status === 'failed') {
             // A failed attempt may be retried with a fresh reference.
             $payment->update(['status' => 'pending', 'provider_reference' => null]);
@@ -60,8 +60,14 @@ class PaymentController extends Controller
             $conclusive = ($ps->settle($ref)?->status ?? 'pending') !== 'pending';
         } elseif ($event === 'refund.processed' && $ref) {
             $p = Payment::where('provider_reference', $ref)->first();
-            if ($p && in_array($p->status, ['paid'], true)) {
-                Refunds::record($p, (int) $r->json('data.amount', $p->amount_cents - $p->refunded_cents), null, 'Refund confirmed by Paystack');
+            if ($p && $p->status === 'paid') {
+                // A refund started from this platform is already recorded when Paystack confirms it. The
+                // confirmation therefore only adds what the record does not yet show, never the full amount again.
+                $confirmed = (int) $r->json('data.amount', $p->amount_cents - $p->refunded_cents);
+                $shortfall = $confirmed - (int) $p->refunded_cents;
+                if ($shortfall > 0) {
+                    Refunds::record($p, $shortfall, null, 'Refund confirmed by Paystack');
+                }
             }
         }
         if ($conclusive) {
