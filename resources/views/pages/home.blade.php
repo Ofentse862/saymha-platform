@@ -1,4 +1,4 @@
-@extends('layouts.site')@section('title','Youth mental health education, research and practice')
+@extends('layouts.site')@section('title','SAYMHA: Youth Mental Health Education and Research in South Africa')@section('description','SAYMHA, the South African Youth Mental Health Association, advances youth mental health and neurodivergence inclusion through school programmes, certificate courses, research and advocacy across South Africa.')
 @section('content')
 
 <main id="main">

@@ -164,9 +164,18 @@ Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin'
 Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
 Route::get('/sitemap.xml', function () {
-    $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search'])->reject(fn ($p) => $p === '/search')
-        ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering'], true))->map(fn ($n) => '/'.$n))->unique()->values();
-    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(rtrim((string) config('app.url'), '/').($p === '/' ? '/' : $p)).'</loc></url>')->implode('').'</urlset>';
+    $base = rtrim((string) config('app.url'), '/');
+    // lastmod comes from each page template's modification time; /events and /research-library are database-driven and carry none.
+    $viewMtime = fn (string $name) => @filemtime(resource_path('views/pages/'.$name.'.blade.php')) ?: null;
+    $entries = collect(['/' => 'home', '/volunteer' => 'volunteer', '/volunteer/opportunities' => 'volunteer-opportunities', '/volunteer/training' => 'volunteer-training', '/events' => null, '/research-library' => null])
+        ->map(fn ($view) => $view ? $viewMtime($view) : null);
+    collect(File::files(resource_path('views/pages')))
+        ->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))
+        ->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering'], true))
+        ->sort()->each(fn ($n) => $entries->put('/'.$n, $viewMtime($n)));
+    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        .$entries->map(fn ($mtime, $p) => '<url><loc>'.e($base.($p === '/' ? '/' : $p)).'</loc>'.($mtime ? '<lastmod>'.gmdate('Y-m-d', $mtime).'</lastmod>' : '').'</url>')->implode('')
+        .'</urlset>';
 
     return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
 });

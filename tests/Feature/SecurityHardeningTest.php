@@ -47,7 +47,9 @@ class SecurityHardeningTest extends TestCase
         preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $m);
         $data = json_decode($m[1] ?? '', true);
         $this->assertSame('https://schema.org', $data['@context'] ?? null);
-        $this->assertSame('Organization', $data['@type'] ?? null);
+        $types = array_column($data['@graph'] ?? [], '@type');
+        $this->assertContains('NGO', $types);
+        $this->assertContains('WebSite', $types);
     }
 
     public function test_login_is_locked_per_account_across_addresses(): void
