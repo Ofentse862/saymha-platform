@@ -20,6 +20,7 @@ class PaymentReceived extends Notification
         return match ($this->payment->purpose) {
             'membership' => 'SAYMHA annual membership',
             'course' => 'SAYMHA certificate course',
+            'essay' => 'SAYMHA Youth Mental Health Essay Competition entry',
             default => 'SAYMHA contribution',
         };
     }

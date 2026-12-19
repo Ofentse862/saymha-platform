@@ -35,12 +35,12 @@ class SecurityHeaders
             "img-src 'self' data:",
             "font-src 'self'",
             "connect-src 'self'".($captcha ? ' https://hcaptcha.com https://*.hcaptcha.com' : ''),
-            "frame-src 'self'".($captcha ? ' https://hcaptcha.com https://*.hcaptcha.com' : ''),
+            "frame-src 'self'".($request->is('opportunities/volunteer') ? ' https://docs.google.com' : '').($captcha ? ' https://hcaptcha.com https://*.hcaptcha.com' : ''),
             "worker-src 'self'",
             "manifest-src 'self'",
             "object-src 'none'",
             "base-uri 'self'",
-            "form-action 'self'",
+            "form-action 'self'".($request->is('apply/essay') ? ' https://checkout.paystack.com' : ''),
             "frame-ancestors 'none'",
             'upgrade-insecure-requests',
             'report-uri /csp-report',
@@ -52,7 +52,7 @@ class SecurityHeaders
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
         $h->set('Cross-Origin-Opener-Policy', 'same-origin');
         $h->set('Cross-Origin-Resource-Policy', 'same-origin');
-        if (! $captcha) {
+        if (! $captcha && !$request->is('opportunities/volunteer')) {
             $h->set('Cross-Origin-Embedder-Policy', 'require-corp');   // the captcha frame cannot satisfy it, so register is exempt
         }
         if ($request->isSecure()) {

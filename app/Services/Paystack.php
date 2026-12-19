@@ -68,13 +68,18 @@ class Paystack
     {
         $res = $this->http()->get('/transaction/verify/'.urlencode($reference));
         $d = $res->json('data') ?? [];
+        if ($p->purpose === 'essay' && ($d['reference'] ?? null) !== $reference) {
+            return $p->fresh();
+        }
         if ($res->ok() && ($d['status'] ?? null) === 'success' && (int) ($d['amount'] ?? -1) === $p->amount_cents && strtoupper($d['currency'] ?? '') === $p->currency) {
-            DB::transaction(function () use ($p) {
+            $verifiedAt = $p->purpose==='essay' && !empty($d['paid_at'])
+                ? \Illuminate\Support\Carbon::parse($d['paid_at'])->setTimezone(config('app.timezone')) : now();
+            DB::transaction(function () use ($p, $reference, $verifiedAt) {
                 $p = Payment::lockForUpdate()->find($p->id);
-                if (! in_array($p->status, ['pending', 'failed'], true)) {
+                if ($p->provider_reference !== $reference || !in_array($p->status,['pending','failed'],true)) {
                     return;
                 }
-                $p->update(['status' => 'paid', 'paid_at' => now()]);
+                $p->update(['status' => 'paid', 'paid_at' => $verifiedAt]);
                 if ($p->purpose === 'membership') {
                     \App\Support\Membership::activate($p);
                 }
@@ -86,7 +91,7 @@ class Paystack
             if ($p->fresh()->status === 'paid') {
                 \App\Support\Membership::receipt($p);
             }
-        } elseif (($d['status'] ?? null) === 'failed') {
+        } elseif (($d['status'] ?? null) === 'failed' && $p->status==='pending') {
             // 'abandoned' is what Paystack reports before the customer has paid, so it stays pending and can be retried.
             $p->update(['status' => 'failed', 'failure_note' => mb_substr((string) ($d['gateway_response'] ?? 'Declined'), 0, 250)]);
             if ($p->user_id && ($u = \App\Models\User::find($p->user_id))) {

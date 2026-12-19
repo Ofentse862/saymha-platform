@@ -7,6 +7,8 @@
  */
 return [
     'roles' => [
+        'fellowship_reviewer' => ['label'=>'Fellowship reviewer','permissions'=>['review.fellowship']],
+        'essay_judge' => ['label'=>'Essay judge','permissions'=>['review.essay']],
         'super_admin' => ['label' => 'Super administrator', 'permissions' => ['*']],
         'membership_reviewer' => ['label' => 'Membership reviewer', 'permissions' => ['review.membership', 'users.view', 'export.applications']],
         'volunteer_coordinator' => ['label' => 'Volunteer coordinator', 'permissions' => ['review.volunteer', 'volunteers.manage', 'users.view', 'export.applications', 'export.volunteers']],
@@ -16,6 +18,7 @@ return [
         'finance_officer' => ['label' => 'Finance officer', 'permissions' => ['finance.view', 'finance.export', 'finance.refund', 'users.view']],
     ],
     'labels' => [
+        'review.fellowship'=>'Review Fellowship entries', 'review.essay'=>'Judge essays',
         'review.membership' => 'Review membership applications', 'review.volunteer' => 'Review volunteer applications', 'review.research' => 'Review research submissions',
         'volunteers.manage' => 'Manage volunteer roles, hours and certificates', 'learning.manage' => 'Manage courses, lessons, quizzes and results',
         'content.manage' => 'Manage programmes, chapters, partners and events', 'enquiries.manage' => 'Handle enquiries', 'library.manage' => 'Manage the Research Library',
