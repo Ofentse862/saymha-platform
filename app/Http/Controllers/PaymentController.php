@@ -14,6 +14,9 @@ class PaymentController extends Controller
     {
         abort_unless($payment->user_id === $r->user()->id, 404);
         abort_unless(in_array($payment->status, ['pending', 'failed'], true), 403);
+        if ($payment->purpose === 'essay') {
+            return redirect('/apply/essay');
+        }
         if ($payment->status === 'failed') {
             // A failed attempt may be retried with a fresh reference.
             $payment->update(['status' => 'pending', 'provider_reference' => null]);
@@ -32,6 +35,9 @@ class PaymentController extends Controller
             return redirect('/my-saymha/learning')->with('status', 'We could not confirm that payment yet. If you were charged, it will appear here once Paystack confirms it.');
         }
 
+        if ($p->purpose === 'essay') {
+            return redirect('/apply/essay');
+        }
         $to = $p->purpose === 'membership' ? '/my-saymha/membership' : '/my-saymha/learning';
 
         return redirect($to)->with('status', $p->status === 'paid' ? 'Payment received. A receipt has been sent to your email address.' : 'Your payment has not been completed. You may try again.');

@@ -17,6 +17,7 @@ class PaymentFailed extends Notification
 
     private function url(): string
     {
+        if ($this->payment->purpose === 'essay') return '/apply/essay';
         return $this->payment->purpose === 'membership' ? '/my-saymha/membership' : '/my-saymha/learning';
     }
 

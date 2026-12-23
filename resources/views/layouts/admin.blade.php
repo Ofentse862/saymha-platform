@@ -7,6 +7,8 @@
  ['Membership applications','/admin/applications?kind=membership',$u->canReview('membership')],
  ['Volunteer applications','/admin/applications?kind=volunteer',$u->canReview('volunteer')],
  ['Research submissions','/admin/applications?kind=research',$u->canReview('research')],
+ ['Fellowship applications','/admin/calls/fellowship',$u->canReview('fellowship')],
+ ['Essay entries','/admin/calls/essay',$u->canReview('essay')],
  ['Volunteers','/admin/volunteers',$u->hasPermission('volunteers.manage')],
  ['Learning','/admin/learning',$u->isLearningAdmin()],
  ['Enquiries','/admin/enquiries',$u->hasPermission('enquiries.manage')],

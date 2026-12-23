@@ -1,0 +1,2 @@
+<a href="/documents/fellowship-2027/prospectus.pdf" target="_blank" rel="noopener">Programme prospectus (PDF) ↗</a>
+<a href="/documents/fellowship-2027/terms.pdf" target="_blank" rel="noopener">Terms and conditions (PDF) ↗</a>

@@ -160,11 +160,13 @@ Route::middleware(['auth', 'verified', 'admin.access', 'staff'])->prefix('admin'
     Route::post('/applications/{application}/{action}', [ApplicationReviewController::class, 'act']);
 });
 
+require __DIR__.'/calls.php';
+
 // Public informational pages (Level 1: no account needed).
 Route::post('/enquiries/{kind}', [PublicController::class, 'enquire'])->middleware('throttle:6,10');
 Route::get('/events', fn () => view('events', ['events' => \App\Http\Controllers\Admin\RecordController::published('event')]));
 Route::get('/sitemap.xml', function () {
-    $paths = collect(['/', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search'])->reject(fn ($p) => $p === '/search')
+    $paths = collect(['/', '/opportunities/fellowship', '/opportunities/essay', '/opportunities/volunteer', '/volunteer', '/volunteer/opportunities', '/volunteer/training', '/events', '/research-library', '/search'])->reject(fn ($p) => $p === '/search')
         ->merge(collect(File::files(resource_path('views/pages')))->map(fn ($f) => Str::before($f->getFilename(), '.blade.php'))->reject(fn ($n) => in_array($n, ['home', 'course', 'programme', 'pillar', 'volunteer', 'volunteer-opportunities', 'volunteer-training', 'get-help', 'volunteering'], true))->map(fn ($n) => '/'.$n))->unique()->values();
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$paths->map(fn ($p) => '<url><loc>'.e(rtrim((string) config('app.url'), '/').($p === '/' ? '/' : $p)).'</loc></url>')->implode('').'</urlset>';
 

@@ -1,9 +1,19 @@
-@extends('layouts.site')@section('title','Opportunities')
+@extends('layouts.site')
+@section('title','Opportunities')
+@section('description','Explore the 2027 Fellowship, volunteer with SAYMHA or enter the Youth Mental Health Essay Competition.')
 @section('content')
-
-<main id="main">
-<section class="pagehero"><div class="wrap"><div><div class="crumb"><a href="/">Home</a> / <a href="/participation">Participation</a> / Opportunities</div><h1>Opportunities</h1><p class="lead">Fellowships, vacancies, awards and research calls are announced here with their criteria and closing dates.</p></div><figure><img src="/photos/partnerships.jpg" alt="" loading="lazy"></figure></div></section>
-<section class="s"><div class="wrap"><p class="mid">No call is open at present. Permanent pathways are described on their own pages, and this page lists only time-sensitive calls.</p>
-<div class="cta" style="margin-top:28px"><div><h2>Permanent pathways</h2><p>Volunteering, research and partnerships each have a standing page.</p></div><div class="acts"><a class="btn line" href="/volunteer">Volunteer</a><a class="btn line" href="/research#opportunities">Research</a><a class="btn line" href="/partnerships">Partnerships</a></div></div></div></section></main>
-
+@include('calls.style')
+<main id="main" class="wrap call">
+<p class="eyeline"><a href="/">Home</a> / Take part</p>
+<h1>Opportunities</h1>
+<p class="lead">Explore youth mental health through research, writing and community work in South Africa.</p>
+@foreach([
+['fellowship','Class of 2027',config('calls.fellowship.title'),'Join 25 Fellows for eight months of mentorship, policy work and an independent or collaborative project.',\App\Models\CallEntry::deadline('fellowship')->isPast()?'Applications closed':'Apply by 31 January 2027'],
+['volunteer','Volunteer','Volunteer with SAYMHA','Facilitate school workshops, work on research or contribute to publications, events and operations.','Two ways to apply'],
+['essay','Competition',config('calls.essay.title'),'What should happen after a young person asks for help? Write an essay on access to support in South Africa.','R17,000 in prizes · R50 entry']
+] as [$slug,$type,$title,$text,$note])
+<article class="listing"><span class="eyeline">{{ $type }}</span><div><h2><a href="/opportunities/{{ $slug }}">{{ $title }}</a></h2><p>{{ $text }}</p><strong>{{ $note }}</strong></div><a class="btn primary" href="/opportunities/{{ $slug }}" aria-label="View {{ $title }}">View details →</a></article>
+@endforeach
+<p>Explore <a href="/research#opportunities">research opportunities</a> and <a href="/partnerships">institutional partnerships</a>.</p>
+</main>
 @endsection

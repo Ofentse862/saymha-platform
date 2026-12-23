@@ -22,7 +22,7 @@ $menu = [
   ['/participation', 'All ways to take part', 'Volunteering, membership, youth participation and partnership'],
   ['/membership', 'Membership', 'Formal annual affiliation with the Association'],
   ['/youth-participation', 'Youth participation', 'How young people help shape the work'],
-  ['/opportunities', 'Opportunities', 'Fellowships, vacancies, awards and research calls'],
+  ['/opportunities', 'Opportunities', 'Fellowship, volunteer applications and essay competition'],
   ['/partnerships', 'Partnerships', 'Work with SAYMHA as an institution'],
   ['/sponsor', 'Sponsor a child', 'Support learners through SAYMHA programmes'],
  ]],
