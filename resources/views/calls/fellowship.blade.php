@@ -7,12 +7,12 @@
 <p class="eyeline"><a href="/opportunities">Opportunities</a> / Class of 2027</p>
 <div class="spread"><article>
 <h1>Emerging Leaders in Youth Mental Health Fellowship</h1>
-<p class="lead">Join a national cohort of 25 Fellows to examine how young South Africans access support. Work with mentors, develop policy recommendations and present your own project at the Annual Fellows’ Symposium.</p>
+<p class="lead">Join a national cohort of 25 Fellows to examine how young people access support, with a focus on South Africa. Work with mentors, develop policy recommendations and present your own project at the Annual Fellows’ Symposium.</p>
 @include('calls.links',['kind'=>'fellowship'])
 </article><aside class="brief"><h2>31 January 2027</h2><strong>Application deadline · 23:59 SAST</strong><p>March–October 2027<br>12–16 hours a month<br>Primarily online · Free participation</p>
 @include('calls.docs')
 </aside></div>
-<h2>Who can apply</h2><p>You must be 18–35 at the start of the programme, based in South Africa throughout and able to participate in English with a suitable device and internet connection. All disciplines are welcome. A degree, a leadership title and previous involvement with SAYMHA are optional.</p>
+<h2>Who can apply</h2><p>Applicants from any country are welcome. You must be 18–35 at the start of the programme and able to participate in English, online, with a suitable device and internet connection. All disciplines are welcome. A degree, a leadership title and previous involvement with SAYMHA are optional.</p>
 <h2>Eight months with your cohort</h2>
 <details open><summary>March – April · Mental health and society</summary><p>Set your development goals and explore the historical and social conditions shaping young people’s lives through lectures and Fellows’ Roundtables.</p></details>
 <details><summary>May – June · Research and leadership</summary><p>Evaluate evidence, develop a capstone concept and take part in the Emerging Scholars Colloquium and Executive Leadership Dialogue.</p></details>

@@ -8,11 +8,11 @@ return [
         'steps' => [
             'Eligibility and background' => [
                 'age' => ['I will be 18–35 when the Fellowship starts in March 2027.', 'check'],
-                'resident' => ['I will be based in South Africa throughout March–October 2027.', 'check'],
+                'resident' => ['I can take part from my country of residence throughout March–October 2027.', 'check'],
                 'access' => ['I can participate in English and have access to a suitable device and internet connection.', 'check'],
                 'available' => ['I can commit 12–16 hours a month for eight months, attend at least 80% of sessions and complete the capstone and Symposium presentation.', 'check'],
                 'name' => ['Full name', 'text'],
-                'place' => ['Town or city and province', 'text'],
+                'place' => ['Town or city, and country', 'text'],
                 'background' => ['What are you currently doing? Include study, work, independent learning, caring or community responsibilities relevant to this application.', 80],
             ],
             'Motivation and leadership' => [
